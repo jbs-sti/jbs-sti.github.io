@@ -376,6 +376,22 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-11-29 — cours/bts2-protocoles-http
+
+- Demande de l'enseignant : « Mets ce Tp dans le section
+  Réseaux/06-protocoles », avec quatre sous-rubriques (OSI/TCP-IP, HTTP,
+  DNS, TCP-UDP).
+- Ressources : `bts2/reseaux/06-protocoles/index.qmd` (nouveau chapitre,
+  quatre parties ; la profondeur des dossiers interdit des sous-dossiers) et
+  `…/06-protocoles/tp-http` (brouillon), tout le PDF « HTTP le protocole du
+  Web » repris sans correction du texte, écrit par Claude Code. Deux schémas
+  redessinés en SVG ; capture d'écran de l'enseignant gardée ; photo de
+  couverture omise.
+- Vérification : `verifier_sources.py` 0 erreur, HTML rendu. PDF impossible
+  en local (`rsvg-convert` et Latin Modern absents) : la CI fait foi.
+- Erreurs signalées à l'enseignant, non corrigées : voir la PR.
+- Durée « 2 h » et choix de BTS CIEL 2 à confirmer.
+
 ### 2026-11-29 — Nouveau protocole, sans relecteur
 
 - Demande de l'enseignant : « Plus de correcteur c'est codex qui écrit les
