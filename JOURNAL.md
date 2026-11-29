@@ -376,6 +376,19 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-11-29 — cours/bts2-cours-http
+
+- Demande de l'enseignant : « publie ce cours dans la partie
+  bts2/06-protocoles/HTTP » (`La requête HTTP animée.html`), pilote du
+  format « présentation HTML » (skill animation-cours).
+- `bts2/reseaux/06-protocoles/cours-http` (brouillon) : présentation
+  intégrée en iframe, Nunito embarquée à la place de Google Fonts, résumé
+  imprimable rédigé par Claude Code. Animation non modifiée par ailleurs.
+- Vérification : `verifier_sources.py` 0 erreur ; 24 étapes jouées dans
+  Chromium sans écran (Playwright installé hors dépôt), pause et retour OK.
+- À décider : sur-titre « SNT · Seconde » et tutoiement dans l'animation ;
+  inscription du format dans `CLAUDE.md` et `AGENTS.md`.
+
 ### 2026-11-29 — cours/bts2-protocoles-publier
 
 - Demande de l'enseignant : « publie le TP HTTP » (PR #122 fusionnée).
