@@ -376,6 +376,18 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-11-29 — cours/bts2-tp-analyse-de-trames
+
+- Demande de l'enseignant : sous-rubrique « 05 — Analyse de trame » dans
+  `06-protocoles`, avec le TP Wireshark (PDF).
+- `06-protocoles/tp-analyse-de-trames` (brouillon) : texte repris sans
+  correction par Claude Code, 9 captures de l'enseignant ; titre
+  « wirekshark » corrigé en « Wireshark ».
+- Signalé dans la PR, non corrigé : connexion d'essai sur un site tiers réel
+  (nsirennes.fr), zone 3 au lieu de zone 2, filtres imprécis.
+- Les captures montrent l'adresse MAC et l'IPv6 du poste de l'enseignant.
+- Publication : à la demande.
+
 ### 2026-11-29 — cours/bts2-cours-tcp-udp
 
 - Demande de l'enseignant : « ajoute celui là aussi dans bts2 »

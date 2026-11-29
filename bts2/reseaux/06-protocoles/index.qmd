@@ -20,6 +20,11 @@ listing:
     type: grid
     sort: "order"
     fields: [title, description]
+  - id: analyse
+    contents: "*-analyse*/index.qmd"
+    type: grid
+    sort: "order"
+    fields: [title, description]
 ---
 
 ## 1 — OSI et TCP/IP
@@ -39,4 +44,9 @@ Ressources à venir.
 ## 4 — TCP et UDP
 
 ::: {#tcp-udp}
+:::
+
+## 5 — Analyse de trame
+
+::: {#analyse}
 :::
