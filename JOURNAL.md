@@ -376,6 +376,17 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-11-29 — cours/bts2-protocoles-lot-publier
+
+- Demande de l'enseignant : « Publie tout » (PR #127, #128 et #129
+  fusionnées).
+- `06-protocoles/cours-dns`, `cours-tcp-udp` et `tp-analyse-de-trames`
+  passés en `draft: false`.
+- Vérification : `verifier_site.py` OK sur les pages HTML rendues en local
+  et les PDF de la CI de la #129.
+- Reste signalé, publié tel quel : « Le réseau IP découpe en paquets » (TCP
+  et UDP) ; adresses MAC et IPv6 visibles sur les captures du TP.
+
 ### 2026-11-29 — cours/bts2-tp-analyse-de-trames
 
 - Demande de l'enseignant : sous-rubrique « 05 — Analyse de trame » dans
