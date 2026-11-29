@@ -1,0 +1,30 @@
+---
+title: "06 — Protocoles"
+description: "Ressources du chapitre : modèles OSI et TCP/IP, HTTP, DNS, TCP et UDP."
+format:
+  html: default
+# Une liste par protocole. Les ressources sont reconnues au nom du dossier.
+listing:
+  - id: http
+    contents: "*-http*/index.qmd"
+    type: grid
+    sort: "order"
+    fields: [title, description]
+---
+
+## 1 — OSI et TCP/IP
+
+Ressources à venir.
+
+## 2 — HTTP
+
+::: {#http}
+:::
+
+## 3 — DNS
+
+Ressources à venir.
+
+## 4 — TCP et UDP
+
+Ressources à venir.

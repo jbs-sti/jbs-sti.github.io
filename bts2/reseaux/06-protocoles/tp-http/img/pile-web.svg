@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" font-family="sans-serif" font-size="16" text-anchor="middle">
+  <g fill="#fff" stroke="#000" stroke-width="1.5">
+    <rect x="10" y="10" width="130" height="180"/>
+    <rect x="140" y="10" width="130" height="180"/>
+    <rect x="270" y="10" width="130" height="90"/>
+    <rect x="270" y="100" width="130" height="90"/>
+    <rect x="10" y="190" width="390" height="60" stroke-width="3.5"/>
+    <g fill="#ddd">
+      <rect x="10" y="250" width="100" height="25"/>
+      <rect x="10" y="275" width="100" height="25"/>
+      <path d="M110 250H280V275H400V300H110Z"/>
+      <rect x="280" y="250" width="120" height="25"/>
+      <rect x="10" y="300" width="390" height="25"/>
+    </g>
+  </g>
+  <text x="75" y="105">HTML</text>
+  <text x="205" y="105">CSS</text>
+  <text x="335" y="60">API Web</text>
+  <text x="335" y="150">JavaScript</text>
+  <text x="205" y="226" font-weight="bold" font-size="20">HTTP</text>
+  <text x="60" y="268">DNS</text>
+  <text x="60" y="293">UDP</text>
+  <text x="225" y="289">TCP</text>
+  <text x="340" y="268">TLS</text>
+  <text x="205" y="318">IP</text>
+  <path d="M435 12V248" stroke="#000" stroke-width="2"/>
+  <path d="M435 10l-6 12h12zM435 250l-6-12h12z"/>
+  <text x="478" y="135">Le Web</text>
+</svg>
