@@ -1,0 +1,137 @@
+---
+title: "La résolution DNS"
+description: "Une présentation animée : de la saisie d’un nom à son adresse IP, entre caches, résolveur, racine, TLD et serveur faisant autorité."
+type: cours
+domaine: reseaux
+chapitre: "06 — Protocoles"
+categories: [cours, reseaux]
+mots-cles: [DNS, résolveur, serveur racine, TLD, autorité, cache, TTL, récursif, itératif]
+objectifs:
+  - "Lire un nom de domaine de droite à gauche."
+  - "Décrire les étapes d’une résolution DNS."
+  - "Distinguer requête récursive et requêtes itératives."
+  - "Expliquer le rôle du cache et du TTL."
+prerequis:
+  - "Adresse IPv4"
+  - "Notion de client et de serveur"
+duree: "1 h"
+order: 5
+date-modified: 2026-11-29
+draft: true
+lang: fr
+---
+
+## Objectifs et prérequis
+
+Vous allez suivre la recherche de l’adresse IP d’un nom de domaine. Il vous
+suffit de savoir qu’une machine se joint par son **adresse IP**.
+
+## Situation de départ
+
+Vous tapez `yahoo.com`. Votre ordinateur doit trouver l’adresse IP du serveur.
+À qui la demande-t-il ?
+
+## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/resolution-dns.html" title="Présentation animée : la résolution DNS"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir la présentation en grand](fichiers/resolution-dns.html){target="_blank"}
+
+Cliquez dans la présentation, puis avancez avec la flèche droite.
+La touche **F** met en plein écran et la touche **P** met en pause.
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+La présentation animée se trouve sur la page web de ce cours, sur
+<https://jbs-sti.github.io/>. Les sections suivantes en reprennent le contenu.
+
+:::
+
+## Observer et appliquer
+
+Le **DNS** (*Domain Name System*) est l’annuaire d’Internet : on cherche un
+**nom**, on obtient une **adresse IP**.
+
+### Un nom hiérarchique
+
+Un nom se lit de **droite à gauche** : dans `yahoo.com.`, le point final désigne
+la **racine**, `com` le domaine de premier niveau (**TLD**), puis `yahoo`.
+
+### La résolution
+
+![Le résolveur mène la recherche pour le client.](img/resolution.svg){fig-alt="1 : le client pose sa question au résolveur. 2 : le résolveur interroge la racine. 3 : puis le serveur TLD .com. 4 : puis le serveur faisant autorité. 5 : le résolveur renvoie la réponse au client." width=95%}
+
+0. L’ordinateur consulte le cache du navigateur, puis celui du système.
+1. Sinon, il interroge son **résolveur**, souvent celui du fournisseur
+   d’accès. La requête est **récursive** : il veut la réponse complète.
+2. Le résolveur interroge la **racine**, qui renvoie vers les serveurs `.com`.
+3. Le serveur **TLD** renvoie vers le serveur de `yahoo.com`.
+4. Le serveur **faisant autorité** donne l’adresse.
+5. Le résolveur répond au client.
+
+Les requêtes 2, 3 et 4 sont **itératives** : chaque serveur répond avec ce qu’il
+sait. Ce schéma suppose que le cache du résolveur ne contient rien.
+
+| Qui répond ? | Réponse (exemple) | Enregistrement |
+|:---|:---|:---|
+| Racine | demandez aux serveurs `.com` | `NS` |
+| TLD `.com` | demandez à `ns1.yahoo.com` | `NS` |
+| Autorité | `203.0.113.10` | `A` |
+
+Les adresses `203.0.113.10` et `198.51.100.53` sont des **exemples** réservés à
+la documentation, et non les vraies adresses de ces serveurs.
+
+### Le cache et le TTL
+
+Le résolveur garde la réponse pendant sa durée de vie, le **TTL** : ici 3600 s.
+Pendant ce temps, il répond à un autre client sans nouvelle requête vers les
+autres serveurs.
+
+### Repères
+
+- Les serveurs racine ont **13 identités**, de `a` à `m`, gérées par
+  12 organisations et recopiées sur de nombreux sites.
+- Transport : **UDP port 53**, ou TCP port 53 si la réponse est trop grande.
+- Types : `A` pour IPv4, `AAAA` pour IPv6, `NS` pour un serveur de noms.
+
+Commandes à essayer sur un poste Linux (`nslookup` existe aussi sous Windows) :
+
+```bash
+nslookup yahoo.com
+dig +trace yahoo.com
+```
+
+## Exercices de vérification
+
+1. Dans `www.exemple.fr.`, quelle partie est le TLD ?
+2. Quel serveur donne l’adresse IP définitive ?
+3. Quelle requête est récursive ?
+4. Le TTL vaut 3600 s. Combien reste-t-il après 10 minutes en cache ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+1. `fr`.
+2. Le serveur faisant autorité.
+3. Celle du client vers son résolveur.
+4. 3600 − 600 = 3000 s.
+:::
+
+## Synthèse
+
+- Les **caches** sont consultés en premier.
+- Le **résolveur** mène la recherche.
+- La **racine** et le **TLD** renvoient vers le niveau inférieur.
+- Le serveur **faisant autorité** donne la réponse.
+- Le **TTL** limite la durée de conservation.
+
+## Pour aller plus loin
+
+- [RFC 1034, Domain names, concepts and facilities](https://www.rfc-editor.org/rfc/rfc1034.html)
+- [Les serveurs racine](https://root-servers.org/)
