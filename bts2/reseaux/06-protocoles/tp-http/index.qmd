@@ -211,6 +211,8 @@ c) Cherchez la ligne **« Accept-Language »** : Quelle langue est demandée ?
 | Accept |  |  |
 | Accept-Language |  |  |
 
+: {tbl-colwidths="[24,38,38]"}
+
 #### Informations sur le serveur (réponse)
 
 **Où trouver l'information :**
@@ -239,6 +241,8 @@ réponse ?
 | Content-Type |  |  |
 | Content-Length |  |  |
 | Date |  |  |
+
+: {tbl-colwidths="[24,38,38]"}
 
 ### Partie 2 : Variations d'URL et codes d'état
 
@@ -429,6 +433,8 @@ Complétez ce tableau récapitulatif avec vos observations :
 | 404 |  |  |
 | 403 | Accès interdit |  |
 | 500 | Erreur serveur |  |
+
+: {tbl-colwidths="[15,35,50]"}
 
 ### Partie 5 : Questions de réflexion
 
