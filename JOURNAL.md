@@ -7,6 +7,13 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 À tenir à jour à la fin de chaque tâche. Relu au début de chaque session.
 
+**Décisions durables**
+
+- Protocole du 2026-11-29 : Codex n'écrit que les **cours** ; TP, fiches et
+  exercices sont écrits par Claude (sous-agent `redacteur`). Claude Code lit
+  lui-même la ressource, signale les erreurs **une seule fois**, et l'auteur
+  rectifie. Plus de relecteur ni de vérificateur.
+
 **En cours**
 
 - SNT, rubrique « Évaluation » (`snt/evaluation/`, branche
@@ -368,6 +375,20 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+### 2026-11-29 — Nouveau protocole, sans relecteur
+
+- Demande de l'enseignant : « Plus de correcteur c'est codex qui écrit les
+  cours et claude signale une fois les imprécisions ou erreur et codex
+  rectifie », puis « Les TPs sont rédigés par claude exclusivement. Codex
+  écrit simplement les cours » et « oui c'est toi qui lis ».
+- Branche `infra/protocole-codex` : `CLAUDE.md`, `docs/redaction-codex.md`,
+  agent `redacteur` modifiés ; `docs/relecture.md` et les agents `relecteur`
+  et `verificateur` supprimés. Tests, scripts, schéma et CI inchangés.
+- À confirmer par l'enseignant : fiches et exercices confiés à Claude
+  (lecture de « Codex écrit simplement les cours »).
+- Constat en passant : les PR #116 à #119 sont fusionnées, alors
+  qu'« En cours » les décrit encore comme ouvertes.
 
 <!-- Modèle d'entrée :
 
