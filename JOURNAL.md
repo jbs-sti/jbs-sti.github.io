@@ -376,6 +376,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-11-29 — cours/bts2-protocoles-publier
+
+- Demande de l'enseignant : « publie le TP HTTP » (PR #122 fusionnée).
+- `bts2/reseaux/06-protocoles/tp-http` passé en `draft: false`.
+- Vérification : `verifier_sources.py` 0 erreur ; `verifier_site.py` OK sur
+  la page HTML rendue en local et le PDF (7 pages) produit par la CI de la
+  PR #122. PDF impossible à rendre en local : la CI de cette PR le refait.
+- Erreurs de la PR #122 publiées telles quelles (dont l'exercice 1,
+  question 1, sans bonne réponse lisible).
+
 ### 2026-11-29 — cours/bts2-protocoles-http
 
 - Demande de l'enseignant : « Mets ce Tp dans le section
