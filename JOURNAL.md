@@ -376,6 +376,14 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-11-29 — cours/bts2-cours-http-publier
+
+- Demande de l'enseignant : « publie le cours HTTP » (PR #124 et #125
+  fusionnées), puis autorisation de fusionner sans accord préalable.
+- `06-protocoles/cours-http` passé en `draft: false`.
+- Vérification : `verifier_site.py` OK sur la page HTML rendue en local et
+  le PDF de la CI de la #125. Corrigé des exercices visible dans le PDF.
+
 ### 2026-11-29 — cours/bts2-cours-http-vouvoiement
 
 - Demande de l'enseignant : « corrige le sur-titre et passe au
