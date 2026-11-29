@@ -232,7 +232,7 @@ html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-fami
 <body>
 <div id="stage">
   <div class="top">
-    <div><div class="eyebrow">SNT · Seconde · Le Web · HTTP</div><h1 class="title">La requête HTTP</h1></div>
+    <div><div class="eyebrow">BTS CIEL 2 · Réseaux · HTTP</div><h1 class="title">La requête HTTP</h1></div>
     <div class="legend"><span class="lg1">REQUÊTE · écrite par le navigateur</span><span class="lg2">RÉPONSE · écrite par le serveur</span></div>
   </div>
 
@@ -269,7 +269,7 @@ html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-fami
           <label>Mot de passe</label><div class="fld pw" id="fpw"></div>
           <span class="btn" id="cnx">Connexion</span>
         </div>
-        <div id="peek">Ce que tu tapes :<b id="peekT"></b></div>
+        <div id="peek">Ce que vous tapez :<b id="peekT"></b></div>
       </div>
       <div class="bp" id="pWelcome"><div class="avatar">E</div><h2>Bonjour eleve !</h2></div>
       <div class="bp" id="pErr"><div id="errCode">404</div><h2 id="errT"></h2><p id="errP"></p></div>
@@ -309,7 +309,7 @@ html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-fami
       <div class="er" data-e="3"><b>Langue :</b> français</div>
       <div class="er" data-e="4"><b>Cookies :</b> 2</div>
     </div>
-    <svg viewBox="0 0 520 480"><path d="M0 220L260 370L520 220V470a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="#F4F2EC" stroke="#16150F" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 478L210 340M520 478L310 340" stroke="#8C8980" stroke-width="2"/><polygon id="fClosed" points="0,220 520,220 260,370" fill="#F6D77A" stroke="#16150F" stroke-width="2.5" stroke-linejoin="round"/><rect x="170" y="400" width="180" height="36" rx="18" fill="#F6D77A" stroke="#16150F" stroke-width="2.5"/><text x="260" y="424" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="1000" font-size="20" fill="#16150F">REQUÊTE</text><text x="260" y="462" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#4A4840">De : ton navigateur  →  À : www.moteur.fr</text></svg>
+    <svg viewBox="0 0 520 480"><path d="M0 220L260 370L520 220V470a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="#F4F2EC" stroke="#16150F" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 478L210 340M520 478L310 340" stroke="#8C8980" stroke-width="2"/><polygon id="fClosed" points="0,220 520,220 260,370" fill="#F6D77A" stroke="#16150F" stroke-width="2.5" stroke-linejoin="round"/><rect x="170" y="400" width="180" height="36" rx="18" fill="#F6D77A" stroke="#16150F" stroke-width="2.5"/><text x="260" y="424" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="1000" font-size="20" fill="#16150F">REQUÊTE</text><text x="260" y="462" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#4A4840">De : votre navigateur  →  À : www.moteur.fr</text></svg>
   </div>
 
   <div class="cardc" id="mc">
@@ -359,7 +359,7 @@ html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-fami
     </div>
   </div>
   <div class="hint">→ / espace / télécommande : étape suivante · P : pause · ← : retour · F : plein écran</div>
-  <div id="pausebadge">❚❚ PAUSE · appuie sur P ou → pour reprendre</div>
+  <div id="pausebadge">❚❚ PAUSE · appuyez sur P ou → pour reprendre</div>
 </div>
 
 <script>
@@ -530,7 +530,7 @@ const K=s=>s.replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>');
 const STEPS=[
  /* 0 */ {p:0,sub:"Le navigateur et le serveur parlent la même langue : [HTTP].",run:async()=>{}},
  /* GET */
- {p:0,sub:"Tu tapes ta recherche : « [snt seconde] ».",run:async()=>{
+ {p:0,sub:"Vous tapez votre recherche : « [snt seconde] ».",run:async()=>{
    await moveCur($('#sbox'),-120,6);await click();$('#car').classList.add('on');await typeInto($('#q'),'snt seconde',110)}},
  {p:0,sub:"Le navigateur glisse sa demande dans une [enveloppe].",run:async()=>{
    $('#q').textContent='snt seconde';await moveCur($('#go'));await click($('#go'));$('#car').classList.remove('on');
@@ -562,7 +562,7 @@ const STEPS=[
    note("<b>LE CODE DE STATUT</b> · 200 = succès. Une réponse n'a pas de méthode : GET et POST sont dans la requête.")}},
  {p:0,sub:"Puis les en-têtes et le [corps] : la page HTML.",run:async()=>{
    busy(1500);await put('h1');await put('h1v',$('#rack'),'b');await put('h2');await put('h2v',$('#rack'),'b');await putLine(3);await put('d',$('#rack'),'g');
-   note("<b>LES EN-TÊTES</b> · Content-Type : c'est une page HTML · Set-Cookie : « garde ce cookie ». <b>LE CORPS</b> · après la ligne vide, la page elle-même.")}},
+   note("<b>LES EN-TÊTES</b> · Content-Type : c'est une page HTML · Set-Cookie : « conservez ce cookie ». <b>LE CORPS</b> · après la ligne vide, la page elle-même.")}},
  {p:0,sub:"Le navigateur garde le [cookie] et affiche la [page].",run:async()=>{
    await closeL();await send('down','RÉPONSE 200 OK','HTTP/1.1 200 OK');
    letter('rep','tl','RÉPONSE HTTP','reçue par le navigateur','200 OK',GET_REP);$$('#lines .ln,#lines .tok').forEach(e=>e.classList.add('on'));await openL();
@@ -570,9 +570,9 @@ const STEPS=[
    await fly('<html> … </html>',tk('d'),$('#view'),'g');page('pResults');$('#tabTitle').textContent='snt seconde · moteur';
    note("Le navigateur <b>lit le corps</b> (le HTML) et affiche la page. Le cookie servira aux prochaines requêtes vers ce site.")}},
  /* POST */
- {p:1,sub:"Tu ouvres la page de connexion.",run:async()=>{
+ {p:1,sub:"Vous ouvrez la page de connexion.",run:async()=>{
    await closeL();await moveCur($('#loginLink'));await click($('#loginLink'));url('/login');flashAddr();page('pLogin');$('#tabTitle').textContent='Connexion · moteur';await wait(400)}},
- {p:1,sub:"Tu tapes ton [identifiant] et ton [mot de passe].",run:async()=>{
+ {p:1,sub:"Vous tapez votre [identifiant] et votre [mot de passe].",run:async()=>{
    await moveCur($('#fid'));await click();$('#fid').classList.add('focus');await typeInto($('#fid'),'eleve',120);$('#fid').classList.remove('focus');
    await moveCur($('#fpw'));await click();$('#fpw').classList.add('focus');$('#peek').classList.add('show');await typeInto($('#fpw'),'1234abcd',140,true,$('#peekT'));$('#fpw').classList.remove('focus')}},
  {p:1,sub:"Clic sur Connexion : méthode [POST]. Rien dans l'URL !",run:async()=>{
@@ -584,7 +584,7 @@ const STEPS=[
    await put('h1');await put('h1v',$('#uhost'),'b');await put('h2');await put('h2v',$('.lcard'),'b');
    await put('h3');tk('h3v').textContent='?';tk('h3v').classList.add('on');
    note("<b>LES EN-TÊTES</b> · comme pour GET, plus deux lignes : Content-Type (le format du corps) et Content-Length (sa taille, en octets).")}},
- {p:1,sub:"Le corps : tes données, [en clair].",run:async()=>{
+ {p:1,sub:"Le corps : vos données, [en clair].",run:async()=>{
    await putLine(4);await put('d1');await put('d2',$('#fid'),'g');await put('d3');await put('d4',$('#fpw'),'r',true,1300);
    const all=$$('#lines .ln.d .tok'),txt=all.map(t=>t.textContent).join('');
    const dl=$('#lines .ln.d .tx');dl.innerHTML=[...txt].map(c=>`<span class="ch">${esc(c)}</span>`).join('');
@@ -593,7 +593,7 @@ const STEPS=[
    await wait(400);chs.forEach(c=>c.classList.remove('lit'));
    note("<b>LE CORPS</b> · les données du formulaire sont ici, pas dans l'URL : elles n'apparaissent ni dans la barre d'adresse ni dans l'historique.")}},
  /* HTTPS */
- {p:2,sub:"En [HTTP], un espion peut lire ton mot de passe !",run:async()=>{
+ {p:2,sub:"En [HTTP], un espion peut lire votre mot de passe !",run:async()=>{
    await closeL();scheme('http',true);flashAddr();await wait(500);
    await send('up','REQUÊTE POST','identifiant=eleve&mdp=1234abcd',{spy:()=>spy('clear','identifiant=eleve&mdp=1234abcd','Lisible !')});
    await wait(800)}},
@@ -607,7 +607,7 @@ const STEPS=[
    letter('rep','tr','RÉPONSE HTTP','écrite par le serveur','200 OK',POST_REP);await openL();
    await put('v');await put('c',$('#stamp'),'y');stampHide();await put('h1');await put('h1v',$('#rack'),'b');await put('h2');await put('h2v',$('#rack'),'b');await putLine(3);await put('d',$('#rack'),'g');
    note("Même forme que tout à l'heure : <b>code</b>, <b>en-têtes</b>, ligne vide, <b>corps</b>. Set-Cookie donne un nouveau numéro de session.")}},
- {p:2,sub:"Tu es [connecté] !",run:async()=>{
+ {p:2,sub:"Vous êtes [connecté] !",run:async()=>{
    await closeL();await send('down','RÉPONSE 200 OK','HTTP/1.1 200 OK',{lock:true});
    letter('rep','tl','RÉPONSE HTTP','reçue par le navigateur','200 OK',POST_REP);$$('#lines .ln,#lines .tok').forEach(e=>e.classList.add('on'));await openL();
    jarPop(true);await fly('session=c71d09',tk('h2v'),$('#jarList'),'b');jar(['session=c71d09','theme=sombre','derniere_recherche=snt']);await wait(700);jarPop(false);
