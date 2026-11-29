@@ -376,6 +376,14 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-11-29 — cours/bts2-cours-http-vouvoiement
+
+- Demande de l'enseignant : « corrige le sur-titre et passe au
+  vouvoiement ».
+- `06-protocoles/cours-http/fichiers/requete-http.html` : sur-titre
+  « BTS CIEL 2 · Réseaux · HTTP », textes au vouvoiement. Reste en
+  brouillon ; publication à faire après fusion.
+
 ### 2026-11-29 — cours/bts2-cours-http
 
 - Demande de l'enseignant : « publie ce cours dans la partie
