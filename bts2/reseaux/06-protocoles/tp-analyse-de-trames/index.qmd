@@ -33,7 +33,7 @@ Vous devez connaître l’adressage IPv4 et les modèles OSI et TCP/IP.
 ## Situation de départ
 
 Wireshark est un analyseur de protocoles (analyseur de paquets) utilisé pour
-dépanner les réseaux, effectuerdes analyses, développer des logiciels et des
+dépanner les réseaux, effectuer des analyses, développer des logiciels et des
 protocoles et s’informer. Un analyseur de paquets (ou analyseur de réseaux ou de
 protocoles) est un logiciel permettant d’intercepter et de consigner le trafic
 des données transférées sur un réseau de données. Une capture réseau est comme
@@ -52,7 +52,7 @@ Pour pouvoir capturer des données, vous devez d’abord vous connecter au rése
 depuis l’ordinateur sur lequel Wireshark est installé et exécuter Wireshark.
 
 ::: {.callout-note title="Question 1"}
-Relevez l’adresse Ip de votre PC, l’adresse de la passerelle et la noter.
+Relevez et notez l’adresse IP de votre PC et celle de la passerelle.
 :::
 
 ::: {.callout-note title="Question 2"}
@@ -80,7 +80,7 @@ ASCII.
 
 ![Section 3 : hexadécimal et ASCII](img/hexadecimal.png){fig-alt="Octets de la trame affichés en hexadécimal à gauche et en caractères ASCII à droite." width=75%}
 
-Le trafic sur un réseau étant très important, il est nécessaire de mette en place
+Le trafic sur un réseau étant très important, il est nécessaire de mettre en place
 des filtres, c’est-à-dire sélectionner les communications destinées uniquement à
 votre carte, ou bien encore sélectionner un type de protocole.
 
@@ -102,7 +102,7 @@ Lancez une capture à l’aide de Wireshark en sélectionnant l’interface
 « Ethernet ».
 
 ::: {.callout-note title="Question 6"}
-Énumérez 3 différents protocoles exécutés par votre PC et faites recherches sur
+Énumérez 3 différents protocoles exécutés par votre PC et faites des recherches sur
 ces protocoles.
 :::
 
@@ -131,10 +131,10 @@ d) Tout sauf les paquets icmp.
 | Exclure un protocole | `not arp` | Masque tous les paquets ARP |  |
 | Combiner plusieurs conditions | `ip.src == 192.168.1.10 and tcp.port == 80` | Filtre sur une IP **et** un port |  |
 | Ou logique | `tcp or udp` | Affiche les paquets TCP **ou** UDP |  |
-| **and** | `ip.src == 192.168.1.10 and tcp.dstport == 80` | Filtre les paquets venant de l’IP 192.168.1.10 **ET** dont le port de destination est 80 | Seuls les paquets HTTP provenant de 192.168.1.10 |
+| **and** | `ip.src == 192.168.1.10 and tcp.dstport == 80` | Filtre les paquets venant de l’IP 192.168.1.10 **ET** dont le port de destination est 80 | Paquets de 192.168.1.10 vers le port TCP 80 (en général HTTP) |
 | **or** | `ip.src == 192.168.1.10 or ip.src == 192.168.1.11` | Filtre les paquets venant de l’IP 192.168.1.10 **OU** 192.168.1.11 | Tous les paquets provenant de l’une ou l’autre IP |
 | **not** | `not arp` | Exclut tous les paquets ARP | Affiche tous les paquets sauf ARP |
-| **and + not** | `tcp and not tcp.dstport == 22` | Sélectionne tous les paquets TCP **sauf** ceux destinés au port 22 (SSH) | Tout le trafic TCP sauf SSH |
+| **and + not** | `tcp and not tcp.port == 22` | Sélectionne tous les paquets TCP **sauf** ceux du port 22 (SSH), dans les deux sens | Tout le trafic TCP sauf SSH |
 | **or + and + not** | `(ip.src == 192.168.1.10 or ip.src == 192.168.1.11) and not tcp.port == 22` | Paquets venant de 192.168.1.10 **ou** 192.168.1.11 **mais pas** sur le port 22 | Tous les paquets des deux IP sauf SSH |
 
 : {tbl-colwidths="[18,32,30,20]"}
@@ -145,10 +145,11 @@ Lancez une capture de paquets dans Wireshark. Pendant la capture, exécutez la
 commande **ping** vers une machine du réseau local.
 
 Une fois les paquets capturés, filtrez les trames correspondant à l’échange entre
-votre poste et la machine cible en saisissant dans la barre de filtre :
+votre poste et la machine cible. Saisissez dans la barre de filtre, en
+remplaçant le texte par l’adresse, sans guillemets :
 
 ```text
-ip.dst == "adresse_IP_de_la_machine_cible"
+ip.addr == adresse_IP_de_la_machine_cible
 ```
 
 ::: {.callout-note title="Question 8"}
@@ -185,7 +186,7 @@ Le protocole http est de quelle couche ?
 :::
 
 ::: {.callout-note title="Question 10"}
-Quel protocole de transport utilisé par http ?
+Quel protocole de transport est utilisé par http ?
 :::
 
 ::: {.callout-note title="Question 11"}
@@ -194,7 +195,7 @@ par votre PC ?
 :::
 
 ::: {.callout-note title="Question 12"}
-Quelle-est l’adresse Internet du serveur du
+Quelle est l’adresse IP du serveur du
 « http://w3.uqo.ca/iglewski/ens/inf1493/src/html2/html2_http.php » ?
 :::
 
@@ -205,28 +206,30 @@ Enregistrez la dernière capture effectuée.
 Pour voir si une transmission est chiffrée ou non :
 
 - un logiciel de capture de trames : ***Wireshark*** ;
-- et plutôt ***Firefox*** (car Chrome refuse parfois les connections non
+- et plutôt ***Firefox*** (car Chrome refuse parfois les connexions non
   sécurisées).
 
-Voici 2 pages de connexion, l’une est sécurisée (https) et l’autre ne l’est pas
-(http).
+Vous allez comparer une page de connexion non sécurisée (http) et une page
+sécurisée (https).
 
 Démarrer une capture sur wireshark. Allez sur le site suivant :
 <http://testphp.vulnweb.com/login.php>
 
-- entrer n’importe quel identifiant/mot de passe ;
+- entrer un identifiant et un mot de passe inventés, jamais les vôtres ;
 - puis filtrer les trames Wireshark avec `ip.dst == 44.228.249.3`.
 
 Puis revenez sur wireshark pour arrêter la capture. Tapez la commande
-`ip.dst == 44.228.249.3` pour filtrer que les échanges de données entre votre
-machine le serveur qui héberge le site web auquel vous venez de vous connecter.
+`ip.dst == 44.228.249.3` pour n’afficher
+que les paquets envoyés par votre machine au serveur du site web auquel vous
+venez de vous connecter. Cette adresse peut changer : dans ce cas, utilisez le
+filtre `http.request.method == "POST"`.
 
-Puis cliquez la ligne dont la colonne info contient : « 754 POST /userinfo.php
+Puis cliquez la ligne dont la colonne Info contient : « POST /userinfo.php
 HTTP/1.1 (application/x-www-form-urlencoded) ».
 
 ![Le filtre (1) puis la ligne POST (2)](img/filtre-post.png){fig-alt="Wireshark filtré sur ip.dst == 44.228.249.3 (repère 1) ; la ligne POST /userinfo.php HTTP/1.1 est désignée (repère 2)." width=100%}
 
-Dans la zone 3 cliquez sur la ligne déroulante **« HTML Form URL Encoded:
+Dans la zone 2 cliquez sur la ligne déroulante **« HTML Form URL Encoded:
 application/x-www-form-urlencoded »**.
 
 ![La ligne à déplier](img/formulaire.png){fig-alt="Détail de la trame 1413 : une flèche désigne la ligne HTML Form URL Encoded: application/x-www-form-urlencoded." width=100%}
@@ -236,14 +239,20 @@ Que remarquez-vous ?
 :::
 
 ::: {.callout-note title="Question 14"}
-Que représente `44.228.249` ?
+Que représente `44.228.249.3` ?
 :::
 
-Refaites la même chose avec le site suivant :
-<https://nsirennes.fr/wp-login.php>
+Observez maintenant une page sécurisée, **sans vous connecter à aucun compte** :
 
-- Lancer une « Connexion » avec un login/password quelconque.
-- Puis filtrer les trames Wireshark avec `ip.dst == 164.132.47.68`.
+1. Démarrez une nouvelle capture.
+2. Visitez <https://example.com>, puis arrêtez la capture.
+3. Appliquez le filtre `tls or quic`.
+4. Sélectionnez des paquets et lisez leur détail dans la zone 2.
+
+::: {.callout-note title="Question 15"}
+Pouvez-vous lire le contenu de la page dans la capture ? Comparez avec ce que
+vous avez observé à la question 13.
+:::
 
 ## Vérification et compte rendu
 

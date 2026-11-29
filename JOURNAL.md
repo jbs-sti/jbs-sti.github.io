@@ -387,6 +387,9 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   (nsirennes.fr), zone 3 au lieu de zone 2, filtres imprécis.
 - Les captures montrent l'adresse MAC et l'IPv6 du poste de l'enseignant.
 - Publication : à la demande.
+- « oui applique » : corrections appliquées (essai sur nsirennes.fr remplacé
+  par une visite HTTPS sans connexion, question 15 ajoutée, zone 2, filtres,
+  IP complète, français). Captures non masquées.
 
 ### 2026-11-29 — cours/bts2-cours-tcp-udp
 
