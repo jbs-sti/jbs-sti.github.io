@@ -2,15 +2,15 @@
 
 ## Protocole d'orchestration
 
-Claude Code est chef de projet et vérificateur ; l'enseignant fusionne.
-Chaque ressource est écrite par un modèle et relue par l'autre :
+Claude Code est chef de projet ; l'enseignant fusionne.
 
-| Type | Rédaction | Relecture et réécriture | Vérification |
-|---|---|---|---|
-| cours, fiche, exercices | Codex (`docs/redaction-codex.md`) | sous-agent `relecteur` | sous-agent `verificateur` |
-| tp | sous-agent `redacteur` | Codex (`docs/relecture.md`) | sous-agent `verificateur` |
+| Type | Rédaction et correction | Signalement des erreurs |
+|---|---|---|
+| cours | Codex (`docs/redaction-codex.md`) | Claude Code, une seule fois |
+| tp, fiche, exercices | Claude (sous-agent `redacteur`) | Claude Code, une seule fois |
 
-Les deux relecteurs appliquent les mêmes consignes, `docs/relecture.md`.
+Codex n'écrit que les cours. Il n'y a ni relecteur ni sous-agent
+vérificateur.
 Les cours suivent la méthode « premier principe, exemple concret, méthode »
 décrite dans `docs/redaction-codex.md` : courts, simples, illustrés.
 
@@ -38,64 +38,49 @@ décrite dans `docs/redaction-codex.md` : courts, simples, illustrés.
    (`order`, `duree`, prérequis, liens permis ou interdits), ressources qui
    dépendent de celle-ci (titres, exemples, vocabulaire à garder).
 2. **Rédaction** :
-   - **cours, fiche, exercices** : lancer Codex, seul, sans pipe ni `&&`,
-     avec un délai d'exécution de 10 minutes (le délai par défaut coupe les
-     rédactions longues) :
+   - **cours** : lancer Codex, seul, sans pipe ni `&&`, avec un délai
+     d'exécution de 10 minutes (le délai par défaut coupe les rédactions
+     longues) :
 
      ```bash
      codex exec -s workspace-write -o .review/codex.md "Lis docs/redaction-codex.md et rédige la ressource décrite dans .review/consigne.md."
      ```
 
-   - **tp** : sous-agent `redacteur`, avec la même consigne.
+   - **tp, fiche, exercices** : sous-agent `redacteur`, avec la même
+     consigne. Codex n'intervient pas.
 
    Puis contrôler `git status` : seul le dossier de la ressource (et les
    index créés par `scripts/nouveau.py`) a changé ; sinon, annuler le reste.
-3. **Vérification** : sous-agent `verificateur`. Si le verdict est
-   À REPRENDRE, renvoyer les constats au rédacteur de la ressource. Pour
-   Codex, les écrire dans `.review/constats.md` et lancer, seul et avec le
-   même délai :
+3. **Commit du premier jet** sur la branche de travail, pour que les
+   corrections apparaissent seules dans `git diff`.
+4. **Signalement, une seule fois** : Claude Code lit lui-même la ressource,
+   sans la réécrire, et relève les erreurs et imprécisions :
+   - exactitude technique : calculs refaits, ports, commandes, noms de
+     messages, plateforme indiquée ;
+   - niveau : vocabulaire défini, vouvoiement et, pour un cours, la méthode
+     de `docs/redaction-codex.md` ;
+   - conformité : `AGENTS.md` (métadonnées, `draft`, sections du gabarit,
+     `fig-alt`, équivalent PDF).
+
+   Il écrit les constats, avec leur ligne, dans `.review/constats.md`.
+5. **Rectification** par l'auteur de la ressource. Pour un cours, lancer
+   Codex, seul et avec le même délai :
 
    ```bash
    codex exec -s workspace-write -o .review/codex.md "Lis docs/redaction-codex.md et corrige la ressource selon .review/constats.md."
    ```
 
-   puis vérifier de nouveau. Après deux allers-retours sans CONFORME,
-   s'arrêter et consulter l'enseignant.
-4. **Commit du premier jet** sur la branche de travail, pour que les
-   modifications du relecteur apparaissent seules dans `git diff`.
-5. **Relecture croisée**, d'après `docs/relecture.md`, sur le diff de la
-   branche par rapport à `main` :
-   - ressource écrite par Codex : sous-agent `relecteur` ;
-   - ressource écrite par Claude (tp) : Codex, seul et avec le même délai :
-
-     ```bash
-     codex exec -s workspace-write -o .review/codex.md "Lis docs/relecture.md et applique-le au diff de la branche courante par rapport à main."
-     ```
-
-6. **Contrôle des modifications du relecteur** :
-   - `git status` : seuls des `index.qmd` de ressources du diff ont changé ;
-     sinon, annuler les autres changements ;
-   - pour chaque réécriture R ou P du rapport, comparer « Avant » au texte
-     réellement retiré dans `git diff`, et juger l'exactitude technique et
-     le respect de la syntaxe Quarto ;
-   - annuler une à une les réécritures refusées ;
-   - traiter les constats BLOQUANT de la partie A : correction par le
-     rédacteur de la ressource, jamais par le relecteur.
-7. **Tableau à l'enseignant**, dans la réponse et dans la PR :
-
-   | ID | Niveau | Critère | Avant | Après | Décision du chef de projet |
-   |---|---|---|---|---|---|
-
-8. **Nouvelle vérification** par le `verificateur` : il faut CONFORME.
-9. **Une seule relance du relecteur** au plus, et seulement si l'étape 6 a
-   entraîné des corrections de fond.
-10. **Publication de la branche** : commit, `git push -u origin <branche>`,
-    puis pull request vers `main` (`gh pr create --base main`). La
-    description donne ce qui a été fait, ce qui reste incertain (section
-    « Incertitudes » du rapport du rédacteur comprise), ce que l'enseignant
-    doit relire en priorité, le verdict du vérificateur et le tableau des
-    réécritures.
-11. **Journal** : ajouter une entrée à `JOURNAL.md`, dans le même commit.
+   Pas de second tour de signalement : un constat non traité ou contesté est
+   écrit dans la PR, et l'enseignant tranche.
+6. **Contrôles** : `scripts/verifier_sources.py`, `quarto render` de la
+   ressource, présence de la page HTML et du PDF. Un contrôle en échec
+   retourne à l'auteur.
+7. **Publication de la branche** : commit, `git push -u origin <branche>`,
+   puis pull request vers `main` (`gh pr create --base main`). La
+   description donne ce qui a été fait, ce qui reste incertain (section
+   « Incertitudes » du rapport de l'auteur comprise), ce que l'enseignant
+   doit relire en priorité, les constats signalés et leur sort.
+8. **Journal** : ajouter une entrée à `JOURNAL.md`, dans le même commit.
 
 ### Publication d'une ressource
 
@@ -120,9 +105,8 @@ jet n'est jamais publié directement.
 ### Si Codex est indisponible
 
 Si Codex échoue (limite d'usage, panne), attendre qu'il redevienne
-disponible pour les cours : leur style est confié à Codex. Pour une
-relecture de TP, le sous-agent `relecteur` peut le remplacer. Le signaler
-dans la PR et dans le journal.
+disponible pour les cours : leur style est confié à Codex. Le signaler à
+l'enseignant et dans le journal.
 
 ### Interdits
 
