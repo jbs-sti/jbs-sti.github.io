@@ -1,0 +1,128 @@
+---
+title: "TCP et UDP"
+description: "Une présentation animée de la couche transport : ports, connexion TCP, retransmission, UDP et choix du protocole."
+type: cours
+domaine: reseaux
+chapitre: "06 — Protocoles"
+categories: [cours, reseaux]
+mots-cles: [TCP, UDP, port, socket, poignée de main, accusé de réception, retransmission, datagramme, segment]
+objectifs:
+  - "Expliquer le rôle des ports."
+  - "Décrire l’ouverture et la fermeture d’une connexion TCP."
+  - "Suivre les numéros de séquence et d’acquittement."
+  - "Choisir entre TCP et UDP selon le besoin."
+prerequis:
+  - "Adresse IPv4"
+  - "Modèle TCP/IP"
+duree: "1 h"
+order: 5
+date-modified: 2026-11-29
+draft: true
+lang: fr
+---
+
+## Objectifs et prérequis
+
+Vous allez comparer les deux protocoles de la couche transport. Vous devez
+savoir qu’un paquet **IP** va d’une machine à une autre.
+
+## Situation de départ
+
+Un client télécharge `cours.pdf`. IP ne garantit ni l’arrivée ni l’ordre des
+paquets. Qui s’en occupe ?
+
+## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/tcp-udp.html" title="Présentation animée : TCP et UDP"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir la présentation en grand](fichiers/tcp-udp.html){target="_blank"}
+
+Cliquez dans la présentation, puis avancez avec la flèche droite.
+La touche **F** met en plein écran et la touche **P** met en pause.
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+La présentation animée se trouve sur la page web de ce cours, sur
+<https://jbs-sti.github.io/>. Les sections suivantes en reprennent le contenu.
+
+:::
+
+## Observer et appliquer
+
+### Les ports
+
+L’adresse **IP** désigne la machine ; le **port** désigne le programme. Le couple
+`IP:port` forme une **prise** (*socket*). Les ports 0 à 1023 sont bien connus ;
+le client utilise un port éphémère choisi par le système.
+
+![TCP ouvre une connexion ; UDP envoie directement.](img/echanges.svg){fig-alt="À gauche, TCP : le client envoie SYN, le serveur répond SYN-ACK, le client envoie ACK, puis viennent les données. À droite, UDP : une requête puis une réponse, sans connexion." width=95%}
+
+### TCP : numéroter, acquitter, retransmettre
+
+Les numéros sont **relatifs** (ils partent de 0).
+
+| Échange | Message |
+|:---|:---|
+| Le serveur envoie | `seq=1`, 1000 octets |
+| Le client acquitte | `ack=1001` |
+| Le segment `seq=1001` est perdu | rien n’arrive |
+| Le segment suivant arrive | `seq=2001` |
+| Le client redemande | `ack=1001` |
+| Le serveur retransmet | `seq=1001` |
+| Le client a tout reçu | `ack=3001` |
+
+La connexion se ferme dans chaque sens : **FIN**, puis **ACK**.
+
+### Les en-têtes
+
+Un en-tête **TCP** compte au moins **20 octets** : ports, numéros de séquence et
+d’acquittement, drapeaux, fenêtre, somme de contrôle. Un en-tête **UDP** compte
+**8 octets** : port source, port destination, longueur, somme de contrôle.
+
+### Comparer
+
+| Critère | TCP | UDP |
+|:---|:---|:---|
+| Connexion | oui | non |
+| Accusés de réception | oui | non |
+| En cas de perte | retransmission | pas de renvoi |
+| Ordre | rétabli | non garanti |
+| Bloc | segment | datagramme |
+| Exemples | HTTPS 443, SSH 22, SMTP 25 | DNS 53, DHCP 67/68, NTP 123 |
+
+DNS utilise aussi **TCP** si la réponse est trop grosse. **QUIC** (HTTP/3)
+assure la fiabilité au-dessus d’UDP.
+
+## Exercices de vérification
+
+1. Quels sont les trois messages d’ouverture d’une connexion TCP ?
+2. Le client a reçu les octets 1 à 2000. Quel `ack` envoie-t-il ?
+3. Un datagramme UDP porte 40 octets de données. Quelle longueur annonce-t-il ?
+4. Pourquoi une visio préfère-t-elle UDP ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+1. SYN, SYN-ACK, ACK.
+2. `ack=2001` : le prochain octet attendu.
+3. 8 + 40 = 48 octets.
+4. Un renvoi arriverait trop tard ; mieux vaut un court blanc.
+:::
+
+## Synthèse
+
+- Le **port** désigne le programme visé.
+- **TCP** ouvre une connexion, numérote, acquitte et retransmet.
+- **UDP** envoie sans connexion, avec un en-tête de 8 octets.
+- On choisit selon le besoin : tout recevoir, ou recevoir vite.
+
+## Pour aller plus loin
+
+- [RFC 9293, Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293.html)
+- [RFC 768, User Datagram Protocol](https://www.rfc-editor.org/rfc/rfc768.html)
