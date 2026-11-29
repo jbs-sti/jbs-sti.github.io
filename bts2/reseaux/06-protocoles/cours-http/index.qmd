@@ -1,0 +1,154 @@
+---
+title: "La requête HTTP"
+description: "Une présentation animée : la requête, la réponse, GET et POST, HTTPS et les codes de statut."
+type: cours
+domaine: reseaux
+chapitre: "06 — Protocoles"
+categories: [cours, reseaux]
+mots-cles: [HTTP, HTTPS, requête, réponse, GET, POST, en-têtes, cookie, code de statut]
+objectifs:
+  - "Lire une requête et une réponse HTTP."
+  - "Distinguer les méthodes GET et POST."
+  - "Expliquer ce que HTTPS protège."
+  - "Interpréter les codes 200, 301, 403, 404 et 500."
+prerequis:
+  - "Notion de client et de serveur"
+duree: "1 h"
+order: 5
+date-modified: 2026-11-29
+draft: true
+lang: fr
+---
+
+## Objectifs et prérequis
+
+Vous allez suivre ce qu'un navigateur envoie à un serveur, et ce qu'il reçoit.
+Il vous suffit de savoir qu'un **client** demande et qu'un **serveur** répond.
+
+## Situation de départ
+
+Vous cherchez « snt seconde » sur un moteur de recherche, puis vous vous
+connectez à votre compte. Qu'est-ce qui circule sur le réseau ?
+
+## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/requete-http.html" title="Présentation animée : la requête HTTP"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir la présentation en grand](fichiers/requete-http.html){target="_blank"}
+
+Cliquez dans la présentation, puis avancez avec la flèche droite.
+La touche **F** met en plein écran et la touche **P** met en pause.
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+La présentation animée se trouve sur la page web de ce cours, sur
+<https://jbs-sti.github.io/>. Les sections suivantes en reprennent le contenu.
+
+:::
+
+## Observer et appliquer
+
+**HTTP** est le langage commun du navigateur et du serveur. Le navigateur envoie
+une **requête**, le serveur renvoie une **réponse**.
+
+![Un échange HTTP : une requête, puis une réponse.](img/echange.svg){fig-alt="Le navigateur envoie la requête GET /search?q=snt+seconde avec méthode, en-têtes et ligne vide. Le serveur répond HTTP/1.1 200 OK avec en-têtes, ligne vide et corps contenant la page HTML." width=95%}
+
+### La requête GET
+
+Plateforme : navigateur web, HTTP/1.1.
+
+```text
+GET /search?q=snt+seconde&lang=fr HTTP/1.1
+Host: www.moteur.fr
+User-Agent: Mozilla/5.0 (Windows NT 10.0) Firefox/128.0
+Accept-Language: fr-FR
+Cookie: session=a8f3e2; theme=sombre
+
+```
+
+La première ligne donne la **méthode**, la ressource et la version. Les
+**en-têtes** précisent le site, le navigateur, la langue et les cookies. La
+**ligne vide** les termine.
+
+### La réponse
+
+```text
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Set-Cookie: derniere_recherche=snt
+
+<!DOCTYPE html> <html> … 3 résultats … </html>
+```
+
+La première ligne donne le **code de statut**. Après la ligne vide vient le
+**corps** : ici, la page. `Set-Cookie` demande au navigateur de garder un cookie.
+
+### La requête POST
+
+```text
+POST /login HTTP/1.1
+Host: www.moteur.fr
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 30
+
+identifiant=eleve&mdp=1234abcd
+```
+
+Les données sont dans le **corps**, et non dans l'URL. `Content-Length` donne la
+taille du corps en octets. L'exemple est simplifié : un navigateur enverrait
+aussi d'autres en-têtes, dont `Cookie`.
+
+| Question | GET | POST |
+|:---|:---|:---|
+| Pour quoi faire ? | demander | envoyer |
+| Où sont les données ? | dans l'URL | dans le corps |
+| Chiffrement | aucun sans HTTPS | aucun sans HTTPS |
+
+### HTTPS
+
+En HTTP, une personne placée sur le trajet peut lire le mot de passe. En
+**HTTPS**, elle ne voit que des données chiffrées.
+
+### Les codes de statut
+
+| Code | Nom officiel | Sens |
+|:---|:---|:---|
+| 200 | OK | succès |
+| 301 | Moved Permanently | la page a déménagé |
+| 403 | Forbidden | accès interdit |
+| 404 | Not Found | page introuvable |
+| 500 | Internal Server Error | le serveur a planté |
+
+## Exercices de vérification
+
+1. Dans quelle partie de la requête GET se trouve la recherche ?
+2. Combien d'octets contient le corps `identifiant=eleve&mdp=1234abcd` ?
+3. Un mot de passe envoyé en POST avec HTTP est-il protégé ?
+4. Quel code recevez-vous pour une adresse mal tapée sur un site ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+1. Dans l'URL, sur la première ligne.
+2. 30 octets : un par caractère.
+3. Non. Seul HTTPS le chiffre.
+4. En général, 404.
+:::
+
+## Synthèse
+
+- La **requête** : une méthode, des en-têtes, une ligne vide, parfois un corps.
+- La **réponse** : un code de statut, des en-têtes, une ligne vide, un corps.
+- **GET** demande, **POST** envoie.
+- Sans **HTTPS**, tout circule en clair.
+
+## Pour aller plus loin
+
+- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [MDN, Aperçu de HTTP](https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Overview)
