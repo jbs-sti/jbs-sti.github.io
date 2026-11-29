@@ -376,6 +376,17 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-11-29 — cours/bts2-cours-tcp-udp
+
+- Demande de l'enseignant : « ajoute celui là aussi dans bts2 »
+  (`TCP et UDP animés.html`).
+- `06-protocoles/cours-tcp-udp` (brouillon) et partie TCP et UDP de l'index.
+  Présentation intégrée, Nunito embarquée ; résumé imprimable et exercices
+  rédigés par Claude Code.
+- Signalé, non corrigé : « Le réseau IP découpe en paquets » (le découpage
+  des données revient au transport ; IP les encapsule).
+- Publication : à la demande de l'enseignant.
+
 ### 2026-11-29 — cours/bts2-cours-dns
 
 - Demande de l'enseignant : « le cours sur la résolution DNS des bts2 »

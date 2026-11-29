@@ -15,6 +15,11 @@ listing:
     type: grid
     sort: "order"
     fields: [title, description]
+  - id: tcp-udp
+    contents: "*-tcp*/index.qmd"
+    type: grid
+    sort: "order"
+    fields: [title, description]
 ---
 
 ## 1 — OSI et TCP/IP
@@ -33,4 +38,5 @@ Ressources à venir.
 
 ## 4 — TCP et UDP
 
-Ressources à venir.
+::: {#tcp-udp}
+:::
