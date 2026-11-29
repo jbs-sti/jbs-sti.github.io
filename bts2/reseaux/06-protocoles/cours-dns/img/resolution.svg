@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="sans-serif" font-size="14" text-anchor="middle">
+  <g fill="#fff" stroke="#000" stroke-width="2">
+    <rect x="10" y="125" width="110" height="50" rx="6"/>
+    <rect x="240" y="125" width="130" height="50" rx="6" fill="#ddd"/>
+    <rect x="490" y="20" width="140" height="50" rx="6"/>
+    <rect x="490" y="125" width="140" height="50" rx="6"/>
+    <rect x="490" y="230" width="140" height="50" rx="6"/>
+  </g>
+  <g font-weight="bold">
+    <text x="65" y="155">Client</text>
+    <text x="305" y="155">Résolveur</text>
+    <text x="560" y="50">Racine</text>
+    <text x="560" y="155">TLD .com</text>
+    <text x="560" y="255">Autorité</text>
+  </g>
+  <g stroke="#000" stroke-width="2" fill="none">
+    <path d="M120 138H232"/>
+    <path d="M240 164H128" stroke-dasharray="7 4"/>
+    <path d="M370 130L482 50"/>
+    <path d="M370 150H482"/>
+    <path d="M370 170L482 250"/>
+  </g>
+  <path d="M240 138l-13-6v12zM120 164l13-6v12zM490 45l-14 2 8 11zM490 150l-13-6v12zM490 255l-6-13-8 11z"/>
+  <text x="180" y="128">1. question</text>
+  <text x="180" y="186">5. réponse</text>
+  <text x="405" y="80">2</text>
+  <text x="430" y="143">3</text>
+  <text x="405" y="232">4</text>
+</svg>

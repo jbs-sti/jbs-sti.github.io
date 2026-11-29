@@ -10,6 +10,11 @@ listing:
     type: grid
     sort: "order"
     fields: [title, description]
+  - id: dns
+    contents: "*-dns*/index.qmd"
+    type: grid
+    sort: "order"
+    fields: [title, description]
 ---
 
 ## 1 — OSI et TCP/IP
@@ -23,7 +28,8 @@ Ressources à venir.
 
 ## 3 — DNS
 
-Ressources à venir.
+::: {#dns}
+:::
 
 ## 4 — TCP et UDP
 

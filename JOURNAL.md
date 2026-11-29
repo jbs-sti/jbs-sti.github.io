@@ -376,6 +376,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-11-29 — cours/bts2-cours-dns
+
+- Demande de l'enseignant : « le cours sur la résolution DNS des bts2 »
+  (`La résolution DNS animée.html`).
+- `06-protocoles/cours-dns` (brouillon) et partie DNS de l'index du
+  chapitre. Présentation intégrée, Nunito embarquée, « appuyez » au lieu de
+  « appuie » ; résumé imprimable et exercices rédigés par Claude Code.
+- Publication : à la demande de l'enseignant.
+
 ### 2026-11-29 — cours/bts2-cours-http-publier
 
 - Demande de l'enseignant : « publie le cours HTTP » (PR #124 et #125
