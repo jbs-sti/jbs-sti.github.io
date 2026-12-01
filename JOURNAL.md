@@ -16,12 +16,9 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
-- SNT « 02 — Le Web » : quatre animations en brouillon (branche
-  `cours/snt-web-animations`, PR ouverte), `cours-anime-affichage-page`
-  (order 28, livret 2), `cours-anime-client-serveur` (36),
-  `cours-anime-http-get-post` (37) et `cours-anime-javascript-php` (38),
-  pour le livret 3. **À faire** : relecture par l'enseignant, contrôle des PDF
-  de la CI, puis publication à sa demande.
+- SNT « 02 — Le Web » : quatre animations (`cours-anime-*`) fusionnées
+  (PR #134), publication en cours (branche `cours/snt-web-animations-publier`,
+  PR ouverte). Elles sont en ligne à la fusion de cette PR.
 
 - SNT, rubrique « Évaluation » (`snt/evaluation/`, branche
   `infra/snt-evaluation`, PR #119) : chaque élève voit ses notes en tapant
@@ -385,6 +382,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+### 2026-12-01 — cours/snt-web-animations-publier
+
+- L'enseignant signale la fusion (« PR fusionné ») de la PR #134 ; publication
+  préparée comme annoncé après fusion, à valider en fusionnant cette PR.
+- Les quatre `snt/02-web/cours-anime-*` passés en `draft: false`.
+- Vérification : rendu HTML local sans erreur ; contrôles de `verifier_site.py`
+  OK sur ces pages HTML et sur les PDF produits par la CI de la PR #134 (PDF
+  impossible à rendre en local). Corrigés des exercices visibles dans les PDF.
 
 ### 2026-12-01 — cours/snt-web-animations
 
