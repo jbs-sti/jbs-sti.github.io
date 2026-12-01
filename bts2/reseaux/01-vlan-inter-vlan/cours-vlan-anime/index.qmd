@@ -143,5 +143,7 @@ Sans routeur, P1 peut-il joindre P2 ? Et E2 ?
 
 L’animation simplifie : elle ne montre ni l’apprentissage des adresses MAC, ni le protocole STP, qui évite les boucles entre commutateurs.
 
+Référence : norme IEEE 802.1Q, *Bridges and Bridged Networks* (étiquette de VLAN).
+
 [Cours — Les VLAN](../cours-vlan/index.qmd) · [TP 1 — Segmenter un réseau avec des VLAN](../tp-vlan/index.qmd) ·
 [Cours — Le routage inter-VLAN](../cours-routage-inter-vlan/index.qmd).
