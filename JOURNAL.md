@@ -19,9 +19,8 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 - SNT « 02 — Le Web » : quatre animations (`cours-anime-*`), fusionnées et
   publiées le 2026-12-01 (PR #134 et #135).
 - SNT, nouvelle section « 04 — Révision » : `fiche-revision-livrets-2-3`
-  (PDF de l'enseignant `SNT_Web_Revision_Livrets2-3.pdf`, repris tel quel en
-  HTML, brouillon, branche `cours/snt-web-revision`, PR ouverte). **À faire** :
-  relecture, puis publication à la demande de l'enseignant.
+  fusionnée (PR #136), publication en cours (branche
+  `cours/snt-web-revision-publier`, PR ouverte). En ligne à la fusion.
 
 - SNT, rubrique « Évaluation » (`snt/evaluation/`, branche
   `infra/snt-evaluation`, PR #119) : chaque élève voit ses notes en tapant
@@ -385,6 +384,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+### 2026-12-01 — cours/snt-web-revision-publier
+
+- Demande de l'enseignant : « mets en ligne ce document » (fiche de révision),
+  puis « PR validé » après la fusion de la PR #136.
+- `snt/04-revision/fiche-revision-livrets-2-3` passé en `draft: false`.
+- Vérification : `verifier_sources.py` 0 erreur ; `verifier_site.py` OK sur la
+  page HTML rendue en local et le PDF (2 pages) de la CI de la PR #136.
+  Signalé : l'URL d'exemple du GET dépasse un peu la marge dans le PDF.
 
 ### 2026-12-01 — cours/snt-web-revision
 
