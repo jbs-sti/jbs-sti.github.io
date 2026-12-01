@@ -37,7 +37,11 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   chapitre scindée en « VLAN », « Routage inter-VLAN » et « Pour les deux
   parties » (listes par nom de dossier : `cours-vlan*`, `tp-vlan*`,
   `cours-routage*`, `tp-routage*`, `exercices-…`, `fiche-*`), et nouveau
-  `cours-vlan-anime` (20 étapes au clic). **À faire** : vérifier dans Packet
+  `cours-vlan-anime`. PR #131 fusionnée ; puis reprise « premier principe »
+  et tous les ports des 2960 (26 écrans, branche
+  `cours/bts2-vlan-animation-principes`, PR ouverte). L'enseignant a demandé
+  la publication (« ok publie sur site ») : à faire **après fusion de cette
+  reprise**. **À faire** : vérifier dans Packet
   Tracer la valeur « Vlans allowed on trunk » (1-4094 ou 1-1005) ; les
   étiquettes Fa0/1 et Fa0/11 sont barrées dans `cours-vlan/img/vlan-lycee.svg`.
 
@@ -1344,3 +1348,17 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   l'enseignant. A2 (aucune source) corrigé.
 - Points à relire par l'enseignant : comportement par défaut de Gi0/1 et
   sortie `show interfaces trunk` dans Packet Tracer.
+
+### 2026-12-01 — cours/bts2-vlan-animation-principes
+
+- Remarques de l'enseignant après la PR #131 : « je ne vois pas tous les
+  ports du switch » et « le cours n'est pas first principle » ; puis « ok
+  publie sur site ».
+- Animation (26 écrans) et version écrite : besoin des VLAN (diffusions, IP
+  qui ne protège pas, un commutateur par groupe), puis besoin du trunk et de
+  l'étiquette ; 24 ports Fa et 2 ports Gi dessinés, schéma SVG refait.
+- Signalement (vérificateur, ancien protocole, avant la mise à jour de
+  CLAUDE.md) : PDF sans présentation des postes ni du domaine de diffusion,
+  ordre besoin/solution, ports du VLAN 1 ; corrigés par Claude, auteur de
+  la ressource. Pas de second tour.
+- Publication : différée à la fusion de cette reprise.
