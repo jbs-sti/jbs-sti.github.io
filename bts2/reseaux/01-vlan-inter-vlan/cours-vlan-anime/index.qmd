@@ -1,0 +1,149 @@
+---
+title: "Cours animé — Les VLAN"
+description: "Voir une diffusion, le découpage en VLAN, l’étiquette 802.1Q et le trunk, un clic par étape."
+type: cours
+domaine: reseaux
+chapitre: "01 — VLAN et routage inter-VLAN"
+categories: [cours, reseaux]
+mots-cles: [VLAN, domaine de diffusion, port d’accès, trunk, 802.1Q, VLAN natif, animation]
+objectifs:
+  - "Suivre le trajet d’une diffusion avant et après la création de VLAN."
+  - "Expliquer où l’étiquette 802.1Q est ajoutée puis retirée."
+  - "Reconnaître les commandes de configuration et de vérification sur un 2960."
+prerequis:
+  - "Adressage IPv4 : réseau, masque"
+  - "Rôle d’un commutateur"
+  - "Rôle d’ARP : trouver l’adresse MAC d’un voisin"
+duree: "30 min"
+order: 12
+date-modified: 2026-12-01
+draft: true
+lang: fr
+resources:
+  - fichiers/
+---
+
+## Objectifs et prérequis
+
+Vous allez suivre une trame, pas à pas, avant et après la création de VLAN.
+Vous connaissez l’adressage IPv4, le rôle d’un commutateur et le rôle d’ARP.
+
+## Situation de départ
+
+Un lycée veut séparer les professeurs des élèves, dans deux bâtiments reliés par leurs commutateurs 2960.
+
+![Lycée : les mêmes VLAN sur deux commutateurs 2960 ; tous les postes sont en /24.](img/vlan-lycee.svg){fig-alt="SW1 et SW2 sont reliés par Gi0/1 en trunk 802.1Q. Sur chaque commutateur, Fa0/1 dessert un professeur du VLAN 10, Fa0/11 un élève du VLAN 20. SW1 : P1 192.168.10.11, E1 192.168.20.11. SW2 : P2 192.168.10.12, E2 192.168.20.12. Masque /24 pour tous." width=95%}
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/animation-vlan.html" title="Animation : les VLAN, étape par étape" style="width:100%;aspect-ratio:16/9;border:2px solid #16150F;border-radius:12px" allow="fullscreen" allowfullscreen></iframe>
+```
+
+[Ouvrir l’animation seule](fichiers/animation-vlan.html){target="_blank"}. Cliquez dans l’image pour avancer. Au clavier : flèche droite (suite), flèche gauche (retour), `P` (pause), `F` (plein écran).
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+**Animation en ligne :** <https://jbs-sti.github.io/bts2/reseaux/01-vlan-inter-vlan/cours-vlan-anime/fichiers/animation-vlan.html>. La suite de ce document en reprend toutes les étapes.
+
+:::
+
+## Comprendre le mécanisme
+
+Une **diffusion** est une trame envoyée à tous (adresse MAC `FF:FF:FF:FF:FF:FF`). La demande **ARP** « Qui a 192.168.10.12 ? » en est une.
+
+| Terme | Sens |
+|:---|:---|
+| VLAN | réseau local virtuel : il découpe un commutateur en commutateurs logiques |
+| Port d’accès | port d’un seul VLAN ; les trames y circulent sans étiquette |
+| Trunk 802.1Q | lien qui transporte plusieurs VLAN, repérés par une étiquette |
+| VLAN natif | VLAN dont les trames traversent le trunk sans étiquette (VLAN 1 par défaut) |
+| Niveau 3 | niveau IP : celui d’un équipement qui route entre réseaux |
+
+1. **Sans VLAN**, la diffusion de P1 atteint E1, P2 et E2 : un seul domaine de diffusion. Les élèves reçoivent les demandes des professeurs.
+2. **On crée les VLAN** : ports Fa0/1 à 10 dans le VLAN 10, ports Fa0/11 à 20 dans le VLAN 20, en mode accès.
+3. **Sans trunk**, ici, Gi0/1 reste un port d’accès du VLAN 1 : la diffusion du VLAN 10 n’atteint pas SW2.
+4. **Avec le trunk**, P1 envoie une trame sans étiquette. SW1 ajoute l’étiquette avant d’émettre la trame sur Gi0/1.
+5. **SW2** lit le numéro de VLAN, retire l’étiquette et livre la diffusion aux seuls ports du VLAN 10.
+6. **P2 répond à P1 seul.** Sur le trunk, la réponse porte aussi l’étiquette 10.
+7. **E1 diffuse à son tour** : étiquette 20 sur le trunk, et seul E2 reçoit la demande côté SW2.
+8. **Le VLAN natif** circule sans étiquette ; il doit être le même aux deux bouts du trunk.
+9. **D’un VLAN à l’autre**, P1 ne peut pas joindre E2 sans équipement de niveau 3.
+
+L’étiquette 802.1Q occupe **4 octets**, entre l’adresse MAC source et le champ Type. La somme de contrôle (FCS) est recalculée.
+
+| Champ | Taille | Contenu |
+|:---|:---|:---|
+| TPID | 16 bits | `0x8100` : la trame est étiquetée |
+| PCP | 3 bits | priorité |
+| DEI | 1 bit | trame éliminable en cas de congestion |
+| VID | 12 bits | numéro du VLAN (10 ou 20 ici) |
+
+## Observer et appliquer
+
+**Cisco Packet Tracer — 2960 (IOS)**, sur chacun des deux commutateurs, en mode de configuration globale :
+
+```text
+vlan 10
+ name PROFS
+vlan 20
+ name ELEVES
+interface range fa0/1 - 10
+ switchport mode access
+ switchport access vlan 10
+interface range fa0/11 - 20
+ switchport mode access
+ switchport access vlan 20
+interface gi0/1
+ switchport mode trunk
+end
+show vlan brief
+show interfaces trunk
+```
+
+Sorties attendues sur SW1 (abrégées) :
+
+```text
+SW1# show vlan brief
+VLAN Name       Status    Ports
+1    default    active    Fa0/21, Fa0/22, Fa0/23, Fa0/24, Gi0/2
+10   PROFS      active    Fa0/1, Fa0/2, Fa0/3, … Fa0/10
+20   ELEVES     active    Fa0/11, Fa0/12, Fa0/13, … Fa0/20
+
+SW1# show interfaces trunk
+Port     Mode    Encapsulation   Status      Native vlan
+Gi0/1    on      802.1q          trunking    1
+
+Port     Vlans allowed on trunk
+Gi0/1    1-4094
+
+Port     Vlans allowed and active in management domain
+Gi0/1    1,10,20
+```
+
+Gi0/1 n’apparaît plus dans `show vlan brief` : ce n’est plus un port d’accès.
+
+## Exercices de vérification
+
+Sans routeur, P1 peut-il joindre P2 ? Et E2 ?
+
+**Corrigé :** P2 oui (même VLAN et même réseau /24), E2 non.
+
+## Synthèse
+
+- Un VLAN est un domaine de diffusion ; en pratique, on lui associe un réseau IP.
+- Port d’accès : un seul VLAN, sans étiquette.
+- Trunk 802.1Q : plusieurs VLAN, étiquette de 4 octets.
+- Le VLAN natif reste sans étiquette sur le trunk.
+- D’un VLAN à l’autre, il faut un équipement de niveau 3.
+
+## Pour aller plus loin
+
+L’animation simplifie : elle ne montre ni l’apprentissage des adresses MAC, ni le protocole STP, qui évite les boucles entre commutateurs.
+
+Référence : norme IEEE 802.1Q, *Bridges and Bridged Networks* (étiquette de VLAN).
+
+[Cours — Les VLAN](../cours-vlan/index.qmd) · [TP 1 — Segmenter un réseau avec des VLAN](../tp-vlan/index.qmd) ·
+[Cours — Le routage inter-VLAN](../cours-routage-inter-vlan/index.qmd).

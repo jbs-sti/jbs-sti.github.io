@@ -3,42 +3,43 @@ title: "01 — VLAN et routage inter-VLAN"
 description: "Ressources du chapitre : VLAN, ports d’accès et trunk 802.1Q, routage entre VLAN."
 format:
   html: default
-# Une liste par type de ressource, dans l'ordre : cours, fiches, exercices, TP.
+# Deux sous-sections, d'après le nom des dossiers ; la fiche couvre les deux.
 listing:
-  - id: cours
-    contents: "*/index.qmd"
-    include:
-      type: cours
+  - id: vlan
+    contents:
+      - "cours-vlan*/index.qmd"
+      - "tp-vlan*/index.qmd"
+      - "exercices-vlan*/index.qmd"
     type: grid
     sort: "order"
     fields: [title, description]
-  - id: fiche
-    contents: "*/index.qmd"
-    include:
-      type: fiche
+  - id: routage
+    contents:
+      - "cours-routage*/index.qmd"
+      - "tp-routage*/index.qmd"
+      - "exercices-routage*/index.qmd"
     type: grid
     sort: "order"
     fields: [title, description]
-  - id: tp
-    contents: "*/index.qmd"
-    include:
-      type: tp
+  - id: commun
+    contents:
+      - "fiche-*/index.qmd"
     type: grid
     sort: "order"
     fields: [title, description]
 ---
 
-## Cours
+## VLAN
 
-::: {#cours}
+::: {#vlan}
 :::
 
-## Fiches
+## Routage inter-VLAN
 
-::: {#fiche}
+::: {#routage}
 :::
 
-## Travaux pratiques
+## Pour les deux parties
 
-::: {#tp}
+::: {#commun}
 :::

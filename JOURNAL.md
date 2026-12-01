@@ -31,17 +31,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   distribuer les coupons. À chaque nouvelle note, relancer le script et
   faire une PR qui ne change que `notes.json`.
 
-- BTS CIEL 2, chapitre 01 « VLAN et routage inter-VLAN » : deux cours
-  d'une page A4 et deux TP Packet Tracer, demandés par l'enseignant le
-  2026-11-20. **VLAN** : PR #116 (`cours-vlan`, lycée, VLAN 10 PROFS /
-  20 ELEVES ; `tp-vlan`, TP 1, Celtis 172.16.10.0/24 et 172.16.20.0/24).
-  **Routage inter-VLAN** : branche `cours/bts2-routage-inter-vlan`, partie
-  de `cours/bts2-vlan` (`cours-routage-inter-vlan`, même lycée, R1 2911 sur
-  Gi0/2 de SW1, passerelles .254 ; `tp-routage-inter-vlan`, TP 2, repart de
-  `TP1_P3_NOM.pkt`, R1 sur Gi0/2 de SW-RDC, pannes à diagnostiquer, bonus
-  3560). Les deux cours surchargent `vintage-pdf` en 9 pt pour tenir sur
-  une page. Rendu PDF impossible en local (`rsvg-convert` absent) : la CI
-  fait foi.
+- BTS CIEL 2, chapitre 01 « VLAN et routage inter-VLAN » : PR #116 (VLAN)
+  et #118 (routage inter-VLAN) fusionnées, ressources en brouillon.
+  2026-12-01 (branche `cours/bts2-vlan-animation`, PR ouverte) : page du
+  chapitre scindée en « VLAN », « Routage inter-VLAN » et « Pour les deux
+  parties » (listes par nom de dossier : `cours-vlan*`, `tp-vlan*`,
+  `cours-routage*`, `tp-routage*`, `exercices-…`, `fiche-*`), et nouveau
+  `cours-vlan-anime` (20 étapes au clic). **À faire** : vérifier dans Packet
+  Tracer la valeur « Vlans allowed on trunk » (1-4094 ou 1-1005) ; les
+  étiquettes Fa0/1 et Fa0/11 sont barrées dans `cours-vlan/img/vlan-lycee.svg`.
+
 - BTS CIEL 2, refonte conceptuelle de `cours-ospf` (demande de
   l'enseignant du 2026-11-21, plan validé) : branche
   `cours/bts2-ospf-conceptuel`, copie de travail `../jbs-sti-ospf`. Cours
@@ -1331,3 +1330,17 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   `PT-HOST-MM-1CFE` (probable coquille pour `NM`), modèle de routeur
   « 2941 », corrigé des questions 10 et 11 de la partie 2 (retiré de
   l'énoncé, non récrit ailleurs), tablette en DHCP.
+
+### 2026-12-01 — cours/bts2-vlan-animation
+
+- Demande de l'enseignant : `/animation-cours` sur les VLAN pour BTS2, après
+  scission du chapitre 01 en deux sous-sections ; plan accepté (« OK A »).
+- Ressource : bts2/reseaux/01-vlan-inter-vlan/cours-vlan-anime (référence
+  imitée : cours-vlan), écrite par Claude avec la compétence d'animation (et
+  non par Codex), donc relue par Codex.
+- Index du chapitre : trois listes par nom de dossier.
+- Vérificateur : À REPRENDRE (plan du gabarit, PDF incomplet), puis CONFORME.
+- Codex : 2 constats, 0 réécriture. A1 (index modifié) refusé : demandé par
+  l'enseignant. A2 (aucune source) corrigé.
+- Points à relire par l'enseignant : comportement par défaut de Gi0/1 et
+  sortie `show interfaces trunk` dans Packet Tracer.

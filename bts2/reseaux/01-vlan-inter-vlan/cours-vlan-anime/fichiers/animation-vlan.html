@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les VLAN animés</title>
+<style>
+@font-face{font-family:Nunito;src:url(Nunito-VF.ttf) format("truetype");font-weight:200 1000}
+:root{--paper:#F4F2EC;--paper2:#ECE9E0;--ink:#16150F;--ink2:#4A4840;--ink3:#6E6B62;--line:#8C8980;--yel:#F6D77A;--blue:#9CC3E6;--red:#C8372D;--green:#2F6B4F;--g1:#cfe6d6;--r1:#f3d2cd;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--paper);user-select:none}
+.instant,.instant *{transition:none!important}
+.mono{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.abs{position:absolute}
+.eyebrow{position:absolute;left:40px;top:20px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--ink3)}
+h1{position:absolute;left:40px;top:40px;margin:0;font-weight:1000;font-size:46px;line-height:1;text-transform:uppercase}
+.legend{position:absolute;right:40px;top:38px;display:flex;gap:12px}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:900;font-size:16px;background:#fff;white-space:nowrap;transition:opacity .4s}
+.pill.v10{background:var(--g1);border:3px solid var(--green)}
+.pill.v20{background:var(--r1);border:3px dashed var(--red)}
+.pill.rq{background:var(--yel)} .pill.rp{background:var(--blue)}
+.legend .v{opacity:0}.vl .legend .v{opacity:1}
+svg#wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+.w{stroke:var(--ink2);stroke-width:5;fill:none}
+.vl .w10{stroke:var(--green);stroke-width:7}
+.vl .w20{stroke:var(--red);stroke-width:7;stroke-dasharray:14 7}
+#trunkOut{stroke:var(--ink);stroke-width:30;opacity:0;transition:opacity .5s}
+#trunkIn{stroke:#fff;stroke-width:22;opacity:0;transition:opacity .5s}
+#trunk10{stroke:var(--green);stroke-width:5;opacity:0;transition:opacity .5s}
+#trunk20{stroke:var(--red);stroke-width:5;stroke-dasharray:12 7;opacity:0;transition:opacity .5s}
+.tk #trunkOut,.tk #trunkIn,.tk #trunk10,.tk #trunk20{opacity:1}
+.tk #uplink{opacity:0}
+#tklabel{position:absolute;left:662px;top:370px;width:276px;text-align:center;font-weight:900;font-size:18px;line-height:1.3}
+#tklabel small{display:block;font-size:15px;color:var(--ink2);font-weight:800}
+.sw{position:absolute;top:300px;width:500px;height:92px;border:2.5px solid var(--ink);border-radius:14px;background:linear-gradient(#ebe8df,#c9c5ba);box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.sw .half{position:absolute;top:38px;bottom:0;width:50%;opacity:0;transition:opacity .5s}
+.sw .h10{left:0;background:var(--g1);border-right:3px solid var(--green)}
+.sw .h20{right:0;background:var(--r1);border-left:3px dashed var(--red)}
+.sw.s10 .h10,.sw.s20 .h20{opacity:1}
+.sw b{position:absolute;left:0;right:0;top:8px;text-align:center;font-weight:1000;font-size:22px}
+.sw .vt{position:absolute;top:47px;width:220px;text-align:center;white-space:nowrap;font-weight:1000;font-size:17px;opacity:0;transition:opacity .4s}
+.sw .t10{left:12px;color:var(--green)}.sw .t20{right:12px;color:var(--red)}
+.sw.s10 .t10,.sw.s20 .t20{opacity:1}
+.port{position:absolute;width:44px;height:26px;border:2px solid var(--ink);border-radius:5px;background:#22211d;transition:box-shadow .25s}
+.port::after{content:"";position:absolute;left:5px;top:4px;width:8px;height:6px;background:#57d27a}
+.port.hot{box-shadow:0 0 0 6px var(--yel)}
+.plab{position:absolute;font-weight:900;font-size:15px;color:var(--ink2);white-space:nowrap}
+.pc{position:absolute;top:490px;width:250px;text-align:center}
+.mon{margin:0 auto;width:226px;height:132px;border-radius:12px;background:#22211d;padding:9px;transition:box-shadow .4s}
+.scr{height:100%;border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:19px;line-height:1.25;padding:4px 8px;white-space:pre-line;transition:background .3s}
+.scr.ask{background:var(--yel)}.scr.ans{background:var(--blue)}.scr.no{background:var(--paper2);color:var(--ink2)}.scr.bad{background:var(--r1);border:3px solid var(--red)}
+.foot{width:70px;height:12px;margin:0 auto;background:#8C8980;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.pc h3{margin:6px 0 0;font-size:21px;font-weight:1000;line-height:1.2}
+.pc p{margin:0;font-size:18px;font-weight:800;color:var(--ink2)}
+.pc .vb{display:inline-block;margin-top:5px;border-radius:99px;padding:1px 12px;font-weight:1000;font-size:15px;opacity:0;transition:opacity .4s}
+.pc.v10 .vb{background:var(--g1);border:3px solid var(--green)}
+.pc.v20 .vb{background:var(--r1);border:3px dashed var(--red)}
+.pc.on .vb{opacity:1}
+.pc.on.v10 .mon{box-shadow:0 0 0 5px var(--green)}
+.pc.on.v20 .mon{box-shadow:0 0 0 5px var(--red)}
+.domain{position:absolute;border-radius:26px;opacity:0;transition:opacity .5s;pointer-events:none}
+.domain.show{opacity:1}
+.domain span{position:absolute;left:50%;transform:translateX(-50%);top:-18px;border-radius:99px;padding:4px 18px;font-weight:1000;font-size:17px;white-space:nowrap}
+#dom1{left:80px;top:280px;width:1440px;height:445px;border:4px dashed var(--ink)}
+#dom1 span{background:var(--ink);color:var(--yel)}
+#packets{position:absolute;inset:0;pointer-events:none;z-index:6}
+.pk{position:absolute;left:0;top:0;width:172px;height:54px;margin:-27px 0 0 -86px;border:2.5px solid var(--ink);border-radius:12px;background:var(--yel);box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;opacity:0}
+.pk b{font-size:18px;font-weight:1000}.pk span{font-size:14px;font-weight:900}
+.pk.rep{background:var(--blue)}
+.pk.t10 span{background:var(--g1);border:2px solid var(--green);border-radius:99px;padding:0 8px}
+.pk.t20 span{background:var(--r1);border:2px dashed var(--red);border-radius:99px;padding:0 8px}
+.card{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none;z-index:5}
+.card.open{opacity:1;transform:none}
+.card h2{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);font-weight:900}
+#cli{left:470px;top:104px;width:660px;height:178px;background:var(--ink);color:var(--paper);padding:10px 20px}
+#cli h2{color:var(--yel)}
+#clilines{margin-top:6px;font-size:18px;line-height:25px;white-space:pre}
+#clilines div{opacity:0;transition:opacity .25s}#clilines div.show{opacity:1}
+#frame{left:230px;top:104px;width:1140px;height:172px;padding:12px 20px}
+.fr{display:flex;margin-top:10px;height:62px;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.fr div{display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:18px;border-right:2px solid var(--ink);white-space:nowrap;line-height:1.15;overflow:hidden}
+.fr div:last-child{border:0}
+.fr small{font-size:14px;font-weight:800;color:var(--ink2)}
+#fd{width:200px;background:var(--yel)}#fs_{width:200px}#ft{width:130px}#fp{flex:1;background:var(--g1)}#fc{width:130px}
+#ftag{width:0;background:var(--g1);border-right-width:0!important;transition:width .6s,border-width .1s}
+#ftag.show{width:230px;border-right-width:2px!important}
+#fdet{margin-top:10px;display:flex;justify-content:center;gap:10px;font-weight:900;font-size:17px;opacity:0;transition:opacity .4s}
+#fdet.show{opacity:1}
+#fdet span{border:2px solid var(--ink);border-radius:8px;padding:2px 12px;background:var(--paper2)}
+#fdet span.vid{background:var(--yel)}
+#frame .st{position:absolute;right:20px;top:10px;border:2px solid var(--ink);border-radius:99px;padding:2px 14px;font-weight:900;font-size:16px;background:var(--yel)}
+.flyer{position:absolute;left:0;top:0;border:2.5px solid var(--ink);border-radius:99px;padding:4px 14px;font-weight:1000;font-size:18px;background:var(--g1);white-space:nowrap;z-index:7}
+#shows{left:100px;top:112px;width:1400px;height:600px;padding:24px 36px}
+#shows pre{margin:8px 0 14px;background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 22px;font-size:18px;line-height:24px}
+#shows pre b{color:var(--yel)}
+#recap{left:250px;top:130px;width:1100px;height:450px;background:var(--yel);padding:30px 44px}
+#recap h3{margin:0 0 20px;font-size:34px;font-weight:1000;text-transform:uppercase}
+.rl{font-size:27px;font-weight:800;margin:0 0 16px;line-height:1.3;opacity:0;transition:opacity .35s}
+.rl.show{opacity:1}.rl b{font-weight:1000}
+#quiz{left:330px;top:110px;width:940px;height:170px;padding:18px 30px}
+#quiz p{margin:8px 0 0;font-size:26px;font-weight:900;line-height:1.35}
+#ans{color:var(--green);opacity:0;transition:opacity .4s}#ans.show{opacity:1}
+#parts{position:absolute;left:0;right:0;top:737px;display:flex;justify-content:center;gap:10px}
+#parts span{border:2px solid var(--line);border-radius:99px;padding:3px 16px;font-weight:900;font-size:14px;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase}
+#parts span.on{background:var(--ink);border-color:var(--ink);color:var(--yel)}
+#subbar{position:absolute;left:40px;right:40px;top:776px;height:100px;background:var(--ink);border-radius:18px;display:flex;align-items:center;padding:0 20px 0 32px;gap:22px;z-index:8}
+#sub{flex:1;color:var(--paper);font-size:29px;font-weight:700;line-height:1.3;margin:0}
+#sub .k{color:var(--yel);font-weight:1000}
+.ctl{display:flex;align-items:center;gap:10px;flex:none}
+.ctl button{height:52px;min-width:52px;border-radius:99px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:900 17px Nunito,system-ui,sans-serif;cursor:pointer;padding:0 16px}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl #next{background:var(--yel);color:var(--ink);border-color:var(--yel);box-shadow:4px 4px 0 var(--paper);padding:0 22px}
+.ctl button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.num{color:var(--line);font-weight:900;font-size:15px;min-width:64px;text-align:center}
+.hint{position:absolute;right:44px;top:880px;font-size:13px;color:var(--ink3);font-weight:700}
+#pausebadge{position:absolute;right:40px;top:737px;background:var(--yel);border:2px solid var(--ink);border-radius:99px;padding:3px 16px;font-weight:1000;font-size:14px;z-index:9;opacity:0}
+#pausebadge.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="eyebrow">BTS CIEL 2 · Réseaux · Cisco 2960</div>
+  <h1>Les VLAN</h1>
+  <div class="legend">
+    <span class="pill v10 v">VLAN 10 PROFS</span><span class="pill v20 v">VLAN 20 ELEVES</span>
+    <span class="pill rq">Demande</span><span class="pill rp">Réponse</span>
+  </div>
+
+  <svg id="wires" viewBox="0 0 1600 900" aria-hidden="true">
+    <path class="w w10" d="M250 390V492"/><path class="w w20" d="M550 390V492"/>
+    <path class="w w10" d="M1050 390V492"/><path class="w w20" d="M1350 390V492"/>
+    <path class="w" id="uplink" d="M650 346H950"/>
+    <path id="trunkOut" d="M650 346H950"/><path id="trunkIn" d="M650 346H950"/>
+    <path id="trunk10" d="M650 340H950"/><path id="trunk20" d="M650 352H950"/>
+  </svg>
+
+  <div class="sw" id="sw1" style="left:150px"><i class="half h10"></i><i class="half h20"></i><b>SW1 · bâtiment A</b><span class="vt t10">VLAN 10 · Fa0/1-10</span><span class="vt t20">VLAN 20 · Fa0/11-20</span></div>
+  <div class="sw" id="sw2" style="left:950px"><i class="half h10"></i><i class="half h20"></i><b>SW2 · bâtiment B</b><span class="vt t10">VLAN 10 · Fa0/1-10</span><span class="vt t20">VLAN 20 · Fa0/11-20</span></div>
+  <i class="port" id="pP1" style="left:228px;top:378px"></i><i class="port" id="pE1" style="left:528px;top:378px"></i>
+  <i class="port" id="pP2" style="left:1028px;top:378px"></i><i class="port" id="pE2" style="left:1328px;top:378px"></i>
+  <i class="port" id="g1" style="left:628px;top:333px"></i><i class="port" id="g2" style="left:928px;top:333px"></i>
+  <span class="plab" style="left:178px;top:404px">Fa0/1</span><span class="plab" style="left:482px;top:404px">Fa0/11</span>
+  <span class="plab" style="left:978px;top:404px">Fa0/1</span><span class="plab" style="left:1282px;top:404px">Fa0/11</span>
+  <span class="plab" style="left:660px;top:307px">Gi0/1</span><span class="plab" style="left:895px;top:307px">Gi0/1</span>
+  <div id="tklabel"></div>
+
+  <div class="pc v10" id="P1" style="left:125px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>P1 · professeur</h3><p>192.168.10.11/24</p><span class="vb">VLAN 10</span></div>
+  <div class="pc v20" id="E1" style="left:425px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>E1 · élève</h3><p>192.168.20.11/24</p><span class="vb">VLAN 20</span></div>
+  <div class="pc v10" id="P2" style="left:925px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>P2 · professeur</h3><p>192.168.10.12/24</p><span class="vb">VLAN 10</span></div>
+  <div class="pc v20" id="E2" style="left:1225px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>E2 · élève</h3><p>192.168.20.12/24</p><span class="vb">VLAN 20</span></div>
+
+  <div class="domain" id="dom1"><span>1 SEUL DOMAINE DE DIFFUSION</span></div>
+
+  <div class="card" id="cli"><h2 id="clititle">SW1</h2><div id="clilines" class="mono"></div></div>
+
+  <div class="card" id="frame">
+    <h2>La trame Ethernet, ouverte</h2><span class="st" id="fstate"></span>
+    <div class="fr">
+      <div id="fd">MAC destination<small>6 octets</small></div>
+      <div id="fs_">MAC source<small>6 octets</small></div>
+      <div id="ftag">Étiquette 802.1Q<small>4 octets</small></div>
+      <div id="ft">Type<small>2 octets</small></div>
+      <div id="fp">Données<small>demande ARP</small></div>
+      <div id="fc">FCS<small id="fcs">4 octets</small></div>
+    </div>
+    <div id="fdet"><span>TPID = 0x8100 · 16 bits</span><span>PCP (priorité) · 3 bits</span><span>DEI · 1 bit</span><span class="vid">VID (n° de VLAN) = 10 · 12 bits</span></div>
+  </div>
+
+  <div class="card" id="shows">
+    <h2>Vérifier sur SW1 · mode privilégié (sorties abrégées)</h2>
+<pre class="mono"><b>SW1# show vlan brief</b>
+VLAN Name       Status    Ports
+1    default    active    Fa0/21, Fa0/22, Fa0/23, Fa0/24, Gi0/2
+10   PROFS      active    Fa0/1, Fa0/2, Fa0/3, … Fa0/10
+20   ELEVES     active    Fa0/11, Fa0/12, Fa0/13, … Fa0/20</pre>
+<pre class="mono"><b>SW1# show interfaces trunk</b>
+Port     Mode    Encapsulation   Status      Native vlan
+Gi0/1    on      802.1q          trunking    1
+
+Port     Vlans allowed on trunk
+Gi0/1    1-4094
+
+Port     Vlans allowed and active in management domain
+Gi0/1    1,10,20</pre>
+    <p style="margin:0;font-size:21px;font-weight:800">Gi0/1 n'apparaît plus dans « show vlan brief » : ce n'est plus un port d'accès.</p>
+  </div>
+
+  <div class="card" id="quiz"><h2>À vous</h2><p>Sans routeur : P1 peut-il joindre P2 ? Et E2 ?</p><p id="ans">P2 : oui (même VLAN, même réseau). E2 : non.</p></div>
+
+  <div class="card" id="recap">
+    <h3>À retenir</h3>
+    <p class="rl"><b>1 VLAN = 1 domaine de diffusion</b>, en pratique 1 réseau IP.</p>
+    <p class="rl"><b>Port d'accès</b> : un seul VLAN, trames sans étiquette.</p>
+    <p class="rl"><b>Trunk 802.1Q</b> : plusieurs VLAN, étiquette de 4 octets.</p>
+    <p class="rl"><b>VLAN natif</b> : sans étiquette sur le trunk (VLAN 1 par défaut).</p>
+    <p class="rl">D'un VLAN à l'autre, il faut un équipement de <b>niveau 3</b>.</p>
+    <p class="rl">Prochain cours : <b>le routage inter-VLAN</b>.</p>
+  </div>
+
+  <div id="packets"></div>
+  <div id="parts"><span>1 · Diffusion</span><span>2 · VLAN</span><span>3 · Trunk 802.1Q</span><span>4 · Bilan</span></div>
+  <div id="subbar">
+    <p id="sub" aria-live="polite"></p>
+    <div class="ctl">
+      <button id="restart" title="Recommencer (touche Début)" aria-label="Recommencer">↺</button>
+      <button id="prev" title="Étape précédente (←)" aria-label="Étape précédente">←</button>
+      <button id="pause" title="Pause (P)" aria-label="Pause (P)" disabled>❚❚</button>
+      <span class="num" id="num"></span>
+      <button id="next" title="Étape suivante (→, espace)">Suivant →</button>
+      <button id="fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+    </div>
+  </div>
+  <div class="hint">→ / espace : étape suivante · P : pause · ← : retour · F : plein écran</div>
+  <div id="pausebadge">❚❚ PAUSE · P ou → pour reprendre</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+let scale=1;
+function fit(){scale=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${scale})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- moteur d'étapes (repris de « Client / serveur ») ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fast=RM,running=false,step=0,nav=false,paused=false,frozen=[];
+const pend=new Set();
+const D=ms=>fast?1:ms;
+function startT(o){o.t0=performance.now();o.t=setTimeout(()=>{pend.delete(o);o.r()},o.rem)}
+const wait=ms=>fast?Promise.resolve():new Promise(r=>{const o={r,rem:ms,t:null};pend.add(o);if(!paused)startT(o)});
+function pause(){if(paused||!running)return;paused=true;pend.forEach(o=>{if(o.t!=null){clearTimeout(o.t);o.t=null;o.rem=Math.max(0,o.rem-(performance.now()-o.t0))}});
+ frozen=document.getAnimations().filter(a=>a.playState==='running');frozen.forEach(a=>a.pause());pui()}
+function resume(){if(!paused)return;paused=false;frozen.forEach(a=>a.play());frozen=[];pend.forEach(o=>{if(o.t==null)startT(o)});pui()}
+function pui(){const b=$('#pause');b.textContent=paused?'▶':'❚❚';b.disabled=!running&&!paused;$('#pausebadge').classList.toggle('show',paused)}
+const isCss=a=>(window.CSSAnimation&&a instanceof CSSAnimation)||(window.CSSTransition&&a instanceof CSSTransition);
+function skip(){resume();fast=true;pend.forEach(o=>{clearTimeout(o.t);o.r()});pend.clear();document.getAnimations().forEach(a=>{if(!isCss(a))a.finish()})}
+
+/* ---------- paquets ---------- */
+const AT={P1:[250,556],E1:[550,556],P2:[1050,556],E2:[1350,556],S1:[400,346],S2:[1200,346],BLK:[800,262],NAT:[800,278],G1:[690,346],G2:[910,346],pP1:[250,420],pE1:[550,420],pP2:[1050,420],pE2:[1350,420]};
+function packet(title,tag,cls=''){const p=document.createElement('div');p.className='pk '+cls;p.innerHTML=`<b>${title}</b>${tag?`<span>${tag}</span>`:''}`;$('#packets').append(p);return p}
+async function travel(el,names,ms){
+ const pts=names.map(n=>AT[n]);const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const T=L[L.length-1]||1;
+ const kf=pts.map((p,i)=>({transform:`translate(${p[0]}px,${p[1]}px)`,opacity:1,offset:L[i]/T}));
+ const a=el.animate(kf,{duration:D(ms),fill:'forwards',easing:'ease-in-out'});try{await a.finished}catch(e){}
+}
+async function move(title,tag,cls,names,ms){const p=packet(title,tag,cls);await travel(p,names,ms);p.remove()}
+function put(el,name){el.style.opacity=1;el.style.transform=`translate(${AT[name][0]}px,${AT[name][1]}px)`}
+const hot=id=>{const e=$('#'+id);e.classList.add('hot');setTimeout(()=>e.classList.remove('hot'),fast?0:900)};
+function scr(pc,text='',cls=''){const s=$(`#${pc} .scr`);s.textContent=text;s.className='scr '+cls}
+const clear=()=>['P1','E1','P2','E2'].forEach(p=>scr(p));
+
+/* ---------- console et trame ---------- */
+async function cli(title,cmds){
+ $('#clititle').textContent=title;$('#clilines').innerHTML=cmds.map(()=>'<div></div>').join('');
+ $('#cli').classList.add('open');await wait(400);
+ const L=$$('#clilines>div');
+ for(let i=0;i<cmds.length;i++){L[i].classList.add('show');if(fast)L[i].textContent=cmds[i];else for(const c of cmds[i]){L[i].textContent+=c;await wait(22)}if(fast)L[i].textContent=cmds[i];await wait(260)}
+}
+const open=id=>$('#'+id).classList.add('open'), close=id=>$('#'+id).classList.remove('open');
+async function fly(text,from,to,ms){
+ const f=document.createElement('div');f.className='flyer';f.textContent=text;$('#packets').append(f);
+ const a=f.animate([{transform:`translate(${from[0]}px,${from[1]}px)`},{transform:`translate(${to[0]}px,${to[1]}px)`}],{duration:D(ms),fill:'forwards',easing:'ease-in-out'});
+ try{await a.finished}catch(e){}f.remove()
+}
+const trunkLabel=(a,b)=>$('#tklabel').innerHTML=a?`${a}<small>${b}</small>`:'';
+
+function reset(){
+ document.getAnimations().forEach(a=>{if(!isCss(a))a.cancel()});
+ pend.forEach(o=>clearTimeout(o.t));pend.clear();paused=false;frozen=[];
+ $('#packets').innerHTML='';stage.classList.remove('vl','tk');trunkLabel('');
+ $$('.sw').forEach(s=>s.classList.remove('s10','s20'));$$('.pc').forEach(p=>p.classList.remove('on'));
+ $$('.port').forEach(p=>p.classList.remove('hot'));clear();
+ $$('.card').forEach(c=>c.classList.remove('open'));$('#clilines').innerHTML='';
+ $('#ftag').classList.remove('show');$('#fdet').classList.remove('show');$('#fcs').textContent='4 octets';
+ $('#dom1').classList.remove('show');$$('.rl,#ans').forEach(e=>e.classList.remove('show'));
+}
+
+/* ---------- étapes ---------- */
+const STEPS=[
+{p:0,sub:"Un lycée : [deux commutateurs] reliés entre eux. Des professeurs et des élèves des deux côtés.",run:async()=>{}},
+{p:0,sub:"P1 cherche P2. Il ne connaît pas son adresse MAC : il prépare une [demande ARP] en diffusion.",run:async()=>{
+ scr('P1','ping\n192.168.10.12','ask');await wait(1100);scr('P1','Qui a\n192.168.10.12 ?','ask');await wait(900);
+ const p=packet('ARP : qui a… ?','vers FF:FF:FF:FF:FF:FF');p.style.width='230px';p.style.marginLeft='-115px';await travel(p,['P1','pP1','S1'],1700)}},
+{p:0,sub:"[Diffusion] : le commutateur la recopie sur tous les autres ports. Tout le monde la reçoit.",run:async()=>{
+ $('#packets').innerHTML='';hot('pE1');hot('g1');
+ await Promise.all([
+  move('ARP ?','','',['S1','pE1','E1'],1500).then(()=>scr('E1','Reçu…\nPas pour moi','no')),
+  (async()=>{await move('ARP ?','','',['S1','G1','G2','S2'],1700);hot('pP2');hot('pE2');
+   await Promise.all([move('ARP ?','','',['S2','pP2','P2'],1300).then(()=>scr('P2','C\'est moi !','ask')),
+                      move('ARP ?','','',['S2','pE2','E2'],1300).then(()=>scr('E2','Reçu…\nPas pour moi','no'))])})()
+ ]);
+ $('#dom1').classList.add('show')}},
+{p:0,sub:"Problème : les élèves [reçoivent les diffusions des professeurs], même avec un autre réseau IP.",run:async()=>{
+ $('#dom1').classList.add('show');clear();scr('E1','J\'ai reçu la\ndemande de P1','bad');await wait(500);scr('E2','Moi aussi !','bad')}},
+{p:1,sub:"La solution : des [VLAN]. On découpe chaque commutateur en commutateurs logiques.",run:async()=>{
+ $('#dom1').classList.remove('show');clear();await wait(500);
+ for(const s of ['s10','s20']){$('#sw1').classList.add(s);$('#sw2').classList.add(s);await wait(900)}
+ stage.classList.add('vl');await wait(300);for(const p of $$('.pc')){p.classList.add('on');await wait(300)}}},
+{p:1,sub:"On crée le VLAN 10 et on met les ports en mode [accès] : un port, un seul VLAN.",run:async()=>{
+ stage.classList.add('vl');$$('.sw').forEach(s=>s.classList.add('s10','s20'));$$('.pc').forEach(p=>p.classList.add('on'));
+ await cli('SW1 · configuration globale (conf t)',['vlan 10',' name PROFS','interface range fa0/1 - 10',' switchport mode access',' switchport access vlan 10']);hot('pP1')}},
+{p:1,sub:"Même chose pour le VLAN 20. Puis on refait [tout cela sur SW2].",run:async()=>{
+ await cli('SW1 · configuration globale (conf t)',['vlan 20',' name ELEVES','interface range fa0/11 - 20',' switchport mode access',' switchport access vlan 20']);hot('pE1');await wait(900);
+ $('#clititle').textContent='SW1 (VLAN 20) · sur SW2 : refaire VLAN 10 et VLAN 20';for(const p of ['pP2','pE2','pP1','pE1'])hot(p)}},
+{p:2,sub:"P1 recommence. La diffusion reste dans le VLAN 10… mais [ne traverse pas] le lien entre SW1 et SW2.",run:async()=>{
+ close('cli');clear();trunkLabel('Gi0/1 : accès, VLAN 1','réglage par défaut ici');await wait(400);
+ scr('P1','Qui a\n192.168.10.12 ?','ask');
+ await move('ARP ?','VLAN 10','t10',['P1','pP1','S1'],1500);
+ await move('ARP ?','VLAN 10','t10',['S1','G1'],1000);
+ const p=packet('✕ bloquée','Gi0/1 n\'est pas en VLAN 10');p.style.width='250px';p.style.marginLeft='-125px';put(p,'BLK');
+ scr('E1','Rien reçu','no');scr('P2','Rien reçu','bad');scr('E2','Rien reçu','no')}},
+{p:2,sub:"Il faut un [trunk] : un seul câble qui transporte plusieurs VLAN. On le force des deux côtés.",run:async()=>{
+ $('#packets').innerHTML='';clear();
+ await cli('SW1 puis SW2 · configuration globale',['interface gi0/1',' switchport mode trunk']);
+ hot('g1');hot('g2');await wait(500);stage.classList.add('tk');trunkLabel('Trunk 802.1Q','VLAN 10 et 20 sur le même câble')}},
+{p:2,sub:"P1 envoie sa trame. Du poste au commutateur, [aucune étiquette] : P1 ignore son VLAN.",run:async()=>{
+ close('cli');stage.classList.add('tk');trunkLabel('Trunk 802.1Q','VLAN 10 et 20 sur le même câble');clear();await wait(300);
+ scr('P1','Qui a\n192.168.10.12 ?','ask');await move('ARP ?','sans étiquette','',['P1','pP1','S1'],1700);
+ $('#fstate').textContent='sur le port d\'accès Fa0/1';open('frame')}},
+{p:2,sub:"Avant d'émettre sur le trunk, SW1 [insère l'étiquette] : le port Fa0/1 est dans le VLAN 10.",run:async()=>{
+ $('#fstate').textContent='sur le trunk Gi0/1';open('frame');hot('pP1');await wait(500);
+ await fly('port Fa0/1 → VLAN 10',[180,350],[690,165],1500);
+ $('#ftag').classList.add('show');await wait(800);$('#fcs').textContent='recalculé';await wait(500);$('#fdet').classList.add('show')}},
+{p:2,sub:"SW2 lit l'étiquette, la [retire], et ne livre qu'aux ports du VLAN 10.",run:async()=>{
+ $('#fstate').textContent='sur le trunk Gi0/1';$('#ftag').classList.add('show');
+ await move('ARP ?','étiquette : 10','t10',['S1','G1','G2','S2'],2200);
+ $('#fstate').textContent='sur le port d\'accès de P2';$('#ftag').classList.remove('show');$('#fdet').classList.remove('show');$('#fcs').textContent='recalculé';hot('pP2');
+ await move('ARP ?','sans étiquette','',['S2','pP2','P2'],1500);
+ scr('P2','C\'est moi !','ask');scr('E1','Rien reçu','no');scr('E2','Rien reçu','no')}},
+{p:2,sub:"P2 [répond à P1 seulement]. Sur le trunk, la réponse porte elle aussi l'étiquette 10.",run:async()=>{
+ close('frame');scr('P2','C\'est moi :\nvoici ma MAC','ans');
+ await move('Réponse ARP','','rep',['P2','pP2','S2'],1300);
+ await move('Réponse ARP','étiquette : 10','rep t10',['S2','G2','G1','S1'],2200);
+ await move('Réponse ARP','','rep',['S1','pP1','P1'],1300);scr('P1','P2 trouvé ✓','ans')}},
+{p:2,sub:"E1 diffuse à son tour : étiquette [20] sur le trunk, et seul E2 la reçoit.",run:async()=>{
+ clear();scr('E1','Qui a\n192.168.20.12 ?','ask');
+ await move('ARP ?','','',['E1','pE1','S1'],1200);
+ await move('ARP ?','étiquette : 20','t20',['S1','G1','G2','S2'],2200);hot('pE2');
+ await move('ARP ?','','',['S2','pE2','E2'],1300);scr('E2','C\'est moi !','ask');scr('P1','Rien reçu','no');scr('P2','Rien reçu','no')}},
+{p:2,sub:"Une exception : le [VLAN natif] (1 par défaut) circule sans étiquette. Le même aux deux bouts.",run:async()=>{
+ clear();trunkLabel('Trunk 802.1Q','VLAN natif : 1 (sans étiquette)');
+ await move('Trame VLAN 1','sans étiquette','',['G1','G2'],2400);
+ put(packet('Trame VLAN 1','sans étiquette'),'NAT')}},
+{p:3,sub:"On vérifie : les [ports d'accès] avec show vlan brief, le [trunk] avec show interfaces trunk.",run:async()=>{
+ $('#packets').innerHTML='';trunkLabel('Trunk 802.1Q','VLAN 10 et 20 sur le même câble');open('shows')}},
+{p:3,sub:"P1 veut joindre E2 : autre VLAN, autre réseau. [Sans niveau 3, impossible.]",run:async()=>{
+ close('shows');clear();await wait(500);scr('P1','ping\n192.168.20.12','ask');await wait(1300);
+ scr('P1','Autre réseau,\npas de passerelle ✕','bad');scr('E2','Rien reçu','no')}},
+{p:3,sub:"À retenir : un VLAN [sépare], un trunk [transporte], le routage [relie].",run:async()=>{
+ clear();open('recap');await wait(400);for(const r of $$('.rl')){r.classList.add('show');await wait(450)}}},
+{p:3,sub:"À vous de répondre avant de cliquer.",run:async()=>{close('recap');clear();open('quiz')}},
+{p:3,sub:"Même VLAN : [oui]. VLAN différent sans routeur : [non]. La suite : le routage inter-VLAN.",run:async()=>{
+ open('quiz');$('#ans').classList.add('show');scr('P2','Joignable ✓','ans');scr('E2','Injoignable ✕','bad');scr('P1','Moi : VLAN 10')}}
+];
+const N=STEPS.length;
+const K=s=>s.replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>');
+function ui(){$('#num').textContent=`${step} / ${N-1}`;$('#prev').disabled=step===0;$('#next').disabled=step===N-1;$('#next').textContent=step===0?'Commencer →':'Suivant →';
+ $$('#parts span').forEach((s,i)=>s.classList.toggle('on',i===STEPS[step].p))}
+function setSub(i){$('#sub').innerHTML=K(STEPS[i].sub)}
+async function play(i){running=true;fast=RM;setSub(i);ui();pui();try{await STEPS[i].run()}catch(e){console.error(e)}running=false;fast=RM;pui()}
+async function next(){if(paused){resume();return}if(nav)return;if(running){skip();return}if(step>=N-1)return;step++;await play(step)}
+async function goto(n){
+ if(nav)return;nav=true;
+ resume();if(running){skip();while(running)await new Promise(r=>setTimeout(r,20))}
+ stage.classList.add('instant');fast=true;reset();running=true;
+ for(let i=1;i<=n;i++){try{await STEPS[i].run()}catch(e){console.error(e)}}
+ running=false;step=n;setSub(n);fast=RM;ui();pui();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('instant')));nav=false;
+}
+const prev=()=>{if(step>0)goto(step-1)};
+const on=(id,f)=>$(id).addEventListener('click',e=>{e.stopPropagation();f()});
+on('#next',next);on('#prev',prev);on('#pause',()=>paused?resume():pause());on('#restart',()=>goto(0));
+function full(){const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen?.().catch(()=>{})}
+on('#fs',full);
+stage.addEventListener('click',e=>{if(!e.target.closest('button'))next()});
+addEventListener('keydown',e=>{
+ const k=e.key;
+ if(e.target.closest?.('button')&&(k===' '||k==='Enter'))return;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home'){e.preventDefault();goto(0)}
+ else if(k==='f'||k==='F')full();
+ else if(k==='p'||k==='P'||k==='MediaPlayPause'){e.preventDefault();paused?resume():pause()}
+});
+reset();setSub(0);ui();
+window.__goto=goto;window.__state=()=>({step,running,N});
+}
+</script>
+</body>
+</html>
