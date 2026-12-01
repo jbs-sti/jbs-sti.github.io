@@ -1,0 +1,104 @@
+---
+title: "Animation — HTTP : GET et POST"
+description: "Suivre une requête et une réponse HTTP, avec les méthodes GET et POST."
+type: cours
+domaine: snt
+chapitre: "02 — Le Web"
+categories: [cours, snt]
+mots-cles: [HTTP, HTTPS, GET, POST, requête, réponse, code de statut, animation]
+objectifs:
+  - "Lire la première ligne d'une requête et d'une réponse."
+  - "Distinguer GET et POST."
+prerequis:
+  - "Notion de client et de serveur."
+duree: "30 min"
+order: 37
+date-modified: 2026-12-01
+draft: true
+lang: fr
+number-sections: false
+resources:
+  - fichiers/
+---
+
+## Objectifs et prérequis
+
+Suivre une requête et une réponse HTTP, avec les méthodes GET et POST. Une animation à suivre pas à pas, un clic par étape.
+
+## Situation de départ
+
+Vous faites une recherche, puis vous vous connectez à un compte. Qu'est-ce qui circule sur le réseau ?
+
+## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/animation-http-get-post.html" title="Animation : HTTP : GET et POST"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir l'animation en grand](fichiers/animation-http-get-post.html){target="_blank"}
+
+Cliquez dans l'animation pour avancer. Au clavier : flèche droite (suite),
+flèche gauche (retour), `P` (pause), `F` (plein écran).
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+**Animation en ligne :** <https://jbs-sti.github.io/snt/02-web/cours-anime-http-get-post/fichiers/animation-http-get-post.html>. La suite de ce document en reprend les idées.
+
+:::
+
+**HTTP** est le langage commun du navigateur et du serveur.
+
+| Question | GET | POST |
+|:---|:---|:---|
+| Pour quoi faire ? | demander | envoyer |
+| Où sont les données ? | dans l'URL | dans le corps |
+| Chiffrement | aucun sans HTTPS | aucun sans HTTPS |
+
+Une **requête** contient une méthode, des en-têtes, une ligne vide et parfois un
+corps. Une **réponse** contient un code de statut, des en-têtes, une ligne vide
+et un corps. Le site `moteur.fr` de l'animation est imaginaire, et les messages
+sont simplifiés.
+
+## Observer et appliquer
+
+La recherche en GET, puis la connexion en POST :
+
+```text
+GET /search?q=snt+seconde&lang=fr HTTP/1.1
+Host: www.moteur.fr
+
+POST /login HTTP/1.1
+Host: www.moteur.fr
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 30
+
+identifiant=eleve&mdp=1234abcd
+```
+
+## Exercices de vérification
+
+1. Où se trouve la recherche dans la requête GET ?
+2. Un mot de passe envoyé en POST avec HTTP est-il protégé ?
+3. Que signifie le code 404 ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+1. Dans l'URL, sur la première ligne.
+2. Non. Seul HTTPS le chiffre.
+3. La page demandée est introuvable.
+:::
+
+## Synthèse
+
+- **GET** demande ; **POST** envoie.
+- La réponse porte un **code** : 200 succès, 404 introuvable.
+- Sans **HTTPS**, tout circule en clair.
+
+## Pour aller plus loin
+
+[MDN : aperçu de HTTP](https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Overview)

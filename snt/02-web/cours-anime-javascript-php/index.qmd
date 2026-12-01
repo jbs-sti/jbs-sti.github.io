@@ -1,0 +1,100 @@
+---
+title: "Animation — JavaScript et PHP"
+description: "Comprendre ce qui s'exécute chez le client (JavaScript) et sur le serveur (PHP)."
+type: cours
+domaine: snt
+chapitre: "02 — Le Web"
+categories: [cours, snt]
+mots-cles: [JavaScript, PHP, client, serveur, mot de passe, animation]
+objectifs:
+  - "Distinguer les rôles de HTML, CSS et JavaScript."
+  - "Expliquer pourquoi un mot de passe se vérifie sur le serveur."
+prerequis:
+  - "Notion de client et de serveur."
+  - "HTML et CSS."
+duree: "20 min"
+order: 38
+date-modified: 2026-12-01
+draft: true
+lang: fr
+number-sections: false
+resources:
+  - fichiers/
+---
+
+## Objectifs et prérequis
+
+Comprendre ce qui s'exécute chez le client (JavaScript) et sur le serveur (PHP). Une animation à suivre pas à pas, un clic par étape.
+
+## Situation de départ
+
+Un bouton reste grisé tant que vous n'avez pas coché une case. Un site refuse votre mot de passe. Qui décide ?
+
+## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/animation-javascript-php.html" title="Animation : JavaScript et PHP"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir l'animation en grand](fichiers/animation-javascript-php.html){target="_blank"}
+
+Cliquez dans l'animation pour avancer. Au clavier : flèche droite (suite),
+flèche gauche (retour), `P` (pause), `F` (plein écran).
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+**Animation en ligne :** <https://jbs-sti.github.io/snt/02-web/cours-anime-javascript-php/fichiers/animation-javascript-php.html>. La suite de ce document en reprend les idées.
+
+:::
+
+**Premier principe** : une page peut montrer, habiller, ou **agir**. Pour
+agir, il faut un programme qui s'exécute quelque part.
+
+| Langage | Rôle | Où ? |
+|:---|:---|:---|
+| HTML | crée le bouton, ici **désactivé** | lu par le navigateur |
+| CSS | change sa couleur et sa forme, sans l'activer | lu par le navigateur |
+| JavaScript | surveille la case et **active** le bouton | exécuté chez le client |
+| PHP | vérifie l'identifiant et le mot de passe | exécuté sur le serveur |
+
+**La connexion**, côté serveur :
+
+1. Le navigateur envoie l'identifiant et le mot de passe.
+2. Le programme PHP les compare avec ce que le serveur connaît.
+3. Il fabrique une page « Bienvenue » ou « Accès refusé ».
+4. Le navigateur reçoit cette page, jamais le programme ni la liste des comptes.
+
+L'exemple est simplifié : un vrai site ne garde qu'une **empreinte** du mot de
+passe, et protège l'envoi avec **HTTPS**.
+
+## Observer et appliquer
+
+Sur un formulaire, repérez un contrôle fait immédiatement, sans rechargement de la page, et un contrôle qui attend la réponse du serveur.
+
+## Exercices de vérification
+
+1. CSS peut-il activer un bouton désactivé ?
+2. Où s'exécute JavaScript dans cet exemple ?
+3. Pourquoi ne pas vérifier le mot de passe dans le navigateur ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+1. Non. Il change seulement son apparence.
+2. Chez le client, dans le navigateur.
+3. Ce qui est dans le navigateur peut être lu et modifié par l'utilisateur.
+:::
+
+## Synthèse
+
+- **JavaScript** fait réagir la page, chez le client.
+- **PHP** s'exécute sur le serveur et envoie le résultat.
+- Un mot de passe se vérifie **sur le serveur**.
+
+## Pour aller plus loin
+
+[MDN : l'attribut disabled](https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Attributes/disabled)

@@ -1,0 +1,92 @@
+---
+title: "Animation — Client et serveur"
+description: "Comprendre qui demande et qui répond sur le Web."
+type: cours
+domaine: snt
+chapitre: "02 — Le Web"
+categories: [cours, snt]
+mots-cles: [client, serveur, requête, réponse, animation]
+objectifs:
+  - "Distinguer le client du serveur."
+  - "Décrire un échange : requête puis réponse."
+prerequis:
+  - "Livret 1 : le Web, relier des documents."
+duree: "10 min"
+order: 36
+date-modified: 2026-12-01
+draft: true
+lang: fr
+number-sections: false
+resources:
+  - fichiers/
+---
+
+## Objectifs et prérequis
+
+Comprendre qui demande et qui répond sur le Web. Une animation à suivre pas à pas, un clic par étape.
+
+## Situation de départ
+
+Le menu de la cantine n'est pas dans votre ordinateur. Comment arrive-t-il sur votre écran ?
+
+## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/animation-client-serveur.html" title="Animation : Client et serveur"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir l'animation en grand](fichiers/animation-client-serveur.html){target="_blank"}
+
+Cliquez dans l'animation pour avancer. Au clavier : flèche droite (suite),
+flèche gauche (retour), `P` (pause), `F` (plein écran).
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+**Animation en ligne :** <https://jbs-sti.github.io/snt/02-web/cours-anime-client-serveur/fichiers/animation-client-serveur.html>. La suite de ce document en reprend les idées.
+
+:::
+
+| Rôle | Ce qu'il fait |
+|:---|:---|
+| **Client** (le navigateur) | il demande ; c'est lui qui commence |
+| **Serveur** | il attend les demandes, puis il répond |
+
+1. Le client envoie une **requête** : « le menu, s'il vous plaît ».
+2. Le serveur cherche la page.
+3. Il renvoie une **réponse** : la page.
+4. Le navigateur l'affiche.
+
+Un seul serveur répond à de nombreux clients, et chacun reçoit sa réponse. Si le
+serveur est en panne, la requête reste sans réponse.
+
+## Observer et appliquer
+
+Pensez à la dernière vidéo regardée : quel appareil était le client ? Où était le serveur ?
+
+## Exercices de vérification
+
+1. Qui commence l'échange ?
+2. Un serveur envoie-t-il une page que personne n'a demandée, dans ce modèle ?
+3. Un téléphone peut-il être un client ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+1. Le client.
+2. Non : il répond à une requête.
+3. Oui, dès qu'un de ses programmes demande quelque chose à un serveur.
+:::
+
+## Synthèse
+
+- Le **client** demande, le **serveur** répond.
+- Un échange : une **requête**, puis une **réponse**.
+- Client et serveur sont des **rôles**.
+
+## Pour aller plus loin
+
+[MDN : vue d'ensemble client-serveur](https://developer.mozilla.org/fr/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview)
