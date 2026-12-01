@@ -25,33 +25,38 @@ svg#wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visi
 .w{stroke:var(--ink2);stroke-width:5;fill:none}
 .vl .w10{stroke:var(--green);stroke-width:7}
 .vl .w20{stroke:var(--red);stroke-width:7;stroke-dasharray:14 7}
-#trunkOut{stroke:var(--ink);stroke-width:30;opacity:0;transition:opacity .5s}
-#trunkIn{stroke:#fff;stroke-width:22;opacity:0;transition:opacity .5s}
-#trunk10{stroke:var(--green);stroke-width:5;opacity:0;transition:opacity .5s}
-#trunk20{stroke:var(--red);stroke-width:5;stroke-dasharray:12 7;opacity:0;transition:opacity .5s}
+#second{opacity:0;transition:opacity .4s}
+.two #second{opacity:1}
+.two #second,.two #uplink{stroke-width:7}
+#trunkOut{fill:none;stroke:var(--ink);stroke-width:18;opacity:0;transition:opacity .5s}
+#trunkIn{fill:none;stroke:#fff;stroke-width:13;opacity:0;transition:opacity .5s}
+#trunk10{fill:none;stroke:var(--green);stroke-width:3;opacity:0;transition:opacity .5s}
+#trunk20{fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:12 7;opacity:0;transition:opacity .5s}
 .tk #trunkOut,.tk #trunkIn,.tk #trunk10,.tk #trunk20{opacity:1}
 .tk #uplink{opacity:0}
-#tklabel{position:absolute;left:662px;top:370px;width:276px;text-align:center;font-weight:900;font-size:18px;line-height:1.3}
+#tklabel{position:absolute;left:651px;top:446px;width:270px;text-align:center;font-weight:900;font-size:18px;line-height:1.3}
 #tklabel small{display:block;font-size:15px;color:var(--ink2);font-weight:800}
-.sw{position:absolute;top:300px;width:500px;height:92px;border:2.5px solid var(--ink);border-radius:14px;background:linear-gradient(#ebe8df,#c9c5ba);box-shadow:6px 6px 0 var(--ink);overflow:hidden}
-.sw .half{position:absolute;top:38px;bottom:0;width:50%;opacity:0;transition:opacity .5s}
-.sw .h10{left:0;background:var(--g1);border-right:3px solid var(--green)}
-.sw .h20{right:0;background:var(--r1);border-left:3px dashed var(--red)}
-.sw.s10 .h10,.sw.s20 .h20{opacity:1}
-.sw b{position:absolute;left:0;right:0;top:8px;text-align:center;font-weight:1000;font-size:22px}
-.sw .vt{position:absolute;top:47px;width:220px;text-align:center;white-space:nowrap;font-weight:1000;font-size:17px;opacity:0;transition:opacity .4s}
-.sw .t10{left:12px;color:var(--green)}.sw .t20{right:12px;color:var(--red)}
-.sw.s10 .t10,.sw.s20 .t20{opacity:1}
-.port{position:absolute;width:44px;height:26px;border:2px solid var(--ink);border-radius:5px;background:#22211d;transition:box-shadow .25s}
-.port::after{content:"";position:absolute;left:5px;top:4px;width:8px;height:6px;background:#57d27a}
-.port.hot{box-shadow:0 0 0 6px var(--yel)}
-.plab{position:absolute;font-weight:900;font-size:15px;color:var(--ink2);white-space:nowrap}
+.sw{position:absolute;top:292px;width:600px;height:100px;border:2.5px solid var(--ink);border-radius:14px;background:linear-gradient(#ebe8df,#c9c5ba);box-shadow:6px 6px 0 var(--ink)}
+.sw b{position:absolute;left:0;right:0;top:5px;text-align:center;font-weight:1000;font-size:19px}
+.port{position:absolute;top:32px;width:20px;height:34px;border:2px solid var(--ink);border-radius:4px;background:#22211d;color:#fff;font:900 13px/20px Nunito,sans-serif;font-style:normal;text-align:center;letter-spacing:-.04em;transition:background .4s,color .4s,box-shadow .25s}
+.port::after{content:"";position:absolute;left:5px;bottom:3px;width:6px;height:5px;background:#57d27a;opacity:.3}
+.port.used::after{opacity:1}
+.port.gi{width:24px}
+.sw.s10 .v10p{background:var(--g1);color:var(--ink);border:3px solid var(--green)}
+.sw.s20 .v20p{background:var(--r1);color:var(--ink);border:3px dashed var(--red)}
+.tk .port.g1p{background:var(--yel);color:var(--ink)}
+.port.hot{box-shadow:0 0 0 5px var(--yel)}
+.sw .vt{position:absolute;top:73px;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:14px;color:var(--ink2)}
+.sw .t10,.sw .t20,.sw .t1{opacity:0;transition:opacity .4s}
+.sw .t10{color:var(--green)}.sw .t20{color:var(--red)}
+.sw.s10 .t10,.sw.s20 .t20,.sw.s20 .t1{opacity:1}
 .pc{position:absolute;top:490px;width:250px;text-align:center}
 .mon{margin:0 auto;width:226px;height:132px;border-radius:12px;background:#22211d;padding:9px;transition:box-shadow .4s}
 .scr{height:100%;border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:19px;line-height:1.25;padding:4px 8px;white-space:pre-line;transition:background .3s}
 .scr.ask{background:var(--yel)}.scr.ans{background:var(--blue)}.scr.no{background:var(--paper2);color:var(--ink2)}.scr.bad{background:var(--r1);border:3px solid var(--red)}
 .foot{width:70px;height:12px;margin:0 auto;background:#8C8980;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
 .pc h3{margin:6px 0 0;font-size:21px;font-weight:1000;line-height:1.2}
+.pc p.warn{background:var(--yel);border-radius:99px;color:var(--ink)}
 .pc p{margin:0;font-size:18px;font-weight:800;color:var(--ink2)}
 .pc .vb{display:inline-block;margin-top:5px;border-radius:99px;padding:1px 12px;font-weight:1000;font-size:15px;opacity:0;transition:opacity .4s}
 .pc.v10 .vb{background:var(--g1);border:3px solid var(--green)}
@@ -77,6 +82,12 @@ svg#wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visi
 #cli h2{color:var(--yel)}
 #clilines{margin-top:6px;font-size:18px;line-height:25px;white-space:pre}
 #clilines div{opacity:0;transition:opacity .25s}#clilines div.show{opacity:1}
+#phys{left:310px;top:100px;width:980px;height:182px;padding:12px 24px}
+.boxes{display:grid;grid-template-columns:200px 90px 200px;gap:6px 0;justify-content:center;align-items:center;margin-top:6px}
+.boxes span{border:2px solid var(--ink);border-radius:8px;text-align:center;font-weight:900;font-size:17px;padding:2px}
+.boxes .g{background:var(--g1)}.boxes .r{background:var(--r1)}
+.boxes i{height:4px;background:var(--ink)}.boxes i.d{background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 16px)}
+#phys p{margin:10px 0 0;font-size:20px;font-weight:700;text-align:center}
 #frame{left:230px;top:104px;width:1140px;height:172px;padding:12px 20px}
 .fr{display:flex;margin-top:10px;height:62px;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
 .fr div{display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:18px;border-right:2px solid var(--ink);white-space:nowrap;line-height:1.15;overflow:hidden}
@@ -128,21 +139,16 @@ svg#wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visi
   </div>
 
   <svg id="wires" viewBox="0 0 1600 900" aria-hidden="true">
-    <path class="w w10" d="M250 390V492"/><path class="w w20" d="M550 390V492"/>
-    <path class="w w10" d="M1050 390V492"/><path class="w w20" d="M1350 390V492"/>
-    <path class="w" id="uplink" d="M650 346H950"/>
-    <path id="trunkOut" d="M650 346H950"/><path id="trunkIn" d="M650 346H950"/>
-    <path id="trunk10" d="M650 340H950"/><path id="trunk20" d="M650 352H950"/>
+    <path class="w w10" d="M124 370V450H250V492"/><path class="w w20" d="M334 370V450H540V492"/>
+    <path class="w w10" d="M996 370V450H1050V492"/><path class="w w20" d="M1206 370V450H1350V492"/>
+    <path class="w" id="uplink" d="M640 370V436H932V370"/>
+    <path class="w" id="second" d="M668 370V418H960V370"/>
+    <path id="trunkOut" d="M640 370V436H932V370"/><path id="trunkIn" d="M640 370V436H932V370"/>
+    <path id="trunk10" d="M637 370V439H935V370"/><path id="trunk20" d="M643 370V433H929V370"/>
   </svg>
 
-  <div class="sw" id="sw1" style="left:150px"><i class="half h10"></i><i class="half h20"></i><b>SW1 · bâtiment A</b><span class="vt t10">VLAN 10 · Fa0/1-10</span><span class="vt t20">VLAN 20 · Fa0/11-20</span></div>
-  <div class="sw" id="sw2" style="left:950px"><i class="half h10"></i><i class="half h20"></i><b>SW2 · bâtiment B</b><span class="vt t10">VLAN 10 · Fa0/1-10</span><span class="vt t20">VLAN 20 · Fa0/11-20</span></div>
-  <i class="port" id="pP1" style="left:228px;top:378px"></i><i class="port" id="pE1" style="left:528px;top:378px"></i>
-  <i class="port" id="pP2" style="left:1028px;top:378px"></i><i class="port" id="pE2" style="left:1328px;top:378px"></i>
-  <i class="port" id="g1" style="left:628px;top:333px"></i><i class="port" id="g2" style="left:928px;top:333px"></i>
-  <span class="plab" style="left:178px;top:404px">Fa0/1</span><span class="plab" style="left:482px;top:404px">Fa0/11</span>
-  <span class="plab" style="left:978px;top:404px">Fa0/1</span><span class="plab" style="left:1282px;top:404px">Fa0/11</span>
-  <span class="plab" style="left:660px;top:307px">Gi0/1</span><span class="plab" style="left:895px;top:307px">Gi0/1</span>
+  <div class="sw" id="sw1" style="left:90px"><b>SW1 · bâtiment A · 2960 : 24 ports Fa + 2 ports Gi</b></div>
+  <div class="sw" id="sw2" style="left:910px"><b>SW2 · bâtiment B · 2960 : 24 ports Fa + 2 ports Gi</b></div>
   <div id="tklabel"></div>
 
   <div class="pc v10" id="P1" style="left:125px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>P1 · professeur</h3><p>192.168.10.11/24</p><span class="vb">VLAN 10</span></div>
@@ -153,6 +159,12 @@ svg#wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visi
   <div class="domain" id="dom1"><span>1 SEUL DOMAINE DE DIFFUSION</span></div>
 
   <div class="card" id="cli"><h2 id="clititle">SW1</h2><div id="clilines" class="mono"></div></div>
+
+  <div class="card" id="phys">
+    <h2>Première idée : un commutateur par groupe</h2>
+    <div class="boxes"><span class="g">SW profs · A</span><i></i><span class="g">SW profs · B</span><span class="r">SW élèves · A</span><i class="d"></i><span class="r">SW élèves · B</span></div>
+    <p><b>2 groupes : 4 commutateurs et 2 câbles</b> entre les bâtiments. 5 groupes : 10 commutateurs et 5 câbles. Les ports inutilisés sont perdus.</p>
+  </div>
 
   <div class="card" id="frame">
     <h2>La trame Ethernet, ouverte</h2><span class="st" id="fstate"></span>
@@ -199,7 +211,7 @@ Gi0/1    1,10,20</pre>
   </div>
 
   <div id="packets"></div>
-  <div id="parts"><span>1 · Diffusion</span><span>2 · VLAN</span><span>3 · Trunk 802.1Q</span><span>4 · Bilan</span></div>
+  <div id="parts"><span>1 · Le besoin</span><span>2 · VLAN</span><span>3 · Trunk 802.1Q</span><span>4 · Bilan</span></div>
   <div id="subbar">
     <p id="sub" aria-live="polite"></p>
     <div class="ctl">
@@ -238,19 +250,36 @@ const isCss=a=>(window.CSSAnimation&&a instanceof CSSAnimation)||(window.CSSTran
 function skip(){resume();fast=true;pend.forEach(o=>{clearTimeout(o.t);o.r()});pend.clear();document.getAnimations().forEach(a=>{if(!isCss(a))a.finish()})}
 
 /* ---------- paquets ---------- */
-const AT={P1:[250,556],E1:[550,556],P2:[1050,556],E2:[1350,556],S1:[400,346],S2:[1200,346],BLK:[800,262],NAT:[800,278],G1:[690,346],G2:[910,346],pP1:[250,420],pE1:[550,420],pP2:[1050,420],pE2:[1350,420]};
+const AT={P1:[[250,556]],E1:[[550,556]],P2:[[1050,556]],E2:[[1350,556]],S1:[[390,346]],S2:[[1210,346]],
+ pP1:[[250,450],[124,450],[124,385]],pE1:[[540,450],[334,450],[334,385]],pP2:[[1050,450],[996,450],[996,385]],pE2:[[1350,450],[1206,450],[1206,385]],
+ G1:[[640,385],[640,436]],G2:[[932,436],[932,385]],BLK:[[786,262]],NAT:[[786,405]]};
+function route(names){return names.flatMap((n,i)=>{const prev=names[i-1]||'';
+ const back=(n[0]==='p'&&prev[0]==='S')||(n==='G1'&&prev==='G2')||(n==='G2'&&prev==='S2');
+ return back?[...AT[n]].reverse():AT[n]})}
 function packet(title,tag,cls=''){const p=document.createElement('div');p.className='pk '+cls;p.innerHTML=`<b>${title}</b>${tag?`<span>${tag}</span>`:''}`;$('#packets').append(p);return p}
 async function travel(el,names,ms){
- const pts=names.map(n=>AT[n]);const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const pts=route(names);const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
  const T=L[L.length-1]||1;
  const kf=pts.map((p,i)=>({transform:`translate(${p[0]}px,${p[1]}px)`,opacity:1,offset:L[i]/T}));
  const a=el.animate(kf,{duration:D(ms),fill:'forwards',easing:'ease-in-out'});try{await a.finished}catch(e){}
 }
 async function move(title,tag,cls,names,ms){const p=packet(title,tag,cls);await travel(p,names,ms);p.remove()}
-function put(el,name){el.style.opacity=1;el.style.transform=`translate(${AT[name][0]}px,${AT[name][1]}px)`}
+function put(el,name){el.style.opacity=1;el.style.transform=`translate(${AT[name][0][0]}px,${AT[name][0][1]}px)`}
 const hot=id=>{const e=$('#'+id);e.classList.add('hot');setTimeout(()=>e.classList.remove('hot'),fast?0:900)};
 function scr(pc,text='',cls=''){const s=$(`#${pc} .scr`);s.textContent=text;s.className='scr '+cls}
 const clear=()=>['P1','E1','P2','E2'].forEach(p=>scr(p));
+
+/* ---------- ports : 24 Fa et 2 Gi par commutateur ---------- */
+for(const [sw,left,giFirst] of [['#sw1',90,false],['#sw2',910,true]]){
+ const box=$(sw),n=sw.slice(-1),x0=(giFirst?86:34)-2.5;
+ const port=(id,txt,cls,cx,w)=>{const p=document.createElement('i');p.className='port '+cls;p.id=id;p.textContent=txt;p.style.left=(cx-w/2)+'px';box.append(p)};
+ const used={1:'pP',11:'pE'};
+ for(let i=1;i<=24;i++)port(used[i]?used[i]+n:`f${n}_${i}`,i,(i<=10?'v10p':i<=20?'v20p':'')+(used[i]?' used':''),x0+(i-1)*21,20);
+ const gx=giFirst?[19.5,47.5]:[547.5,575.5];
+ port('g'+n,'G1','gi g1p used',gx[0],24);port('h'+n,'G2','gi',gx[1],24);
+ const lab=(t,cls,cx)=>box.insertAdjacentHTML('beforeend',`<span class="vt ${cls}" style="left:${cx}px">${t}</span>`);
+ lab('VLAN 10 · Fa0/1-10','t10',x0+94);lab('VLAN 20 · Fa0/11-20','t20',x0+304);lab('VLAN 1','t1',x0+451);lab('V1','t1',giFirst?47.5:575.5);
+}
 
 /* ---------- console et trame ---------- */
 async function cli(title,cmds){
@@ -265,12 +294,13 @@ async function fly(text,from,to,ms){
  const a=f.animate([{transform:`translate(${from[0]}px,${from[1]}px)`},{transform:`translate(${to[0]}px,${to[1]}px)`}],{duration:D(ms),fill:'forwards',easing:'ease-in-out'});
  try{await a.finished}catch(e){}f.remove()
 }
+const ip=(pc,t,warn)=>{const e=$(`#${pc} p`);e.textContent=t;e.classList.toggle('warn',!!warn)};
 const trunkLabel=(a,b)=>$('#tklabel').innerHTML=a?`${a}<small>${b}</small>`:'';
 
 function reset(){
  document.getAnimations().forEach(a=>{if(!isCss(a))a.cancel()});
  pend.forEach(o=>clearTimeout(o.t));pend.clear();paused=false;frozen=[];
- $('#packets').innerHTML='';stage.classList.remove('vl','tk');trunkLabel('');
+ $('#packets').innerHTML='';stage.classList.remove('vl','tk','two');ip('E1','192.168.20.11/24');trunkLabel('');
  $$('.sw').forEach(s=>s.classList.remove('s10','s20'));$$('.pc').forEach(p=>p.classList.remove('on'));
  $$('.port').forEach(p=>p.classList.remove('hot'));clear();
  $$('.card').forEach(c=>c.classList.remove('open'));$('#clilines').innerHTML='';
@@ -280,12 +310,14 @@ function reset(){
 
 /* ---------- étapes ---------- */
 const STEPS=[
-{p:0,sub:"Un lycée : [deux commutateurs] reliés entre eux. Des professeurs et des élèves des deux côtés.",run:async()=>{}},
-{p:0,sub:"P1 cherche P2. Il ne connaît pas son adresse MAC : il prépare une [demande ARP] en diffusion.",run:async()=>{
- scr('P1','ping\n192.168.10.12','ask');await wait(1100);scr('P1','Qui a\n192.168.10.12 ?','ask');await wait(900);
- const p=packet('ARP : qui a… ?','vers FF:FF:FF:FF:FF:FF');p.style.width='230px';p.style.marginLeft='-115px';await travel(p,['P1','pP1','S1'],1700)}},
+{p:0,sub:"Un lycée, deux bâtiments, [un seul réseau] : professeurs et élèves branchés sur les mêmes commutateurs.",run:async()=>{}},
+{p:0,sub:"Le travail d'un commutateur : livrer une trame [au seul port] de son destinataire.",run:async()=>{
+ scr('P1','Pour P2\n(MAC connue)','ask');await move('Trame pour P2','','',['P1','pP1','S1','G1','G2','S2','pP2','P2'],3200);scr('P2','Reçu ✓','ask');scr('E1','Rien reçu','no');scr('E2','Rien reçu','no')}},
+{p:0,sub:"Mais P1 ne connaît pas toujours l'adresse MAC. Il doit la demander [à tout le monde] : c'est l'ARP.",run:async()=>{
+ clear();scr('P1','Qui a\n192.168.10.12 ?','ask');await wait(600);
+ const p=packet('ARP : qui a… ?','vers FF:FF:FF:FF:FF:FF');p.style.width='230px';p.style.marginLeft='-115px';await travel(p,['P1','pP1','S1'],1800)}},
 {p:0,sub:"[Diffusion] : le commutateur la recopie sur tous les autres ports. Tout le monde la reçoit.",run:async()=>{
- $('#packets').innerHTML='';hot('pE1');hot('g1');
+ $('#packets').innerHTML='';scr('P1','Qui a\n192.168.10.12 ?','ask');hot('pE1');hot('g1');
  await Promise.all([
   move('ARP ?','','',['S1','pE1','E1'],1500).then(()=>scr('E1','Reçu…\nPas pour moi','no')),
   (async()=>{await move('ARP ?','','',['S1','G1','G2','S2'],1700);hot('pP2');hot('pE2');
@@ -293,11 +325,19 @@ const STEPS=[
                       move('ARP ?','','',['S2','pE2','E2'],1300).then(()=>scr('E2','Reçu…\nPas pour moi','no'))])})()
  ]);
  $('#dom1').classList.add('show')}},
-{p:0,sub:"Problème : les élèves [reçoivent les diffusions des professeurs], même avec un autre réseau IP.",run:async()=>{
- $('#dom1').classList.add('show');clear();scr('E1','J\'ai reçu la\ndemande de P1','bad');await wait(500);scr('E2','Moi aussi !','bad')}},
-{p:1,sub:"La solution : des [VLAN]. On découpe chaque commutateur en commutateurs logiques.",run:async()=>{
- $('#dom1').classList.remove('show');clear();await wait(500);
- for(const s of ['s10','s20']){$('#sw1').classList.add(s);$('#sw2').classList.add(s);await wait(900)}
+{p:0,sub:"Problème 1 : imaginez 500 postes sur de nombreux commutateurs : chacun lit les [diffusions des 499 autres].",run:async()=>{
+ $('#dom1').classList.add('show');clear();for(const p of ['P1','E1','P2','E2']){scr(p,'Encore une\ndiffusion…','no');await wait(350)}}},
+{p:0,sub:"Problème 2 : les élèves ont un autre réseau IP. Mais E1 [change son adresse]…",run:async()=>{
+ $('#dom1').classList.add('show');clear();scr('E1','Je change\nmon adresse IP','ask');await wait(900);ip('E1','192.168.10.99/24',true)}},
+{p:0,sub:"…et il joint le professeur. L'adresse IP ne protège pas : il faut séparer [dans le commutateur].",run:async()=>{
+ $('#dom1').classList.add('show');ip('E1','192.168.10.99/24',true);clear();scr('E1','ping\n192.168.10.11','ask');
+ await move('ping P1','','',['E1','pE1','S1','pP1','P1'],2400);scr('P1','Un élève\nm\'atteint !','bad');
+ await move('Réponse','','rep',['P1','pP1','S1','pE1','E1'],2200);scr('E1','Réponse reçue ✓','ans')}},
+{p:0,sub:"Séparer vraiment ? [Un commutateur par groupe] : cela marche, mais coûte cher et gaspille des ports.",run:async()=>{
+ $('#dom1').classList.remove('show');ip('E1','192.168.20.11/24');clear();open('phys')}},
+{p:1,sub:"La même séparation [sans acheter de matériel] : on découpe chaque commutateur. Ce sont les VLAN.",run:async()=>{
+ close('phys');$('#dom1').classList.remove('show');ip('E1','192.168.20.11/24');clear();await wait(500);
+ for(const c of ['s10','s20']){$('#sw1').classList.add(c);$('#sw2').classList.add(c);await wait(900)}
  stage.classList.add('vl');await wait(300);for(const p of $$('.pc')){p.classList.add('on');await wait(300)}}},
 {p:1,sub:"On crée le VLAN 10 et on met les ports en mode [accès] : un port, un seul VLAN.",run:async()=>{
  stage.classList.add('vl');$$('.sw').forEach(s=>s.classList.add('s10','s20'));$$('.pc').forEach(p=>p.classList.add('on'));
@@ -312,17 +352,22 @@ const STEPS=[
  await move('ARP ?','VLAN 10','t10',['S1','G1'],1000);
  const p=packet('✕ bloquée','Gi0/1 n\'est pas en VLAN 10');p.style.width='250px';p.style.marginLeft='-125px';put(p,'BLK');
  scr('E1','Rien reçu','no');scr('P2','Rien reçu','bad');scr('E2','Rien reçu','no')}},
-{p:2,sub:"Il faut un [trunk] : un seul câble qui transporte plusieurs VLAN. On le force des deux côtés.",run:async()=>{
- $('#packets').innerHTML='';clear();
+{p:2,sub:"Idée : [un câble par VLAN]. Cela marche, mais chaque VLAN consomme un port de chaque côté.",run:async()=>{
+ close('cli');$('#packets').innerHTML='';clear();stage.classList.add('two');trunkLabel('Gi0/1 : VLAN 10<br>Gi0/2 : VLAN 20','5 VLAN : 5 ports par côté');hot('g1');hot('h1');hot('g2');hot('h2')}},
+{p:2,sub:"Il faut [un seul câble] pour tous les VLAN : c'est le trunk. On le force des deux côtés.",run:async()=>{
+ stage.classList.remove('two');trunkLabel('','');clear();
  await cli('SW1 puis SW2 · configuration globale',['interface gi0/1',' switchport mode trunk']);
  hot('g1');hot('g2');await wait(500);stage.classList.add('tk');trunkLabel('Trunk 802.1Q','VLAN 10 et 20 sur le même câble')}},
+{p:2,sub:"Mais sur un seul câble, [comment SW2 devine-t-il le VLAN] ? La trame ne le dit pas : il faut l'écrire.",run:async()=>{
+ close('cli');stage.classList.add('tk');trunkLabel('Trunk 802.1Q','VLAN 10 et 20 sur le même câble');clear();
+ await move('Trame ?','VLAN inconnu','',['G1','G2'],1800);put(packet('Trame ?','VLAN 10 ou 20 ?'),'NAT');scr('P2','Pour moi ?','no');scr('E2','Pour moi ?','no')}},
 {p:2,sub:"P1 envoie sa trame. Du poste au commutateur, [aucune étiquette] : P1 ignore son VLAN.",run:async()=>{
- close('cli');stage.classList.add('tk');trunkLabel('Trunk 802.1Q','VLAN 10 et 20 sur le même câble');clear();await wait(300);
+ $('#packets').innerHTML='';stage.classList.add('tk');trunkLabel('Trunk 802.1Q','VLAN 10 et 20 sur le même câble');clear();await wait(300);
  scr('P1','Qui a\n192.168.10.12 ?','ask');await move('ARP ?','sans étiquette','',['P1','pP1','S1'],1700);
  $('#fstate').textContent='sur le port d\'accès Fa0/1';open('frame')}},
 {p:2,sub:"Avant d'émettre sur le trunk, SW1 [insère l'étiquette] : le port Fa0/1 est dans le VLAN 10.",run:async()=>{
  $('#fstate').textContent='sur le trunk Gi0/1';open('frame');hot('pP1');await wait(500);
- await fly('port Fa0/1 → VLAN 10',[180,350],[690,165],1500);
+ await fly('port Fa0/1 → VLAN 10',[100,325],[690,165],1500);
  $('#ftag').classList.add('show');await wait(800);$('#fcs').textContent='recalculé';await wait(500);$('#fdet').classList.add('show')}},
 {p:2,sub:"SW2 lit l'étiquette, la [retire], et ne livre qu'aux ports du VLAN 10.",run:async()=>{
  $('#fstate').textContent='sur le trunk Gi0/1';$('#ftag').classList.add('show');

@@ -30,9 +30,23 @@ Vous connaissez l’adressage IPv4, le rôle d’un commutateur et le rôle d’
 
 ## Situation de départ
 
-Un lycée veut séparer les professeurs des élèves, dans deux bâtiments reliés par leurs commutateurs 2960.
+Un lycée a deux bâtiments, avec un commutateur 2960 dans chacun. P1 et P2 sont des postes de **professeurs**, E1 et E2 des postes d’**élèves**. Tous partagent **un seul réseau**.
 
-![Lycée : les mêmes VLAN sur deux commutateurs 2960 ; tous les postes sont en /24.](img/vlan-lycee.svg){fig-alt="SW1 et SW2 sont reliés par Gi0/1 en trunk 802.1Q. Sur chaque commutateur, Fa0/1 dessert un professeur du VLAN 10, Fa0/11 un élève du VLAN 20. SW1 : P1 192.168.10.11, E1 192.168.20.11. SW2 : P2 192.168.10.12, E2 192.168.20.12. Masque /24 pour tous." width=95%}
+**Ce que fait un commutateur.** Quand il connaît le port du destinataire, il livre la trame à ce seul port. Une **diffusion**, trame envoyée à tous, est recopiée sur tous les autres ports.
+
+**Exemple.** La demande ARP de P1 « Qui a 192.168.10.12 ? » est une diffusion (adresse MAC `FF:FF:FF:FF:FF:FF`). Elle atteint E1, P2 et E2. L’ensemble des postes atteints forme un **domaine de diffusion**.
+
+**Problème 1 : le bruit.** Imaginez 500 postes sur de nombreux commutateurs reliés : chacun doit lire les diffusions des 499 autres.
+
+**Problème 2 : la sécurité.** Les élèves ont un autre réseau IP (192.168.20.0/24). Mais E1 change son adresse en 192.168.10.99/24 : il joint alors P1. L’adresse IP ne protège pas.
+
+**Première idée : un commutateur par groupe.** Cela marche, mais deux groupes demandent 4 commutateurs et 2 câbles entre bâtiments. Cinq groupes en demandent 10 et 5. Les ports inutilisés sont perdus.
+
+**La solution : un VLAN** (réseau local virtuel). On obtient la même séparation en découpant chaque commutateur par configuration. **Un VLAN = un domaine de diffusion.**
+
+La figure montre le résultat final.
+
+![Lycée : les mêmes VLAN sur deux commutateurs 2960 ; tous les postes sont en /24.](img/vlan-lycee.svg){fig-alt="SW1 et SW2 ont 24 ports Fa et 2 ports Gi : Fa0/1-10 en VLAN 10, Fa0/11-20 en VLAN 20, Fa0/21-24 et Gi0/2 en VLAN 1. Ils sont reliés par Gi0/1 en trunk 802.1Q. Sur chaque commutateur, Fa0/1 dessert un professeur du VLAN 10, Fa0/11 un élève du VLAN 20. SW1 : P1 192.168.10.11, E1 192.168.20.11. SW2 : P2 192.168.10.12, E2 192.168.20.12. Masque /24 pour tous." width=95%}
 
 ::: {.content-visible when-format="html"}
 
@@ -52,25 +66,23 @@ Un lycée veut séparer les professeurs des élèves, dans deux bâtiments reli�
 
 ## Comprendre le mécanisme
 
-Une **diffusion** est une trame envoyée à tous (adresse MAC `FF:FF:FF:FF:FF:FF`). La demande **ARP** « Qui a 192.168.10.12 ? » en est une.
+**Créer les VLAN.**
 
-| Terme | Sens |
-|:---|:---|
-| VLAN | réseau local virtuel : il découpe un commutateur en commutateurs logiques |
-| Port d’accès | port d’un seul VLAN ; les trames y circulent sans étiquette |
-| Trunk 802.1Q | lien qui transporte plusieurs VLAN, repérés par une étiquette |
-| VLAN natif | VLAN dont les trames traversent le trunk sans étiquette (VLAN 1 par défaut) |
-| Niveau 3 | niveau IP : celui d’un équipement qui route entre réseaux |
+1. Ports Fa0/1 à 10 dans le VLAN 10 PROFS, ports Fa0/11 à 20 dans le VLAN 20 ELEVES. Ce sont des **ports d’accès** : un seul VLAN, sans étiquette.
+2. **Sans réglage de Gi0/1**, ici, il reste un port d’accès du VLAN 1 : la diffusion du VLAN 10 n’atteint pas SW2.
 
-1. **Sans VLAN**, la diffusion de P1 atteint E1, P2 et E2 : un seul domaine de diffusion. Les élèves reçoivent les demandes des professeurs.
-2. **On crée les VLAN** : ports Fa0/1 à 10 dans le VLAN 10, ports Fa0/11 à 20 dans le VLAN 20, en mode accès.
-3. **Sans trunk**, ici, Gi0/1 reste un port d’accès du VLAN 1 : la diffusion du VLAN 10 n’atteint pas SW2.
-4. **Avec le trunk**, P1 envoie une trame sans étiquette. SW1 ajoute l’étiquette avant d’émettre la trame sur Gi0/1.
-5. **SW2** lit le numéro de VLAN, retire l’étiquette et livre la diffusion aux seuls ports du VLAN 10.
-6. **P2 répond à P1 seul.** Sur le trunk, la réponse porte aussi l’étiquette 10.
-7. **E1 diffuse à son tour** : étiquette 20 sur le trunk, et seul E2 reçoit la demande côté SW2.
-8. **Le VLAN natif** circule sans étiquette ; il doit être le même aux deux bouts du trunk.
-9. **D’un VLAN à l’autre**, P1 ne peut pas joindre E2 sans équipement de niveau 3.
+**Relier les bâtiments : d’où vient le trunk ?** Un câble par VLAN fonctionnerait. Mais chaque VLAN prendrait un port de chaque côté : 5 VLAN, 5 câbles. Et le 2960 n’a que 2 ports Gi, les plus rapides. Un **trunk** transporte tous les VLAN sur un seul câble.
+
+**D’où vient l’étiquette ?** Sur ce câble unique, rien dans la trame ne dit son VLAN. SW2 ne peut pas le deviner : SW1 doit l’écrire. La norme de cette étiquette est **802.1Q**.
+
+**Suivre les trames.**
+
+3. P1 envoie une trame sans étiquette. SW1 ajoute l’étiquette avant d’émettre la trame sur Gi0/1.
+4. SW2 lit le numéro de VLAN, retire l’étiquette et livre la diffusion aux seuls ports du VLAN 10.
+5. P2 répond à P1 seul. Sur le trunk, la réponse porte aussi l’étiquette 10.
+6. E1 diffuse à son tour : étiquette 20 sur le trunk, et seul E2 reçoit la demande côté SW2.
+7. Une exception, le **VLAN natif** (VLAN 1 par défaut) : ses trames traversent le trunk sans étiquette. Il doit être le même aux deux bouts.
+8. D’un VLAN à l’autre, P1 ne peut pas joindre E2 sans équipement de **niveau 3**, c’est-à-dire qui route entre réseaux IP.
 
 L’étiquette 802.1Q occupe **4 octets**, entre l’adresse MAC source et le champ Type. La somme de contrôle (FCS) est recalculée.
 
