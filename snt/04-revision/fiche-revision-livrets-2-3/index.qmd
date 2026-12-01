@@ -1,0 +1,86 @@
+---
+title: "Fiche de révision"
+description: "Le Web, livrets 2 et 3 : HTML, CSS, liens, HTTP, JavaScript et PHP. Évaluation 2."
+type: fiche
+domaine: snt
+chapitre: "04 — Révision"
+categories: [fiche, snt]
+mots-cles: [HTML, CSS, lien, HTTP, GET, POST, cookie, JavaScript, PHP]
+objectifs:
+  - "Réviser les notions des livrets 2 et 3 du thème Le Web."
+prerequis:
+  - "Livret 2 : HTML et CSS."
+  - "Livret 3 : client, serveur et HTTP."
+duree: "30 min"
+order: 10
+date-modified: 2026-12-01
+draft: true
+lang: fr
+number-sections: false
+---
+
+**Le Web · Évaluation 2.** HTML : le contenu · CSS : la présentation · HTTP : le transport.
+
+## 1. HTML : le contenu
+
+Une page Web est un fichier **texte**. Les **balises** décrivent la structure :
+`<p>Bonjour</p>` : on ouvre, le contenu, on ferme.
+
+```text
+<h1>                     titre principal
+<p>                      paragraphe
+<strong>                 mot important (gras)
+<a href="…">             lien vers « … »
+<img src="…" alt="…">    image
+```
+
+Un **attribut** règle une balise (`href`, `src`).
+
+## 2. CSS : la présentation
+
+Une règle CSS : `h1 { color: navy; }`
+
+- `h1` : **à qui ?** (sélecteur)
+- `color` : **quoi ?** (propriété)
+- `navy` : **comment ?** (valeur)
+
+Une seule **feuille de style** (`style.css`), reliée à chaque page par `<link>`,
+change l'apparence de **tout le site** sans toucher au contenu.
+
+## 3. Les liens et l'outil « Inspecter »
+
+Un lien mène à **un autre site**, **une autre page** du site
+(`<a href="contact.html">`) ou **un endroit de la page** (`href="#haut"`).
+« Inspecter » modifie seulement l'affichage **dans ton navigateur** : F5 redemande
+la page au serveur et la modification disparaît.
+
+## 4. Client, serveur et HTTP
+
+![Un échange HTTP : le client demande, le serveur répond.](img/client-serveur.svg){fig-alt="Le client, un navigateur, envoie au serveur, un ordinateur toujours allumé, la requête GET /index.html. Le serveur renvoie la réponse 200 OK avec le fichier HTML." width=90%}
+
+- **GET** : les données sont **dans l'URL**, après le `?`, séparées par `&` :
+  `https://www.site.fr/recherche?objet=baskets&taille=38` → 2 paramètres.
+  **POST** : les données sont dans le corps de la requête, **pas dans l'URL**
+  (mots de passe, formulaires).
+- **https** = page sécurisée : les échanges sont **chiffrés**. **http** = rien
+  n'est chiffré, même avec POST.
+- Un **cookie** : petit fichier que le serveur demande au navigateur de garder,
+  puis de lui renvoyer à chaque requête. C'est ainsi qu'il te reconnaît (session).
+- Codes : **200** succès · **403** accès interdit · **404** page introuvable ·
+  **500** erreur serveur.
+
+## 5. Qui fait quoi ? JavaScript chez toi, PHP sur le serveur
+
+| Langage | Où et pour quoi |
+|:--------|:-------------------------------------|
+| **JavaScript** (1995) | exécuté par le **client** (ton navigateur). Exemples : ouvrir un menu, afficher « champ obligatoire » avant l'envoi, animer la page. |
+| **PHP** (1995) | exécuté par le **serveur**, qui fabrique la page avant de l'envoyer. Exemples : vérifier un mot de passe, enregistrer un inscrit, chercher dans une base de données. Tu ne vois **jamais** ce code, même avec Ctrl+U. |
+
+**La règle :** données **secrètes ou partagées** par tous (mots de passe, liste des
+membres) → **serveur**. Effet **immédiat** sur la page affichée → **client**.
+
+::: {.callout-tip title="À retenir"}
+- HTML = contenu, CSS = présentation : une seule feuille de style pour tout le site.
+- GET met les données dans l'URL, POST non ; seul **https** chiffre.
+- JavaScript s'exécute chez toi ; PHP sur le serveur, et tu ne le vois jamais.
+:::

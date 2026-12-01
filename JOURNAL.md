@@ -16,9 +16,12 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
-- SNT « 02 — Le Web » : quatre animations (`cours-anime-*`) fusionnées
-  (PR #134), publication en cours (branche `cours/snt-web-animations-publier`,
-  PR ouverte). Elles sont en ligne à la fusion de cette PR.
+- SNT « 02 — Le Web » : quatre animations (`cours-anime-*`), fusionnées et
+  publiées le 2026-12-01 (PR #134 et #135).
+- SNT, nouvelle section « 04 — Révision » : `fiche-revision-livrets-2-3`
+  (PDF de l'enseignant `SNT_Web_Revision_Livrets2-3.pdf`, repris tel quel en
+  HTML, brouillon, branche `cours/snt-web-revision`, PR ouverte). **À faire** :
+  relecture, puis publication à la demande de l'enseignant.
 
 - SNT, rubrique « Évaluation » (`snt/evaluation/`, branche
   `infra/snt-evaluation`, PR #119) : chaque élève voit ses notes en tapant
@@ -382,6 +385,17 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+### 2026-12-01 — cours/snt-web-revision
+
+- Demande de l'enseignant : « Crée une section révision où tu mets en ligne ce
+  document sous forme HTML avec son titre » (`SNT_Web_Revision_Livrets2-3.pdf`).
+- Section `snt/04-revision` (index à relire) et fiche `fiche-revision-livrets-2-3`
+  (brouillon, order 10) : texte du PDF repris sans réécriture (tutoiement
+  conservé), schéma client / serveur redessiné en SVG, balises HTML en bloc
+  `text` (le contrôle des sources prend `<img src="…">` en tableau pour une image).
+- Vérification : `verifier_sources.py` 0 erreur ; rendu HTML contrôlé (avec
+  `draft: false` le temps du rendu) ; PDF non rendu en local, la CI fait foi.
 
 ### 2026-12-01 — cours/snt-web-animations-publier
 
