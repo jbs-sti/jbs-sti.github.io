@@ -37,11 +37,11 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   chapitre scindée en « VLAN », « Routage inter-VLAN » et « Pour les deux
   parties » (listes par nom de dossier : `cours-vlan*`, `tp-vlan*`,
   `cours-routage*`, `tp-routage*`, `exercices-…`, `fiche-*`), et nouveau
-  `cours-vlan-anime`. PR #131 fusionnée ; puis reprise « premier principe »
-  et tous les ports des 2960 (26 écrans, branche
-  `cours/bts2-vlan-animation-principes`, PR ouverte). L'enseignant a demandé
-  la publication (« ok publie sur site ») : à faire **après fusion de cette
-  reprise**. **À faire** : vérifier dans Packet
+  `cours-vlan-anime`. PR #131 et #132 (reprise « premier principe », tous
+  les ports des 2960, 26 écrans) fusionnées. `cours-vlan-anime` passé en
+  `draft: false` à la demande de l'enseignant (branche
+  `cours/bts2-vlan-anime-publier`, PR ouverte) ; le reste du chapitre reste
+  en brouillon. **À faire** : vérifier dans Packet
   Tracer la valeur « Vlans allowed on trunk » (1-4094 ou 1-1005) ; les
   étiquettes Fa0/1 et Fa0/11 sont barrées dans `cours-vlan/img/vlan-lycee.svg`.
 
@@ -1362,3 +1362,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   ordre besoin/solution, ports du VLAN 1 ; corrigés par Claude, auteur de
   la ressource. Pas de second tour.
 - Publication : différée à la fusion de cette reprise.
+
+### 2026-12-01 — cours/bts2-vlan-anime-publier
+
+- Demande de l'enseignant : « oui, prépare la PR de publication de
+  cours-vlan-anime », après la fusion de la PR #132.
+- `cours-vlan-anime` : `draft: false` ; aucune autre ressource modifiée.
+- Contrôles : `verifier_sources.py` 0 erreur ; `quarto render` de la
+  ressource sans erreur ; `verifier_site.py` OK pour sa page HTML et son PDF
+  (3 pages). Les autres erreurs du contrôle viennent du rendu local partiel.
+- Les trois liens de fin de page (cours VLAN, TP 1, routage inter-VLAN)
+  s'affichent en texte simple tant que ces ressources sont en brouillon.
+
