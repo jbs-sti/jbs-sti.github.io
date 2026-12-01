@@ -16,6 +16,13 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- SNT « 02 — Le Web » : quatre animations en brouillon (branche
+  `cours/snt-web-animations`, PR ouverte), `cours-anime-affichage-page`
+  (order 28, livret 2), `cours-anime-client-serveur` (36),
+  `cours-anime-http-get-post` (37) et `cours-anime-javascript-php` (38),
+  pour le livret 3. **À faire** : relecture par l'enseignant, contrôle des PDF
+  de la CI, puis publication à sa demande.
+
 - SNT, rubrique « Évaluation » (`snt/evaluation/`, branche
   `infra/snt-evaluation`, PR #119) : chaque élève voit ses notes en tapant
   son prénom et un **code personnel** de 8 caractères (`XXXX-XXXX`). Le
@@ -378,6 +385,18 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+### 2026-12-01 — cours/snt-web-animations
+
+- Demande de l'enseignant : une page animée (`/animation-cours`) par besoin des
+  livrets 2 et 3 : affichage d'une page, client / serveur, HTTP (GET et POST),
+  JavaScript et PHP sans code. Plan validé (« Oui ça me convient ») : Claude
+  Code écrit les animations et les pages, sans Codex.
+- Quatre ressources en `draft: true`. L'animation HTTP reprend celle du BTS CIEL 2
+  (sur-titre et titre changés). Les trois autres réutilisent son moteur.
+- Vérification : `verifier_sources.py` 0 erreur ; HTML rendu en local ; toutes
+  les étapes jouées dans Chromium sans écran, aucune erreur console, pause testée.
+  PDF impossible à rendre en local : la CI fait foi.
 
 ### 2026-11-29 — cours/bts2-protocoles-lot-publier
 

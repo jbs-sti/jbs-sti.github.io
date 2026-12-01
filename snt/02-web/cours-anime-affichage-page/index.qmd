@@ -1,0 +1,97 @@
+---
+title: "Animation — Comment une page Web s'affiche"
+description: "Voir les fichiers HTML, CSS et les images passer du serveur au navigateur."
+type: cours
+domaine: snt
+chapitre: "02 — Le Web"
+categories: [cours, snt]
+mots-cles: [HTML, CSS, image, navigateur, serveur, requête, animation]
+objectifs:
+  - "Citer les fichiers qui composent une page."
+  - "Distinguer ce que font HTML, CSS et les images."
+prerequis:
+  - "Livret 2 : HTML et CSS."
+duree: "15 min"
+order: 28
+date-modified: 2026-12-01
+draft: true
+lang: fr
+number-sections: false
+resources:
+  - fichiers/
+---
+
+## Objectifs et prérequis
+
+Voir les fichiers HTML, CSS et les images passer du serveur au navigateur. Une animation à suivre pas à pas, un clic par étape.
+
+## Situation de départ
+
+Vous tapez l'adresse d'un site et la page apparaît. Qu'a reçu votre navigateur, et d'où cela vient-il ?
+
+## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/animation-affichage-page.html" title="Animation : Comment une page Web s'affiche"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir l'animation en grand](fichiers/animation-affichage-page.html){target="_blank"}
+
+Cliquez dans l'animation pour avancer. Au clavier : flèche droite (suite),
+flèche gauche (retour), `P` (pause), `F` (plein écran).
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+**Animation en ligne :** <https://jbs-sti.github.io/snt/02-web/cours-anime-affichage-page/fichiers/animation-affichage-page.html>. La suite de ce document en reprend les idées.
+
+:::
+
+Le site est rangé sur un **serveur**. Ici, il tient en quatre fichiers.
+
+| Étape | Fichier reçu | Ce que l'on voit |
+|:---|:---|:---|
+| 1 | `index.html` | le titre, le texte, le lien ; à la place des images, un texte de remplacement |
+| 2 | `style.css` | le fond, les couleurs, les tailles, la place des images |
+| 3 | `lycee.jpg` | la première image |
+| 4 | `robot.jpg` | la page complète |
+
+Le navigateur demande d'abord la page. En la lisant, il découvre les autres
+fichiers et les demande à leur tour. Une requête par fichier, une réponse par
+requête.
+
+L'animation ralentit et sépare les étapes. En réalité, tout est très rapide :
+le navigateur attend en général la feuille de style avant d'afficher la page, et
+il peut demander plusieurs fichiers en même temps. Les images sont des dessins.
+
+## Observer et appliquer
+
+Sur une page de votre choix, ouvrez les outils de développement (touche `F12`),
+onglet **Réseau**, puis rechargez la page. Comptez les fichiers reçus.
+
+## Exercices de vérification
+
+1. Quel fichier contient le texte de la page ?
+2. Quel fichier change les couleurs ?
+3. Les images sont-elles à l'intérieur de `index.html` ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+1. `index.html`.
+2. `style.css`.
+3. Non. Le HTML contient seulement leur nom ; chaque image est un fichier à part.
+:::
+
+## Synthèse
+
+- **HTML** : le contenu.
+- **CSS** : l'apparence.
+- **Images** : des fichiers à part, demandés un par un.
+
+## Pour aller plus loin
+
+[MDN : le fonctionnement du Web](https://developer.mozilla.org/fr/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
