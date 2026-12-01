@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 170" font-family="Nunito, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#16150F"/>
+    </marker>
+  </defs>
+  <rect width="700" height="170" fill="#ffffff"/>
+  <rect x="10" y="40" width="150" height="90" rx="10" fill="#ffffff" stroke="#16150F" stroke-width="3"/>
+  <text x="85" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#16150F">CLIENT</text>
+  <text x="85" y="108" text-anchor="middle" font-size="17" fill="#16150F">navigateur</text>
+  <rect x="540" y="40" width="150" height="90" rx="10" fill="#d9d9d9" stroke="#16150F" stroke-width="3"/>
+  <text x="615" y="74" text-anchor="middle" font-size="22" font-weight="900" fill="#16150F">SERVEUR</text>
+  <text x="615" y="98" text-anchor="middle" font-size="16" fill="#16150F">ordinateur</text>
+  <text x="615" y="117" text-anchor="middle" font-size="16" fill="#16150F">toujours allumé</text>
+  <line x1="170" y1="68" x2="530" y2="68" stroke="#16150F" stroke-width="3" marker-end="url(#a)"/>
+  <text x="350" y="55" text-anchor="middle" font-size="17" fill="#16150F">requête : GET /index.html</text>
+  <line x1="530" y1="104" x2="170" y2="104" stroke="#16150F" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a)"/>
+  <text x="350" y="130" text-anchor="middle" font-size="17" fill="#16150F">réponse : 200 OK + fichier HTML</text>
+</svg>
