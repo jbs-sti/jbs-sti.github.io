@@ -14,10 +14,11 @@ objectifs:
   - "Décrire, à partir du mode Simulation, les messages échangés lors d'un ping vers un nom de domaine."
 prerequis:
   - "TP — Héberger et consulter une page Web"
+  - "TP — Distribuer automatiquement les adresses IP"
   - "Cours — Le protocole DNS (diaporama)"
-duree: "1 h"
+duree: "1 h 10"
 order: 20
-date-modified: 2026-11-18
+date-modified: 2026-12-02
 draft: true
 lang: fr
 ---
@@ -26,21 +27,22 @@ lang: fr
 
 ## Objectifs et prérequis
 
-Pour ouvrir votre site Web, vous tapez aujourd'hui `http://192.168.1.251`. Imaginez maintenant dix serveurs, chacun avec son adresse. Personne ne retient dix adresses IP. Vous retenez plutôt des noms, comme `www.site.com`. Un serveur DNS fait le lien : il donne l'adresse IP qui correspond à un nom.
+Au TP HTTP, vous tapiez `http://192.168.1.251` pour ouvrir votre site Web. Imaginez maintenant dix serveurs, chacun avec son adresse. Personne ne retient dix adresses IP. Vous retenez plutôt des noms, comme `www.site.com`. Un serveur DNS fait le lien : il donne l'adresse IP qui correspond à un nom.
 
 Dans ce TP, vous allez :
 
+- remettre en place le serveur Web, s'il manque dans la maquette ;
 - ajouter un serveur DNS à la maquette et lui donner une adresse fixe ;
 - vérifier que les postes connaissent déjà l'adresse de ce serveur ;
 - créer, sur le serveur DNS, l'enregistrement qui associe le nom `www.site.com` à l'adresse du serveur Web ;
 - consulter le site par son nom depuis un poste client ;
 - observer, pas à pas, ce qui se passe quand un poste utilise un nom au lieu d'une adresse.
 
-Vous repartez de la maquette du TP HTTP. Le diaporama « Le protocole DNS » donne le vocabulaire utilisé ici : serveur DNS, nom de domaine, enregistrement A, résolution de nom.
+Vous repartez de la maquette du TP DHCP. Vous y remettez le serveur Web découvert au TP HTTP. Le diaporama « Le protocole DNS » donne le vocabulaire utilisé ici : serveur DNS, nom de domaine, enregistrement A, résolution de nom.
 
 ::: {.callout-tip title="Support d'activité"}
 - Cisco Packet Tracer, suite bureautique
-- Fichier `tp-services-reseau.pkt` enregistré à la fin du TP HTTP
+- Fichier `tp-services-reseau.pkt` enregistré à la fin du TP DHCP
 - Diaporama « Le protocole DNS »
 :::
 
@@ -48,15 +50,16 @@ Vous rédigerez un compte rendu numérique. Pensez aux captures d'écran pour il
 
 ## Situation de départ
 
-Le site Web interne de l'entreprise fonctionne. Mais les salariés doivent taper une adresse IP pour l'ouvrir, ce qui n'est pas pratique. L'entreprise veut qu'ils tapent simplement `www.site.com`. Vous ajoutez donc un troisième serveur, chargé de traduire ce nom en adresse IP.
+Dans le réseau de l'entreprise, les postes reçoivent leur adresse du serveur DHCP. Pour ouvrir le site Web interne, les salariés doivent taper une adresse IP, ce qui n'est pas pratique. L'entreprise veut qu'ils tapent simplement `www.site.com`. En plus du serveur DHCP et du serveur Web, vous ajoutez donc un troisième serveur, chargé de traduire ce nom en adresse IP.
 
-À la fin du TP HTTP, votre maquette contient :
+À la fin du TP DHCP, votre maquette contient :
 
 - un commutateur (Switch0) ;
 - quatre postes (PC0 à PC3), configurés en DHCP ;
 - un serveur DHCP (Server0), à l'adresse statique 192.168.1.250 ;
-- un pool `LAN` qui distribue les adresses à partir de 192.168.1.1, avec la passerelle 192.168.1.254 et le serveur DNS 192.168.1.253 ;
-- un serveur Web (Server1), à l'adresse statique 192.168.1.251, dont la page d'accueil affiche les prénoms de votre binôme.
+- un pool `LAN` qui distribue les adresses à partir de 192.168.1.1, avec la passerelle 192.168.1.254 et le serveur DNS 192.168.1.253.
+
+Il vous faut aussi le serveur Web Server1, à l'adresse statique 192.168.1.251. S'il n'est pas dans votre fichier, vous l'ajoutez avant la partie A.
 
 Les postes reçoivent donc déjà l'adresse 192.168.1.253 comme serveur DNS. Pourtant, aucun équipement ne porte encore cette adresse. Dans ce TP, vous lui donnez enfin un serveur.
 
@@ -73,16 +76,17 @@ Rappel du plan d'adressage du chapitre :
 
 : Plan d'adressage de la maquette du chapitre {#tbl-plan}
 
-Résultat attendu en fin de séance : depuis n'importe quel poste, `http://www.site.com` affiche la page d'accueil personnalisée au TP HTTP.
+Résultat attendu en fin de séance : depuis n'importe quel poste, `http://www.site.com` affiche la page d'accueil du serveur Web.
 
 ## Matériel et environnement
 
 - Cisco Packet Tracer, sur votre poste.
-- Le fichier `tp-services-reseau.pkt` enregistré à la fin du TP HTTP. Si vous ne l'avez plus, reconstruisez d'abord la maquette décrite ci-dessus.
+- Le fichier `tp-services-reseau.pkt` enregistré à la fin du TP DHCP. Si vous ne l'avez plus, reconstruisez d'abord la maquette décrite ci-dessus.
 - En fin de séance, vous enregistrez de nouveau ce fichier. Le TP FTP repart de cette version.
 
 | Partie | Contenu | Durée indicative |
 |---|---|---|
+| — | Rappel : mettre en place le serveur Web | 10 min |
 | A | Ajouter et adresser le serveur DNS | 10 min |
 | B | Vérifier le serveur DNS connu des postes | 5 min |
 | C | Activer le service DNS et créer l'enregistrement | 15 min |
@@ -94,16 +98,30 @@ Résultat attendu en fin de séance : depuis n'importe quel poste, `http://www.s
 
 ## Travail à réaliser
 
-### Partie A — Ajouter et adresser le serveur DNS (10 min)
+### Rappel — Mettre en place le serveur Web (10 min)
+
+Le DNS donnera l'adresse du site Web. Il faut donc d'abord un serveur Web qui répond.
 
 1. Ouvrez `tp-services-reseau.pkt`.
-2. Ajoutez un serveur « Server-PT » à la topologie. Packet Tracer le nomme Server2.
-3. Reliez Server2 au commutateur avec un câble droit (« Copper Straight-Through » dans la rubrique « Connections »).
-4. Attendez que les voyants de la nouvelle liaison passent au vert.
+2. Si Server1 est déjà présent, vérifiez les réglages des étapes 4 et 5, puis passez à l'étape 6.
+3. Sinon, ajoutez un serveur « Server-PT », nommé Server1. Pour changer son nom si nécessaire, utilisez le champ « Display Name » de l'onglet « Config ». Reliez-le au commutateur avec un câble droit (« Copper Straight-Through » dans la rubrique « Connections »).
+4. Sur Server1, ouvrez « Desktop » > « IP Configuration ». Choisissez « Static » et saisissez :
+   - IPv4 Address : 192.168.1.251 ;
+   - Subnet Mask : 255.255.255.0 ;
+   - Default Gateway : 192.168.1.254 ;
+   - DNS Server : 192.168.1.253.
+5. Ouvrez « Services » > « HTTP » et vérifiez que le service HTTP est sur « On ». La page d'accueil par défaut suffit.
+6. Sur PC0, ouvrez « Desktop » > « Web Browser », saisissez `http://192.168.1.251`, puis cliquez sur « Go ». La page d'accueil du serveur doit s'afficher.
+
+### Partie A — Ajouter et adresser le serveur DNS (10 min)
+
+1. Ajoutez un serveur « Server-PT » à la topologie. Packet Tracer le nomme Server2.
+2. Reliez Server2 au commutateur avec un câble droit (« Copper Straight-Through » dans la rubrique « Connections »).
+3. Attendez que les voyants de la nouvelle liaison passent au vert.
 
 ![Ajout du serveur DNS Server2 à la maquette.](img/topologie-dns.png){fig-alt="Capture d'écran de Packet Tracer : le commutateur Switch0 est au centre, relié à Server0 à gauche, à Server1 en haut et aux postes PC0, PC1, PC2 et PC3. Un nouveau serveur, Server2, est placé sous le commutateur et relié à lui. Une flèche tracée à la main le désigne. Tous les voyants des liaisons sont verts."}
 
-5. Attribuez au serveur une adresse statique. Cliquez sur Server2, puis ouvrez l'onglet « Desktop » > « IP Configuration ». Choisissez « Static » et saisissez :
+4. Attribuez au serveur une adresse statique. Cliquez sur Server2, puis ouvrez l'onglet « Desktop » > « IP Configuration ». Choisissez « Static » et saisissez :
    - IPv4 Address : 192.168.1.253 ;
    - Subnet Mask : 255.255.255.0 ;
    - Default Gateway : 192.168.1.254.
@@ -224,11 +242,12 @@ Enregistrez la maquette avec le menu « File » > « Save », sous le nom `tp-se
 
 Votre travail est réussi si vous pouvez constater les points suivants :
 
+- Server1 a l'adresse statique 192.168.1.251 et son service HTTP est sur « On » ;
 - Server2 est relié au commutateur et ses voyants de liaison sont verts ;
 - Server2 a l'adresse statique 192.168.1.253, le masque 255.255.255.0 et la passerelle 192.168.1.254 ;
 - le service DNS de Server2 est sur « On » ;
 - le tableau des enregistrements de Server2 contient la ligne `www.site.com`, de type A, vers 192.168.1.251 ;
-- depuis un poste quelconque, `http://www.site.com` affiche la page avec les prénoms de votre binôme ;
+- depuis un poste quelconque, `http://www.site.com` affiche la page d'accueil de Server1 ;
 - un `ping www.site.com` lancé depuis un poste quelconque réussit ;
 - le fichier `tp-services-reseau.pkt` est enregistré.
 

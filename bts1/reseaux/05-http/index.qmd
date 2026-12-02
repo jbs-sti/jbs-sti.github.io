@@ -1,11 +1,11 @@
 ---
-title: "06 — DHCP"
-description: "Le protocole DHCP : distribuer automatiquement les adresses IP."
+title: "05 — HTTP"
+description: "Le protocole HTTP : héberger et consulter une page Web."
 format:
   html: default
-# Ancienne adresse, avant la réorganisation des chapitres (2026-11-18).
+# Ancienne adresse, avant le nouvel ordre des chapitres (2026-12-02).
 aliases:
-  - /bts1/reseaux/06-services-reseau/index.html
+  - /bts1/reseaux/07-http/index.html
 # Une liste par type de ressource : les cours d'abord, puis les TP.
 listing:
   - id: cours

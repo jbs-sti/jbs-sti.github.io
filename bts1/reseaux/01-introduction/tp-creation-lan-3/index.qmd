@@ -244,7 +244,7 @@ Notez enfin, en deux ou trois lignes, la difficulté principale rencontrée pend
 
 ## Pour aller plus loin
 
-Votre réseau 3 est à adressage dynamique : une machine doit donc distribuer les adresses. Dans la maquette du TP DHCP du chapitre 06, un serveur DHCP joue ce rôle. Cherchez comment obtenir le même résultat dans votre réseau 3, puis comparez vos solutions avec celles de vos camarades.
+Votre réseau 3 est à adressage dynamique : une machine doit donc distribuer les adresses. Dans la maquette du TP DHCP du chapitre 07, un serveur DHCP joue ce rôle. Cherchez comment obtenir le même résultat dans votre réseau 3, puis comparez vos solutions avec celles de vos camarades.
 
 Sources :
 

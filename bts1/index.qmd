@@ -3,11 +3,40 @@ title: "BTS CIEL 1"
 description: "Ressources de cours, TP, exercices et fiches pour la première année de BTS CIEL."
 format:
   html: default
+# Deux listes distinctes : les cours, puis les TP, triés par chapitre.
 listing:
-  # Seules les ressources, pas les index de domaine ni de chapitre.
-  contents: "*/*/*/index.qmd"
-  type: grid
-  categories: true
-  sort: "order"
-  fields: [title, description, categories]
+  - id: cours
+    contents: "*/*/*/index.qmd"
+    include:
+      type: cours
+    type: table
+    sort: ["domaine", "chapitre", "order"]
+    fields: [chapitre, title, description]
+    field-display-names:
+      chapitre: "Chapitre"
+      title: "Cours"
+      description: "Contenu"
+    page-size: 100
+  - id: tp
+    contents: "*/*/*/index.qmd"
+    include:
+      type: tp
+    type: table
+    sort: ["domaine", "chapitre", "order"]
+    fields: [chapitre, title, description]
+    field-display-names:
+      chapitre: "Chapitre"
+      title: "Travaux pratiques"
+      description: "Contenu"
+    page-size: 100
 ---
+
+## Cours
+
+::: {#cours}
+:::
+
+## Travaux pratiques
+
+::: {#tp}
+:::

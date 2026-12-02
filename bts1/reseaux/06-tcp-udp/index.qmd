@@ -1,10 +1,11 @@
 ---
-title: "05 — TCP et UDP"
+title: "06 — TCP et UDP"
 description: "La couche transport : ports, UDP et TCP."
 format:
   html: default
 # Ancienne adresse, avant la réorganisation des chapitres (2026-11-18).
 aliases:
+  - /bts1/reseaux/05-tcp-udp/index.html
   - /bts1/reseaux/05-couche-transport/index.html
 # Une liste par type de ressource : les cours d'abord, puis les TP.
 listing:
@@ -15,9 +16,23 @@ listing:
     type: grid
     sort: "order"
     fields: [title, description]
+  - id: tp
+    contents: "*/index.qmd"
+    include:
+      type: tp
+    type: grid
+    sort: "order"
+    fields: [title, description]
 ---
 
 ## Cours
 
 ::: {#cours}
+:::
+
+## Travaux pratiques
+
+Aucun TP pour ce chapitre pour le moment.
+
+::: {#tp}
 :::
