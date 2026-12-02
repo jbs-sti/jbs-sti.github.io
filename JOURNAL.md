@@ -27,14 +27,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   `app-techno-bordeaux.vercel.app/simulation_reseaux_academie_bordeaux.html`),
   Filius n'étant pas installé. Codex écrit le livret LaTeX
   (`fichiers/*.tex` + PDF élève ; corrigé dans `.review/`), Claude Code
-  l'animation ; une branche et une PR par livret. Livrets 1 (#141) et 2
-  (#142) fusionnés ; livret 3 : branche `cours/snt-internet-livret-3`, PR
-  ouverte. Tous en brouillon. Le simulateur ne fait pas de reroutage
+  l'animation ; une branche et une PR par livret. Livrets 1 (#141), 2
+  (#142) et 3 (#143) fusionnés ; mise en ligne des trois (`draft: false`)
+  dans `cours/snt-internet-publier`, PR ouverte. Le simulateur ne fait pas de reroutage
   automatique (un routeur = ses réseaux directs + une passerelle) : routage
   de proche en proche et pannes travaillés sur papier. `git merge` est
   interdit par `.claude/settings.json` : une branche créée avant la fusion
   d'une autre se met à jour sur GitHub (« Resolve conflicts ») par
-  l'enseignant. **À faire** : relecture et publication des 3 livrets.
+  l'enseignant. **À faire** (si l'enseignant le demande) : livret 3 sur
+  5 pages (lignes de réponse de 4,5 mm en 3.1, titre 12 seul en bas de la
+  page 3).
   `fiche-adressage-ip` reste en brouillon, telle quelle (demande de
   l'enseignant).
 
@@ -415,6 +417,20 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+### 2026-12-02 — cours/snt-internet-publier
+
+- Demande de l'enseignant : « mets en ligne », après la fusion des PR #141,
+  #142 et #143 (relues par l'enseignant).
+- `draft: true` → `false` pour les trois livrets du thème Internet
+  (`cours-livret-1-paquets-adresses`, `cours-livret-2-routage-tcp`,
+  `cours-livret-3-supports-enjeux`). Aucune autre ligne modifiée.
+- Vérification : `quarto render` de chaque livret sans erreur ;
+  `verifier_site.py` OK pour les trois pages HTML et leurs PDF (les erreurs
+  listées concernent d'autres ressources, non rendues localement) ; livret
+  PDF et animation présents dans `fichiers/` pour chacun.
+- Le livret 3 est mis en ligne avec sa mise en page de 4 pages telle quelle
+  (défauts signalés dans la PR #143).
 
 ### 2026-12-02 — cours/snt-internet-livret-3
 
