@@ -27,19 +27,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   `app-techno-bordeaux.vercel.app/simulation_reseaux_academie_bordeaux.html`),
   Filius n'étant pas installé. Codex écrit le livret LaTeX
   (`fichiers/*.tex` + PDF élève ; corrigé dans `.review/`), Claude Code
-  l'animation ; une branche et une PR par livret. Livret 1 : PR #141 ;
-  livret 2 : branche `cours/snt-internet-livret-2`, PR ouverte (créée depuis
-  `main` avant la fusion de #141 : conflit attendu dans ce journal, à
-  résoudre par fusion de `main` dans la branche). Tous en brouillon.
-  **À faire** : livret 3 (sections à partir de 9, documents à partir de 7,
-  activités 3.x). `fiche-adressage-ip` reste en brouillon, telle quelle.
-  l'animation ; une branche et une PR par livret. Livret 1 : branche
-  `cours/snt-internet-livret-1`, PR ouverte, brouillon. **À faire** : livrets
-  2 et 3. Pour le livret 2 : dans le simulateur, un routeur ne connaît que ses
-  réseaux directs et une passerelle (pas de reroutage automatique : le faire
-  en débranché) ; TTL 64, « TTL expiré lors du transit » possible avec deux
-  passerelles qui se renvoient le paquet. `fiche-adressage-ip` reste en
-  brouillon, telle quelle (demande de l'enseignant).
+  l'animation ; une branche et une PR par livret. Livrets 1 (#141) et 2
+  (#142) fusionnés ; livret 3 : branche `cours/snt-internet-livret-3`, PR
+  ouverte. Tous en brouillon. Le simulateur ne fait pas de reroutage
+  automatique (un routeur = ses réseaux directs + une passerelle) : routage
+  de proche en proche et pannes travaillés sur papier. `git merge` est
+  interdit par `.claude/settings.json` : une branche créée avant la fusion
+  d'une autre se met à jour sur GitHub (« Resolve conflicts ») par
+  l'enseignant. **À faire** : relecture et publication des 3 livrets.
+  `fiche-adressage-ip` reste en brouillon, telle quelle (demande de
+  l'enseignant).
 
 - BTS CIEL 1, réseaux (demande du 2026-12-02, branche
   `infra/bts1-reorganisation`, PR ouverte) : HTTP passe en chapitre 05, TCP
@@ -418,6 +415,25 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+### 2026-12-02 — cours/snt-internet-livret-3
+
+- Demande de l'enseignant : « Oui lance le livret 3 ».
+- `snt/03-internet/cours-livret-3-supports-enjeux` (brouillon, order 35) :
+  livret élève de 4 pages écrit par Codex (sections 9 à 12, documents 7 à 9,
+  activités 3.1 à 3.4), en classe, sans ordinateur : supports et débits
+  (ordres de grandeur ; film de 1 Go : 40 h, 13 min, 8 s), trafic mondial
+  (Cisco, *The Zettabyte Era*, 2015, et prévision 2021 du programme),
+  pair-à-pair (licite / illicite, Arcom), enjeux (moyens remplacés, déni de
+  service, neutralité du Net). 7 constats signalés une fois, tous traités ;
+  deux défauts apparus à la correction (lignes de réponse de 4,5 mm en 3.1,
+  titre 12 seul en bas de page 3) laissés à l'arbitrage de l'enseignant.
+- Animation `animation-supports-enjeux.html` (22 étapes) jouée dans Chromium
+  sans écran : aucune erreur, pause et retour OK.
+- « État actuel » : doublon du paragraphe Internet (reste du conflit de la
+  PR #142) supprimé.
+- Vérification : `verifier_sources.py` 0 erreur ; rendu Quarto avec
+  `-M draft:false` : page, PDF, livret et animation présents dans `_site`.
 
 ### 2026-12-02 — cours/snt-internet-livret-2
 
