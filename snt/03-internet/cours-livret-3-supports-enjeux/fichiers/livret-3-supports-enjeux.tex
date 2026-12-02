@@ -140,6 +140,8 @@
 
 
 \begin{document}
+\small
+\enlargethispage{12pt}
 \setlength{\parskip}{3pt}
 \renewcommand{\arraystretch}{1.1}
 \renewcommand{\lignes}[1]{\par\foreach \i in {1,...,#1}{\vspace{7mm}\hrule height 0.3pt}\vspace{2mm}}
@@ -158,11 +160,12 @@ Les paquets passent de routeur en routeur. Dans les ordinateurs, TCP remet les d
 \sect{9. Internet roule sur tous les supports}
 IP et TCP sont des \textbf{logiciels} dans les appareils connectés. Ils fonctionnent sur différents réseaux physiques : cuivre, fibre optique ou ondes radio. Entre les grands routeurs, les données passent surtout par des \textbf{fibres optiques}, notamment sous les océans.
 
-Le \textbf{débit} est la quantité de données transmise par seconde, en bits par seconde (bit/s). Un octet vaut 8 bits. Les débits ci-dessous sont des ordres de grandeur : ils varient selon les conditions. 1 Gbit/s = 1~000 Mbit/s et 1 Mbit/s = 1 000 kbit/s.
+Le \textbf{débit} est la quantité de données transmise par seconde, en bits par seconde (bit/s). Un octet vaut 8 bits. Les débits ci-dessous sont des ordres de grandeur : ils varient selon les conditions. 1 Gbit/s = 1~000 Mbit/s et 1 Mbit/s = 1~000 kbit/s.
 \begin{docbox}{Document 7 — Supports et débits}
+\footnotesize\renewcommand{\arraystretch}{0.95}
 \raggedright
 Valeurs indicatives : ordres de grandeur des débits courants pour un particulier.\par
-\begin{tabularx}{\linewidth}{|L{2.8cm}|Y|L{3.3cm}|L{3.1cm}|}\hline
+\begin{tabularx}{\linewidth}{|L{4.4cm}|Y|L{3cm}|L{3cm}|}\hline
 \entete\hd{Réseau} & \hd{Support} & \hd{Époque} & \hd{Débit}\\\hline
 Modem téléphonique (RTC) & Filaire : ligne de téléphone & Années 1990, abandonné & 56 kbit/s\\\hline
 ADSL & Filaire : téléphone en cuivre & Depuis 2000, en voie de disparition & Quelques Mbit/s, jusqu'à 20 environ\\\hline
@@ -174,29 +177,34 @@ Wi-Fi & Sans fil : quelques dizaines de mètres & Actuel & Quelques centaines de
 Bluetooth & Sans fil : une dizaine de mètres & Actuel & 1 à 2 Mbit/s\\\hline
 \end{tabularx}
 \end{docbox}
+\renewcommand{\lignes}[1]{\par\foreach \i in {1,...,#1}{\vspace{4.5mm}\hrule height 0.3pt}\vspace{1mm}}
 \activite{Activité 3.1 — Comparer les supports}
 a) Classe les réseaux du Document 7 en filaires et sans fil.
 \reponse{2}{Filaires : RTC, ADSL, fibre, Ethernet. Sans fil : Wi-Fi, 4G, 5G, Bluetooth.}
 \Needspace{4\baselineskip}
 b) Quel réseau est le plus lent ? Lequel peut être le plus rapide ?
 \reponse{1}{Le modem RTC ; la fibre optique.}
-\Needspace{5\baselineskip}
-c) Un film de 1 Go représente 8 000 Mbit. Pour estimer son téléchargement :
+\Needspace{3\baselineskip}
+c) Un film de 1 Go représente 8~000 Mbit. Pour estimer son téléchargement :
 \begin{enumerate}[leftmargin=*,nosep]
 \item Exprime le débit en Mbit/s.
 \item Divise la taille en Mbit par le débit en Mbit/s : tu obtiens le temps en secondes.
+\item Convertis si besoin : 60 s = 1 min ; 3~600 s = 1 h.
 \end{enumerate}
 Complète le tableau avec une calculatrice. Les temps sont approximatifs.\par
 \begin{tabularx}{\linewidth}{|Y|Y|Y|}\hline
 \entete\hd{Réseau et débit} & \hd{Calcul en secondes} & \hd{Temps approché}\\\hline
-Modem : 0,056 Mbit/s & 8 000 ÷ 0,056 $\approx$ 143 000 & 40 h\\\hline
-ADSL : 10 Mbit/s & \repcell{7mm}{8 000 ÷ 10 = 800} & \rep{13 min}\\\hline
-Fibre : 1 000 Mbit/s & \repcell{7mm}{8 000 ÷ 1 000 = 8} & \rep{8 s}\\\hline
+Modem : 0,056 Mbit/s & 8~000 ÷ 0,056 $\approx$ 143~000 & 40 h\\\hline
+ADSL : 10 Mbit/s & \repcell{7mm}{8~000 ÷ 10 = 800} & \rep{13 min}\\\hline
+Fibre : 1~000 Mbit/s & \repcell{7mm}{8~000 ÷ 1~000 = 8} & \rep{8 s}\\\hline
 \end{tabularx}\par
+\normalsize
+\Needspace{5\baselineskip}
+\renewcommand{\lignes}[1]{\par\foreach \i in {1,...,#1}{\vspace{7mm}\hrule height 0.3pt}\vspace{2mm}}
 d) En sortant du lycée en appel vidéo, ton téléphone passe du Wi-Fi à la 4G. Pourquoi Internet fonctionne-t-il sur les deux ?
 \reponse{2}{IP et TCP sont des logiciels dans les appareils : ils utilisent les deux réseaux physiques. La continuité dépend de mécanismes supplémentaires.}
 \motsproposes{logiciels • fibre optique • débit}
-IP et TCP sont des \trou[2cm]{logiciels} ; la \trou[2.5cm]{fibre optique} transporte les données. Le \trou[2cm]{débit} mesure la quantité transmise par seconde.
+IP et TCP sont des \trou[2cm]{logiciels}. Entre les grands routeurs, les données passent surtout par la \trou[2.5cm]{fibre optique}. Le \trou[2cm]{débit} mesure la quantité transmise par seconde.
 \aretenir{Internet fonctionne sur des réseaux filaires ou sans fil grâce aux logiciels IP et TCP dans les appareils. Le débit se mesure en bit/s.}
 \sect{10. Le trafic d'Internet : une croissance énorme}
 Chaque vidéo, message ou mise à jour ajoute des paquets au \textbf{trafic}, c'est-à-dire aux données échangées. Le trafic mondial a été multiplié par des millions en trente ans.
@@ -207,27 +215,27 @@ Chaque vidéo, message ou mise à jour ajoute des paquets au \textbf{trafic}, c'
 1992 & 100 Go par jour\\\hline
 1997 & 100 Go par heure\\\hline
 2002 & 100 Go par seconde\\\hline
-2014 & Environ 16 000 Go par seconde\\\hline
-2021 (prévision) & $3{,}3\times10^{21}$ octets par an, soit environ 100 000 Go par seconde\\\hline
+2014 & Environ 16~000 Go par seconde\\\hline
+2021 (prévision) & $3{,}3\times10^{21}$ octets par an, soit environ 100~000 Go par seconde\\\hline
 \end{tabularx}\par
 {\footnotesize Source : Cisco, \textit{The Zettabyte Era}, 2015 ; prévision 2021 : programme de SNT.}
 \end{docbox}
-\begin{retenir}\small Préfixes : kilo = $10^3$ ; méga = $10^6$ ; giga = $10^9$ ; téra = $10^{12}$. $10^{21}$ se lit « mille milliards de milliards ».\end{retenir}
 \activite{Activité 3.2 — Mesurer la croissance}
 Pour comparer deux trafics, exprime-les dans la même unité de temps, puis divise le plus récent par l'ancien.\par
+Préfixes : kilo = $10^3$ ; méga = $10^6$ ; giga = $10^9$ ; téra = $10^{12}$. $10^{21}$ se lit « mille milliards de milliards ».\par
 \Needspace{6\baselineskip}
 a) Combien de secondes y a-t-il dans une heure ? Dans un jour ? Entre 1992 et 2002, par combien le trafic a-t-il été multiplié ?
-\reponse{2}{3 600 s par heure ; 86 400 s par jour. Le trafic a été multiplié par 86 400, soit près de 100 000.}
+\reponse{2}{3~600 s par heure ; 86~400 s par jour. Le trafic a été multiplié par 86~400, soit près de 100~000.}
 \Needspace{4\baselineskip}
 b) Entre 2002 et 2014, par combien le trafic a-t-il été multiplié ?
-\reponse{1}{16 000 ÷ 100 = 160.}
+\reponse{1}{16~000 ÷ 100 = 160.}
 c) Un film vaut 1 Go. Combien de films représente la prévision annuelle pour 2021 ? Divise le trafic en octets par la taille d'un film en octets.
-\reponse{2}{$3{,}3\times10^{21} \div 10^9 = 3{,}3\times10^{12}$ : 3 300 milliards de films.}
+\reponse{2}{$3{,}3\times10^{21} \div 10^9 = 3{,}3\times10^{12}$ : 3~300 milliards de films.}
 d) Facultatif : avec 8 milliards d'habitants, combien d'octets par habitant et par an en 2021 ? Divise le trafic annuel par le nombre d'habitants.
 \reponse{2}{$3{,}3\times10^{21} \div (8\times10^9) \approx 4\times10^{11}$ octets, soit environ 400 Go.}
 \aretenir{Le trafic mondial se compte en milliards de milliards d'octets par an. Il a fortement augmenté.}
 \sect{11. Le pair-à-pair : chacun donne et reçoit}
-Dans le modèle client-serveur, un serveur fournit les données aux clients. Si 1 000 élèves lui demandent un fichier, il envoie 1 000 copies : il peut saturer. S'il tombe en panne, il ne peut plus répondre.
+Dans le modèle client-serveur, un serveur fournit les données aux clients. Si 1~000 élèves lui demandent un fichier, il envoie 1~000 copies : il peut saturer. S'il tombe en panne, il ne peut plus répondre.
 
 En \textbf{pair-à-pair} (\textit{peer-to-peer}, P2P), chaque ordinateur, appelé \textbf{pair}, reçoit et envoie. Le fichier est découpé en morceaux ; chaque pair peut transmettre ceux qu'il possède.
 \begin{docbox}{Document 9 — Deux façons de partager un fichier}
@@ -256,11 +264,14 @@ b) Que se passe-t-il si le serveur tombe en panne ? Si un pair se déconnecte ?
 c) Pourquoi davantage de pairs peuvent-ils accélérer le téléchargement ?
 \reponse{2}{Chacun peut apporter sa connexion pour envoyer des morceaux, selon leur disponibilité et les débits.}
 \Needspace{7\baselineskip}
-d) Écris « licite » ou « illicite » pour chaque partage :\par
-Télécharger une distribution Linux autorisée avec BitTorrent : \trou[2cm]{licite}.\par
-Regarder une vidéo autorisée sur PeerTube, qui peut partager des morceaux entre spectateurs : \trou[2cm]{licite}.\par
-Partager un film récent sans l'accord de ses auteurs : \trou[2cm]{illicite}.\par
-Mettre en partage un album acheté sans autorisation : \trou[2cm]{illicite}.
+d) Coche « licite » ou « illicite » pour chaque partage :\par
+\begin{tabularx}{\linewidth}{|Y|C{1.7cm}|C{1.7cm}|}\hline
+\entete\hd{Partage} & \hd{Licite} & \hd{Illicite}\\\hline
+Télécharger une distribution Linux autorisée avec BitTorrent & \case\ \rep{\ding{51}} & \case\\\hline
+Regarder une vidéo autorisée sur PeerTube, qui peut partager des morceaux entre spectateurs & \case\ \rep{\ding{51}} & \case\\\hline
+Partager un film récent sans l'accord de ses auteurs & \case & \case\ \rep{\ding{51}}\\\hline
+Mettre en partage un album acheté sans autorisation & \case & \case\ \rep{\ding{51}}\\\hline
+\end{tabularx}
 
 Le pair-à-pair est légal en lui-même. Partager une œuvre protégée par le \textbf{droit d'auteur} sans autorisation est une \textbf{contrefaçon}. En France, l'Arcom, qui a remplacé la Hadopi en 2022, peut avertir l'abonné. Ton adresse IP est visible des autres pairs.
 \aretenir{Chaque pair reçoit et envoie : la charge est partagée. Partager une œuvre protégée sans autorisation est illégal.}
@@ -271,7 +282,7 @@ Le télégramme, arrêté en France en 2018, le télex et une partie du courrier
 
 Un \textbf{déni de service} consiste à saturer un site par un très grand nombre de messages simultanés. Souvent, de nombreux appareils piratés les envoient ; le site ne peut plus répondre.
 
-La \textbf{neutralité du Net} demande que les paquets soient traités sans discrimination selon leur contenu ou leur expéditeur. Certains acteurs industriels contestent ce principe. Il figure dans un règlement européen de 2015.
+La \textbf{neutralité du Net} demande que les paquets soient traités de la même façon, quel que soit leur contenu ou leur expéditeur. Certains acteurs industriels contestent ce principe. Il figure dans un règlement européen de 2015.
 \activite{Activité 3.4 — Reconnaître les enjeux}
 Pour chaque situation, écris : neutralité du Net, déni de service, voix sur IP ou pair-à-pair.\par
 a) Un fournisseur d'accès ralentit volontairement une plateforme vidéo qui ne l'a pas payé.
@@ -285,5 +296,5 @@ d) Un logiciel libre est distribué par des milliers d'utilisateurs qui s'envoie
 e) Pourquoi la neutralité du Net protège-t-elle les petits sites face aux grandes plateformes ?
 \reponse{2}{Leur trafic ne doit pas être ralenti au profit de plateformes capables de payer davantage.}
 \ensei{La question ouverte peut lancer un court débat oral.}
-\aretenir{Internet a remplacé de nombreux moyens de communication. Il ne garantit pas de délai et subit des dénis de service. La neutralité du Net protège un traitement sans discrimination des paquets.}
+\aretenir{Internet a remplacé de nombreux moyens de communication. Il ne garantit pas de délai et subit des dénis de service. La neutralité du Net demande que les paquets soient traités de la même façon, quel que soit leur contenu ou leur expéditeur.}
 \end{document}
