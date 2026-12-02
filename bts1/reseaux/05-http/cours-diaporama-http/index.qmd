@@ -13,10 +13,9 @@ objectifs:
   - "Distinguer HTTP et HTTPS par leur protection et leur port usuel."
 prerequis:
   - "Adressage IPv4 et masque de sous-réseau"
-  - "Diaporama : le protocole DHCP"
 duree: "1 h"
 order: 10
-date-modified: 2026-11-17
+date-modified: 2026-12-02
 draft: false
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-11-18).

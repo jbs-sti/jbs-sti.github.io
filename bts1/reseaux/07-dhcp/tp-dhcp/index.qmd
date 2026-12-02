@@ -18,7 +18,7 @@ prerequis:
   - "Diaporama : le protocole DHCP"
 duree: "2 h"
 order: 20
-date-modified: 2026-11-17
+date-modified: 2026-12-02
 draft: false
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-11-18).
@@ -54,13 +54,13 @@ Vous rédigerez un compte rendu numérique. Pensez aux captures d'écran pour il
 
 Vous installez le réseau local d'une petite entreprise. Il comporte un commutateur, quatre postes clients et un serveur. Les postes ne doivent pas être configurés à la main : le serveur leur distribuera leurs adresses.
 
-Le réseau utilise le plan d'adressage suivant. Gardez-le précieusement : les TP HTTP, DNS et FTP du chapitre le réutilisent.
+Le réseau utilise le plan d'adressage suivant. Gardez-le précieusement : il reprend celui du TP HTTP, et les TP DNS et FTP le réutilisent.
 
 | Adresse | Rôle |
 |---|---|
 | 192.168.1.0/24 | Réseau local (masque 255.255.255.0) |
 | 192.168.1.250 | Serveur DHCP (Server0) |
-| 192.168.1.251 | Serveur HTTP (TP suivant) |
+| 192.168.1.251 | Serveur HTTP (TP HTTP) |
 | 192.168.1.252 | Serveur FTP (TP suivant) |
 | 192.168.1.253 | Serveur DNS (TP suivant) |
 | 192.168.1.254 | Passerelle par défaut (réservée pour un routeur) |
@@ -73,7 +73,7 @@ Résultat attendu en fin de séance : chaque poste reçoit automatiquement une a
 
 - Cisco Packet Tracer, sur votre poste.
 - Aucun fichier fourni : vous construisez la maquette vous-même.
-- En fin de séance, vous enregistrez la maquette sous le nom `tp-services-reseau.pkt`. Les TP HTTP, DNS et FTP repartent de ce fichier.
+- En fin de séance, vous enregistrez la maquette sous le nom `tp-services-reseau.pkt`. Les TP DNS et FTP repartent de ce fichier.
 
 | Partie | Contenu | Durée indicative |
 |---|---|---|
@@ -213,7 +213,7 @@ Repassez en mode temps réel avant la partie suivante.
 
 ### Partie E — Dimensionner le pool sans conflit (15 min)
 
-Regardez le plan d'adressage (@tbl-plan). Les adresses 192.168.1.250 à 192.168.1.253 sont réservées aux serveurs du chapitre. L'adresse 192.168.1.254 est réservée à la passerelle. Le pool `LAN` ne doit donc jamais distribuer ces adresses : il doit s'arrêter à 192.168.1.249.
+Regardez le plan d'adressage (@tbl-plan). Les adresses 192.168.1.250 à 192.168.1.253 sont réservées aux serveurs de la maquette. L'adresse 192.168.1.254 est réservée à la passerelle. Le pool `LAN` ne doit donc jamais distribuer ces adresses : il doit s'arrêter à 192.168.1.249.
 
 Le champ « Maximum Number of Users » fixe le nombre d'adresses du pool, à partir de « Start IP Address ».
 
@@ -255,7 +255,7 @@ Remettez le réseau en état :
 
 ### Sauvegarde
 
-Enregistrez la maquette avec le menu « File » > « Save As », sous le nom `tp-services-reseau.pkt`. Gardez une copie dans votre dossier personnel : les TP HTTP, DNS et FTP repartent de ce fichier.
+Enregistrez la maquette avec le menu « File » > « Save As », sous le nom `tp-services-reseau.pkt`. Gardez une copie dans votre dossier personnel : les TP DNS et FTP repartent de ce fichier.
 
 ## Vérification et compte rendu
 

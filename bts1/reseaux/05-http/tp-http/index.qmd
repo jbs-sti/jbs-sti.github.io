@@ -1,23 +1,24 @@
 ---
 title: "TP — Héberger et consulter une page Web"
-description: "Ajouter un serveur Web à la maquette Packet Tracer, consulter et modifier sa page d'accueil, puis observer en mode Simulation la connexion TCP, la requête et la réponse HTTP."
+description: "Construire une maquette Packet Tracer avec un serveur Web, consulter et modifier sa page d'accueil, puis observer en mode Simulation la connexion TCP, la requête et la réponse HTTP."
 type: tp
 domaine: reseaux
 chapitre: "05 — HTTP"
 categories: [tp, reseaux]
 mots-cles: [HTTP, serveur Web, Packet Tracer, URL, navigateur, requête GET, port 80, TCP, code d'état, adresse IP statique]
 objectifs:
-  - "Ajouter un serveur à la maquette et lui attribuer une adresse IP statique cohérente avec le plan d'adressage."
+  - "Construire une maquette et attribuer aux postes et au serveur des adresses IP statiques cohérentes avec le plan d'adressage."
   - "Activer le service HTTP d'un serveur Packet Tracer et consulter sa page depuis le navigateur d'un poste client."
   - "Modifier la page d'accueil hébergée par le serveur et constater la modification côté client."
   - "Observer en mode Simulation l'ordre des messages TCP et HTTP et relever les ports utilisés."
   - "Relier la réponse du serveur à une ressource absente à la notion de code d'état HTTP."
 prerequis:
-  - "TP DHCP : distribuer automatiquement les adresses IP"
+  - "Adressage IPv4 et masque de sous-réseau"
+  - "Prise en main de Packet Tracer"
   - "Diaporama : le protocole HTTP"
-duree: "1 h"
+duree: "1 h 15"
 order: 20
-date-modified: 2026-11-17
+date-modified: 2026-12-02
 draft: false
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-11-18).
@@ -26,7 +27,7 @@ aliases:
   - /bts1/reseaux/06-services-reseau/tp-http/index.html
 ---
 
-*Plateforme : Cisco Packet Tracer (postes PC-PT, serveurs Server-PT, commutateur Switch-PT).*
+*Plateforme : Cisco Packet Tracer (postes PC-PT, serveur Server-PT, commutateur 2960).*
 
 ## Objectifs et prérequis
 
@@ -34,17 +35,17 @@ Vous tapez une adresse dans un navigateur, et une page s'affiche. Derrière ce g
 
 Dans ce TP, vous allez :
 
+- construire un petit réseau local dont les postes ont une adresse fixe ;
 - ajouter un serveur Web à la maquette et lui donner une adresse fixe ;
 - activer le service HTTP et consulter la page depuis un poste client ;
 - modifier la page d'accueil hébergée par le serveur ;
 - observer, pas à pas, les messages échangés entre le navigateur et le serveur ;
 - demander une page qui n'existe pas et interpréter la réponse.
 
-Vous repartez de la maquette du TP DHCP. Le diaporama « Le protocole HTTP » donne le vocabulaire utilisé ici : client, serveur, URL, requête, réponse, port.
+Vous construisez vous-même la maquette. Vous avez besoin de savoir lire une adresse IPv4 et son masque, puis placer et relier des équipements dans Packet Tracer. Le diaporama « Le protocole HTTP » donne le vocabulaire utilisé ici : client, serveur, URL, requête, réponse, port.
 
 ::: {.callout-tip title="Support d'activité"}
 - Cisco Packet Tracer, suite bureautique
-- Fichier `tp-services-reseau.pkt` enregistré à la fin du TP DHCP
 - Diaporama « Le protocole HTTP »
 :::
 
@@ -52,39 +53,39 @@ Vous rédigerez un compte rendu numérique. Pensez aux captures d'écran pour il
 
 ## Situation de départ
 
-Le réseau local de l'entreprise fonctionne : les quatre postes reçoivent leur adresse du serveur DHCP. L'entreprise veut maintenant un site Web interne, consultable depuis chaque poste. Vous ajoutez donc un second serveur, chargé d'héberger ce site.
+Une petite entreprise veut un site Web interne, consultable depuis chacun de ses postes. Vous construisez son réseau local dans Packet Tracer. Vous y ajoutez ensuite un serveur, chargé d'héberger ce site.
 
-À la fin du TP DHCP, votre maquette contient :
+Votre maquette contiendra :
 
-- un commutateur (Switch0) ;
-- quatre postes (PC0 à PC3), configurés en DHCP ;
-- un serveur DHCP (Server0), à l'adresse statique 192.168.1.250 ;
-- un pool `LAN` qui distribue les adresses 192.168.1.1 à 192.168.1.249, avec la passerelle 192.168.1.254 et le serveur DNS 192.168.1.253.
+- un commutateur 2960 (Switch0) ;
+- quatre postes (PC0 à PC3), avec des adresses statiques, c'est-à-dire saisies à la main ;
+- un serveur Web (Server1), avec lui aussi une adresse statique.
 
-Rappel du plan d'adressage du chapitre :
+Le réseau suit le plan d'adressage ci-dessous. Certaines adresses sont réservées pour plus tard.
 
 | Adresse | Rôle |
 |---|---|
 | 192.168.1.0/24 | Réseau local (masque 255.255.255.0) |
-| 192.168.1.250 | Serveur DHCP (Server0) |
+| 192.168.1.1 à 192.168.1.4 | Postes PC0 à PC3 |
+| 192.168.1.250 | Réservée à un serveur d'un TP ultérieur |
 | 192.168.1.251 | Serveur HTTP (Server1, ce TP) |
-| 192.168.1.252 | Serveur FTP (TP suivant) |
-| 192.168.1.253 | Serveur DNS (TP suivant) |
+| 192.168.1.252 | Serveur FTP (TP ultérieur) |
+| 192.168.1.253 | Serveur DNS (TP ultérieur) |
 | 192.168.1.254 | Passerelle par défaut (réservée pour un routeur) |
 
-: Plan d'adressage de la maquette du chapitre {#tbl-plan}
+: Plan d'adressage de la maquette {#tbl-plan}
 
 Résultat attendu en fin de séance : depuis n'importe quel poste, le navigateur affiche à l'adresse `http://192.168.1.251` une page d'accueil que vous avez personnalisée.
 
 ## Matériel et environnement
 
 - Cisco Packet Tracer, sur votre poste.
-- Le fichier `tp-services-reseau.pkt` enregistré à la fin du TP DHCP. Si vous ne l'avez plus, reconstruisez d'abord la maquette décrite ci-dessus.
-- En fin de séance, vous enregistrez de nouveau ce fichier. Le TP DNS repart de cette version.
+- Aucun fichier fourni : vous construisez la maquette vous-même.
+- En fin de séance, vous enregistrez la maquette sous le nom `tp-http.pkt`.
 
 | Partie | Contenu | Durée indicative |
 |---|---|---|
-| A | Ajouter et adresser le serveur HTTP | 10 min |
+| A | Construire la maquette et adresser le serveur HTTP | 25 min |
 | B | Activer le service et tester avec le navigateur | 10 min |
 | C | Personnaliser la page d'accueil | 10 min |
 | D | Observer l'échange en mode Simulation | 20 min |
@@ -95,23 +96,43 @@ Résultat attendu en fin de séance : depuis n'importe quel poste, le navigateur
 
 ## Travail à réaliser
 
-### Partie A — Ajouter et adresser le serveur HTTP (10 min)
+### Partie A — Construire la maquette et adresser le serveur HTTP (25 min)
 
-1. Ouvrez `tp-services-reseau.pkt`.
-2. Ajoutez un serveur « Server-PT » à la topologie. Packet Tracer le nomme Server1.
-3. Reliez Server1 au commutateur avec un câble droit (« Copper Straight-Through » dans la rubrique « Connections »).
-4. Attendez que les voyants de la nouvelle liaison passent au vert. Un voyant orange indique que le port du commutateur est encore en cours d'activation.
+Commencez par le réseau des postes.
 
-![Ajout du serveur HTTP Server1 à la maquette.](img/ajout-serveur-http.png){fig-alt="Capture d'écran de Packet Tracer : un nouveau serveur, Server1, est placé au-dessus du commutateur Switch0 et relié à lui. Une flèche tracée à la main le désigne. Sur ce lien, le voyant côté commutateur est orange. Server0 et les postes PC0 à PC3 restent reliés au commutateur, avec des voyants verts."}
+1. Dans une maquette vide, placez un commutateur « 2960 » (Switch0) et quatre postes « PC-PT » (PC0 à PC3).
+2. Reliez chaque poste au commutateur avec un câble droit (« Copper Straight-Through » dans la rubrique « Connections »).
+3. Sur chaque poste, ouvrez l'onglet « Desktop » > « IP Configuration ». Choisissez « Static » et saisissez les valeurs du tableau :
 
-5. Attribuez au serveur une adresse statique. Cliquez sur Server1, puis ouvrez l'onglet « Desktop » > « IP Configuration ». Choisissez « Static » et saisissez :
+| Poste | IPv4 Address | Subnet Mask | Default Gateway | DNS Server |
+|---|---|---|---|---|
+| PC0 | 192.168.1.1 | 255.255.255.0 | 192.168.1.254 | 192.168.1.253 |
+| PC1 | 192.168.1.2 | 255.255.255.0 | 192.168.1.254 | 192.168.1.253 |
+| PC2 | 192.168.1.3 | 255.255.255.0 | 192.168.1.254 | 192.168.1.253 |
+| PC3 | 192.168.1.4 | 255.255.255.0 | 192.168.1.254 | 192.168.1.253 |
+
+: Adresses statiques des postes {#tbl-postes}
+
+Aucun équipement ne porte encore les adresses 192.168.1.254 et 192.168.1.253. Elles sont réservées pour un futur routeur et un futur serveur DNS. Leur absence ne gêne pas ce TP.
+
+Ajoutez maintenant le serveur Web.
+
+4. Ajoutez un serveur « Server-PT » à la topologie. Renommez-le Server1, comme dans le plan d'adressage : cliquez sur le serveur, ouvrez l'onglet « Config », puis modifiez le champ « Display Name ».
+5. Reliez Server1 au commutateur avec un câble droit.
+6. Attendez que tous les voyants des liaisons passent au vert. Un voyant orange indique que le port du commutateur est encore en cours d'activation.
+
+La capture ci-dessous provient d'une autre maquette. Son commutateur est un Switch-PT : le vôtre est un 2960. Elle montre aussi un serveur Server0, dont vous n'avez pas besoin ici.
+
+![Ajout du serveur HTTP Server1 à la maquette.](img/ajout-serveur-http.png){fig-alt="Capture d'écran de Packet Tracer : un nouveau serveur, Server1, est placé au-dessus du commutateur Switch0, de type Switch-PT sur cette capture, et relié à lui. Une flèche tracée à la main le désigne. Sur ce lien, le voyant côté commutateur est orange. Les postes PC0 à PC3 sont reliés au commutateur, avec des voyants verts. Un autre serveur, Server0, absent de votre maquette, y est aussi relié."}
+
+7. Attribuez au serveur une adresse statique. Cliquez sur Server1, puis ouvrez l'onglet « Desktop » > « IP Configuration ». Choisissez « Static » et saisissez :
    - IPv4 Address : 192.168.1.251 ;
    - Subnet Mask : 255.255.255.0 ;
    - Default Gateway : 192.168.1.254 ;
-   - DNS Server : 192.168.1.253, la même adresse DNS que celle configurée sur le serveur DHCP.
+   - DNS Server : 192.168.1.253, la même adresse DNS que sur les postes.
 
 ::: {.callout-note title="Question 1"}
-Pourquoi choisit-on d'attribuer une adresse IP statique au serveur plutôt qu'une adresse IP dynamique obtenue via le DHCP ?
+Pourquoi est-il important qu'un serveur garde toujours la même adresse IP ? Que se passerait-il pour les utilisateurs si l'adresse de Server1 changeait sans prévenir ?
 :::
 
 ### Partie B — Activer le service et tester avec le navigateur (10 min)
@@ -220,18 +241,19 @@ Que se passe-t-il si vous demandez un fichier que le serveur ne possède pas ? L
 
 ### Sauvegarde
 
-Enregistrez la maquette avec le menu « File » > « Save », sous le nom `tp-services-reseau.pkt`. Gardez une copie dans votre dossier personnel : le TP DNS repart de ce fichier. Server1 doit garder l'adresse 192.168.1.251.
+Enregistrez la maquette avec le menu « File » > « Save », sous le nom `tp-http.pkt`. Gardez une copie dans votre dossier personnel. Server1 doit garder l'adresse 192.168.1.251.
 
 ## Vérification et compte rendu
 
 Votre travail est réussi si vous pouvez constater les points suivants :
 
+- les postes PC0 à PC3 ont les adresses statiques 192.168.1.1 à 192.168.1.4, avec les paramètres du @tbl-postes ;
 - Server1 est relié au commutateur et ses voyants de liaison sont verts ;
 - Server1 a l'adresse statique 192.168.1.251, le masque 255.255.255.0, la passerelle 192.168.1.254 et le serveur DNS 192.168.1.253 ;
 - le service HTTP de Server1 est sur « On » ;
 - un `ping 192.168.1.251` lancé depuis un poste quelconque réussit ;
 - depuis un poste quelconque, `http://192.168.1.251` affiche la page avec les prénoms de votre binôme ;
-- le fichier `tp-services-reseau.pkt` est enregistré.
+- le fichier `tp-http.pkt` est enregistré.
 
 Votre compte rendu contient :
 

@@ -16,6 +16,14 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- BTS CIEL 1, réseaux (demande du 2026-12-02, branche
+  `infra/bts1-reorganisation`, PR ouverte) : HTTP passe en chapitre 05, TCP
+  et UDP en 06, DHCP en 07 ; pages BTS1 avec listes « Cours » et « Travaux
+  pratiques » séparées ; TP HTTP autonome (sans DHCP). Les PR #105 à #109
+  utilisent les anciens numéros et ne sont pas touchées (le FTP, #105, n'est
+  pas sur le site). **À faire ensuite** : `cours-http-anime` dans `05-http`,
+  copie du cours animé HTTP de BTS2 (plan validé).
+
 - SNT « 02 — Le Web » : quatre animations (`cours-anime-*`), fusionnées et
   publiées le 2026-12-01 (PR #134 et #135).
 - SNT, nouvelle section « 04 — Révision » : `fiche-revision-livrets-2-3`
@@ -1421,3 +1429,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 - Les trois liens de fin de page (cours VLAN, TP 1, routage inter-VLAN)
   s'affichent en texte simple tant que ces ressources sont en brouillon.
 
+### 2026-12-02 — infra/bts1-reorganisation
+
+- Demande de l'enseignant : « réorganise la section bts1, met HTTP en 05,
+  puis TCP/IP et ainsi de suite », séparation TP et cours visible. Choix :
+  « rendre le TP HTTP autonome » et « réorganiser sans toucher » aux PR #105
+  à #109.
+- Dossiers renommés avec `aliases` ; pages de chapitre et pages BTS1 /
+  Réseaux avec deux listes. Prérequis DHCP retiré du diaporama HTTP.
+- TP HTTP, DHCP et DNS ajustés par le sous-agent `redacteur`. Signalement
+  unique : nom de fichier qui écrasait la maquette (`tp-http.pkt`) et
+  commutateur 2960 imposé dans le TP HTTP ; tous deux traités.
+- Contrôles : `verifier_sources.py` 0 erreur, `quarto render` complet,
+  `verifier_site.py` 0 erreur, 20 tests OK. Rien essayé dans Packet Tracer.

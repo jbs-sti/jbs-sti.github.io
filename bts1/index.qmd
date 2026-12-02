@@ -10,7 +10,7 @@ listing:
     include:
       type: cours
     type: table
-    sort: ["chapitre", "order"]
+    sort: ["domaine", "chapitre", "order"]
     fields: [chapitre, title, description]
     field-display-names:
       chapitre: "Chapitre"
@@ -22,7 +22,7 @@ listing:
     include:
       type: tp
     type: table
-    sort: ["chapitre", "order"]
+    sort: ["domaine", "chapitre", "order"]
     fields: [chapitre, title, description]
     field-display-names:
       chapitre: "Chapitre"
