@@ -16,14 +16,13 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
-- BTS CIEL 1, réseaux (demande du 2026-12-02, branche
-  `infra/bts1-reorganisation`, PR ouverte) : HTTP passe en chapitre 05, TCP
-  et UDP en 06, DHCP en 07 ; pages BTS1 avec listes « Cours » et « Travaux
-  pratiques » séparées ; TP HTTP autonome (sans DHCP). Les PR #105 à #109
-  utilisent les anciens numéros et ne sont pas touchées (le FTP, #105, n'est
-  pas sur le site). `cours-http-anime` ajouté dans `05-http`
-  (branche `cours/bts1-http-anime`, PR ouverte, brouillon) : copie du cours
-  animé HTTP de BTS2, à corriger aux deux endroits si besoin.
+- BTS CIEL 1, réseaux (demande du 2026-12-02) : PR #138 (HTTP en 05, TCP et
+  UDP en 06, DHCP en 07, listes « Cours » et « Travaux pratiques », TP HTTP
+  autonome) et #139 (`cours-http-anime`) fusionnées. `cours-http-anime`
+  passé en `draft: false` (branche `cours/bts1-http-anime-publier`, PR
+  ouverte) ; il copie le cours animé HTTP de BTS2, à corriger aux deux
+  endroits si besoin. Les PR #105 à #109 utilisent les anciens numéros (le
+  FTP, #105, n'est pas sur le site).
 
 - SNT « 02 — Le Web » : quatre animations (`cours-anime-*`), fusionnées et
   publiées le 2026-12-01 (PR #134 et #135).
@@ -1453,3 +1452,11 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   Texte non réécrit, Codex non lancé.
 - Contrôles : `verifier_sources.py` et `verifier_site.py` 0 erreur, rendu
   HTML et PDF (2 pages), première étape de l'animation jouée sans erreur.
+
+### 2026-12-02 — cours/bts1-http-anime-publier
+
+- Demande de l'enseignant : « oui, prépare la PR de publication de
+  cours-http-anime », après la fusion des PR #138 et #139.
+- `cours-http-anime` : `draft: false` ; aucune autre ressource modifiée.
+- Contrôles : `verifier_sources.py` 0 erreur ; `quarto render` sans erreur ;
+  `verifier_site.py` OK pour sa page HTML et son PDF.
