@@ -1,0 +1,30 @@
+---
+title: "Livret 3 : supports, trafic et enjeux"
+description: "Voir qu'Internet fonctionne sur tous les supports physiques, mesurer l'ordre de grandeur de son trafic, comprendre le pair-à-pair et les enjeux d'Internet."
+type: cours
+domaine: snt
+chapitre: "03 — Internet"
+categories: [cours, snt]
+mots-cles: [fibre optique, Wi-Fi, 4G, débit, trafic, pair-à-pair, neutralité du Net, déni de service]
+objectifs:
+  - "Caractériser quelques réseaux physiques : anciens ou actuels, lents ou rapides, filaires ou non."
+  - "Estimer l'ordre de grandeur du trafic d'Internet et son évolution."
+  - "Décrire l'intérêt du pair-à-pair et ses usages illicites."
+  - "Expliquer la neutralité du Net et le déni de service."
+prerequis:
+  - "Livret 1 : paquets, adresse IP, DNS."
+  - "Livret 2 : routeurs, TCP."
+duree: "1 h 30"
+order: 35
+date-modified: 2026-12-02
+draft: true
+lang: fr
+formation: "SNT"
+number-sections: false
+---
+
+## Document
+
+Le livret élève de la séance est à télécharger en PDF :
+
+**[Télécharger le document (PDF)](fichiers/livret-3-supports-enjeux.pdf)**
