@@ -1,0 +1,29 @@
+---
+title: "Livret 2 : acheminer les paquets"
+description: "Comprendre comment les routeurs acheminent les paquets de proche en proche, pourquoi un paquet peut être détruit, et comment TCP rend l'échange fiable sans garantir de délai."
+type: cours
+domaine: snt
+chapitre: "03 — Internet"
+categories: [cours, snt]
+mots-cles: [routeur, passerelle, routage, TTL, TCP, IP, fiabilité, simulateur]
+objectifs:
+  - "Expliquer le rôle d'un routeur et d'une passerelle."
+  - "Décrire le routage de proche en proche et ses limites."
+  - "Distinguer le rôle d'IP et celui de TCP."
+  - "Distinguer la fiabilité de la transmission et l'absence de garantie de délai."
+prerequis:
+  - "Livret 1 : paquets, adresse IPv4, masque 255.255.255.0, DNS."
+duree: "1 h 30"
+order: 25
+date-modified: 2026-12-02
+draft: true
+lang: fr
+formation: "SNT"
+number-sections: false
+---
+
+## Document
+
+Le livret élève de la séance est à télécharger en PDF :
+
+**[Télécharger le document (PDF)](fichiers/livret-2-routage-tcp.pdf)**
