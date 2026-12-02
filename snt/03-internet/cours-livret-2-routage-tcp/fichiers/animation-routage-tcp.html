@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acheminer les paquets — animation</title>
+<style>
+@font-face{font-family:Nunito;src:url(Nunito-VF.ttf) format("truetype");font-weight:200 1000}
+:root{--paper:#F4F2EC;--paper2:#ECE9E0;--ink:#16150F;--ink2:#4A4840;--ink3:#6E6B62;--line:#8C8980;--yel:#F6D77A;--gold:#D9A21B;--blue:#9CC3E6;--red:#C8372D;--green:#2F6B4F;--g1:#cfe6d6;--r1:#f3d2cd;--b1:#d3e5f4;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--paper);user-select:none}
+.instant,.instant *{transition:none!important}
+.mono{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.eyebrow{position:absolute;left:40px;top:20px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--ink3)}
+h1{position:absolute;left:40px;top:40px;margin:0;font-weight:1000;font-size:46px;line-height:1;text-transform:uppercase}
+.legend{position:absolute;right:40px;top:38px;display:flex;gap:12px}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:900;font-size:16px;background:#fff;white-space:nowrap}
+.pill.rq{background:var(--yel)}.pill.rp{background:var(--blue)}
+/* scènes */
+.scene{position:absolute;inset:0;transition:opacity .5s;pointer-events:none;opacity:0}
+.sB #sceneB,.sC #sceneC,.sE #sceneE{opacity:1}
+svg.wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+.w{stroke:var(--ink2);stroke-width:5;fill:none}
+/* scène B : un routeur */
+.pc{position:absolute;width:250px;text-align:center}
+.mon{margin:0 auto;width:226px;height:132px;border-radius:12px;background:#22211d;padding:9px}
+.scr{height:100%;border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:19px;line-height:1.25;padding:4px 8px;white-space:pre-line;transition:background .3s}
+.scr.ask{background:var(--yel)}.scr.ans{background:var(--blue)}.scr.no{background:var(--paper2);color:var(--ink2)}.scr.bad{background:var(--r1);border:3px solid var(--red)}
+.foot{width:70px;height:12px;margin:0 auto;background:#8C8980;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.pc h3{margin:6px 0 0;font-size:21px;font-weight:1000;line-height:1.2}
+.pc p{margin:0;font-size:19px;font-weight:900;color:var(--ink2)}
+.pc .gw{display:inline-block;margin-top:4px;border:2px dashed var(--line);border-radius:99px;padding:0 10px;font-size:16px;font-weight:900;color:var(--ink3);transition:background .3s,border-color .3s,color .3s}
+.pc .gw.set{border:2px solid var(--ink);background:var(--yel);color:var(--ink)}
+.sw{position:absolute;top:330px;width:340px;height:80px;border:2.5px solid var(--ink);border-radius:14px;background:linear-gradient(#ebe8df,#c9c5ba);box-shadow:6px 6px 0 var(--ink)}
+.sw b{position:absolute;left:0;right:0;top:8px;text-align:center;font-weight:1000;font-size:19px}
+.sw .ports{position:absolute;left:30px;right:30px;bottom:12px;display:flex;justify-content:space-between}
+.sw .ports s{width:18px;height:22px;border:2px solid var(--ink);border-radius:3px;background:#22211d}
+.netlab{position:absolute;top:276px;width:340px;text-align:center;font-weight:1000;font-size:19px;color:var(--ink2)}
+.netlab span{border:2px solid var(--ink2);border-radius:99px;padding:2px 14px;background:#fff}
+#rtr,.rtw,.rport{opacity:0;transition:opacity .5s}
+.rt #rtr,.rt .rtw,.rt .rport{opacity:1}
+#rtr{position:absolute;left:700px;top:322px;width:200px;height:96px;border:2.5px solid var(--ink);border-radius:16px;background:#22211d;box-shadow:6px 6px 0 var(--ink);color:var(--paper);text-align:center;font-weight:1000;font-size:21px;padding-top:16px}
+#rtr small{display:block;font-size:15px;color:var(--yel);font-weight:900;margin-top:4px}
+.rport{position:absolute;top:424px;border:2.5px solid var(--ink);border-radius:99px;padding:2px 12px;font-weight:1000;font-size:17px;background:#fff;white-space:nowrap}
+/* scène C : la carte */
+.ln{stroke:var(--ink2);stroke-width:6;transition:stroke .3s}
+.ln.down{stroke:var(--red);stroke-dasharray:14 10}
+.cut{opacity:0;transition:opacity .3s;font:1000 34px Nunito,sans-serif;fill:var(--red);text-anchor:middle}
+.down+.cut,.cut.show{opacity:1}
+.rnode{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#22211d;border:3px solid var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:24px;box-shadow:4px 4px 0 var(--ink);transition:box-shadow .25s}
+.rnode.hot{box-shadow:0 0 0 7px var(--gold)}
+.tab{position:absolute;transform:translate(-50%,-100%);margin-top:-52px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;padding:2px 12px;font-weight:1000;font-size:18px;white-space:nowrap;opacity:0;transition:opacity .35s,background .35s}
+.tab.show{opacity:1}
+.tab.chg{background:var(--yel)}
+.tab.err{background:var(--r1);border-color:var(--red)}
+.endbox{position:absolute;width:230px;height:92px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;box-shadow:6px 6px 0 var(--ink);text-align:center;padding-top:14px;font-weight:1000;font-size:20px;line-height:1.25}
+.endbox small{display:block;font-size:16px;color:var(--ink2);font-weight:900}
+#mapnote{position:absolute;left:340px;top:112px;width:920px;text-align:center;font-weight:900;font-size:20px;color:var(--ink2);opacity:0;transition:opacity .4s}
+#mapnote.show{opacity:1}
+/* scène E : la visio */
+#visio{position:absolute;left:150px;top:130px;width:1300px;height:560px}
+#visio h2{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);font-weight:900}
+.track{position:relative;height:150px;border-bottom:4px solid var(--ink);margin-top:20px}
+.frame{position:absolute;bottom:10px;width:130px;height:96px;border:2.5px solid var(--ink);border-radius:10px;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:1000;font-size:19px;opacity:0;transition:opacity .3s}
+.frame.show{opacity:1}
+.frame.lost{background:var(--r1);border:3px dashed var(--red)}
+.frame small{font-size:14px;font-weight:900}
+.tl{position:absolute;bottom:-34px;font-weight:900;font-size:16px;color:var(--ink3);transform:translateX(-50%)}
+.vrow{display:flex;gap:24px;margin-top:70px}
+.vcard{flex:1;border:2.5px solid var(--ink);border-radius:16px;padding:14px 20px;background:#fff;box-shadow:5px 5px 0 var(--ink);font-size:21px;font-weight:800;line-height:1.35;opacity:0;transition:opacity .4s}
+.vcard.show{opacity:1}
+.vcard b{font-weight:1000}
+.vcard.y{background:var(--yel)}
+/* paquets */
+#packets{position:absolute;inset:0;pointer-events:none;z-index:6}
+.pk{position:absolute;left:0;top:0;width:180px;height:56px;margin:-28px 0 0 -90px;border:2.5px solid var(--ink);border-radius:12px;background:var(--yel);box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;opacity:0;text-align:center}
+.pk b{font-size:18px;font-weight:1000}.pk span{font-size:15px;font-weight:1000}
+.pk span.ttl{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:0 8px;margin-top:2px}
+.pk.rep{background:var(--blue)}.pk.sm{width:118px;margin-left:-59px}
+.pk.dead{background:var(--r1);border:3px solid var(--red)}
+.flyer{position:absolute;left:0;top:0;border:2.5px solid var(--ink);border-radius:99px;padding:4px 14px;font-weight:1000;font-size:18px;background:var(--yel);white-space:nowrap;z-index:7}
+.boom{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font-weight:1000;font-size:22px;color:#fff;background:var(--red);border:3px solid var(--ink);border-radius:99px;padding:4px 16px;white-space:nowrap;z-index:7}
+/* cartes */
+.card{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none;z-index:5;padding:12px 22px}
+.card.open{opacity:1;transform:none}
+.card h2{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);font-weight:900}
+#arr{left:300px;top:104px;width:1000px;height:150px}
+.words{display:flex;gap:10px;justify-content:center;margin-top:14px;min-height:56px}
+.wd{border:2.5px solid var(--ink);border-radius:10px;background:var(--yel);padding:4px 12px;font-weight:1000;font-size:20px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.wd i{font-style:normal;background:var(--ink);color:var(--yel);border-radius:6px;padding:0 7px;font-size:16px}
+.wd.gap{background:var(--r1);border:3px dashed var(--red);min-width:120px;justify-content:center}
+.wd.new{background:var(--g1)}
+#arrmsg{margin:8px 0 0;text-align:center;font-weight:1000;font-size:22px}
+#iptcp{left:200px;top:110px;width:1200px;height:420px;padding:22px 34px}
+#iptcp table{width:100%;border-collapse:collapse;margin-top:14px}
+#iptcp th{background:var(--ink);color:var(--yel);font-size:18px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;text-align:left}
+#iptcp td{font-size:23px;font-weight:800;padding:10px 16px;border-bottom:2px solid var(--paper2);vertical-align:top}
+#iptcp tr.r{opacity:0;transition:opacity .35s}#iptcp tr.r.show{opacity:1}
+#iptcp p{margin:16px 0 0;font-size:21px;font-weight:800;color:var(--ink2)}
+#recap{left:230px;top:110px;width:1140px;height:470px;background:var(--yel);padding:28px 44px}
+#recap h3{margin:0 0 18px;font-size:34px;font-weight:1000;text-transform:uppercase}
+.rl{font-size:26px;font-weight:800;margin:0 0 15px;line-height:1.3;opacity:0;transition:opacity .35s}
+.rl.show{opacity:1}.rl b{font-weight:1000}
+/* bas de scène */
+#parts{position:absolute;left:0;right:0;top:737px;display:flex;justify-content:center;gap:10px}
+#parts span{border:2px solid var(--line);border-radius:99px;padding:3px 16px;font-weight:900;font-size:14px;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase}
+#parts span.on{background:var(--ink);border-color:var(--ink);color:var(--yel)}
+#subbar{position:absolute;left:40px;right:40px;top:776px;height:100px;background:var(--ink);border-radius:18px;display:flex;align-items:center;padding:0 20px 0 32px;gap:22px;z-index:8}
+#sub{flex:1;color:var(--paper);font-size:29px;font-weight:700;line-height:1.3;margin:0}
+#sub .k{color:var(--yel);font-weight:1000}
+.ctl{display:flex;align-items:center;gap:10px;flex:none}
+.ctl button{height:52px;min-width:52px;border-radius:99px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:900 17px Nunito,system-ui,sans-serif;cursor:pointer;padding:0 16px}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl #next{background:var(--yel);color:var(--ink);border-color:var(--yel);box-shadow:4px 4px 0 var(--paper);padding:0 22px}
+.ctl button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.num{color:var(--line);font-weight:900;font-size:15px;min-width:64px;text-align:center}
+.hint{position:absolute;right:44px;top:880px;font-size:13px;color:var(--ink3);font-weight:700}
+#pausebadge{position:absolute;right:40px;top:737px;background:var(--yel);border:2px solid var(--ink);border-radius:99px;padding:3px 16px;font-weight:1000;font-size:14px;z-index:9;opacity:0}
+#pausebadge.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="eyebrow">SNT · Seconde · Internet · Livret 2</div>
+  <h1>Acheminer les paquets</h1>
+  <div class="legend"><span class="pill rq">Envoi</span><span class="pill rp">Réponse</span></div>
+
+  <!-- ===== Scène B : un routeur entre deux réseaux ===== -->
+  <div class="scene" id="sceneB">
+    <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+      <path class="w" d="M165 480V410"/><path class="w" d="M425 480V410"/>
+      <path class="w" d="M1185 480V410"/><path class="w" d="M1445 480V410"/>
+      <path class="w rtw" d="M460 370H700"/><path class="w rtw" d="M900 370H1140"/>
+    </svg>
+    <div class="netlab" style="left:120px"><span>Réseau 192.168.1.0</span></div>
+    <div class="netlab" style="left:1140px"><span>Réseau 192.168.2.0</span></div>
+    <div class="sw" style="left:120px"><b>Switch 1</b><div class="ports"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div>
+    <div class="sw" style="left:1140px"><b>Switch 2</b><div class="ports"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div>
+    <div id="rtr">Routeur<small id="rtrttl"></small></div>
+    <span class="rport" id="rp1" style="left:520px">192.168.1.1</span>
+    <span class="rport" id="rp2" style="left:950px">192.168.2.1</span>
+    <div class="pc" id="pc1" style="left:40px;top:480px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>PC-01</h3><p>192.168.1.10</p><span class="gw" id="gw1">passerelle : —</span></div>
+    <div class="pc" id="pc2" style="left:300px;top:480px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>PC-02</h3><p>192.168.1.20</p></div>
+    <div class="pc" id="pc3" style="left:1060px;top:480px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>PC-03</h3><p>192.168.2.30</p></div>
+    <div class="pc" id="pc4" style="left:1320px;top:480px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>PC-04</h3><p>192.168.2.40</p></div>
+  </div>
+
+  <!-- ===== Scène C : de proche en proche ===== -->
+  <div class="scene" id="sceneC">
+    <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+      <line class="ln" x1="290" y1="485" x2="380" y2="480"/>
+      <line class="ln" x1="380" y1="480" x2="620" y2="320"/>
+      <line class="ln" x1="380" y1="480" x2="620" y2="630"/>
+      <line class="ln" id="l24" x1="620" y1="320" x2="900" y2="400"/><text class="cut" x="760" y="372">✕</text>
+      <line class="ln" x1="620" y1="630" x2="900" y2="400"/>
+      <line class="ln" x1="620" y1="630" x2="900" y2="660"/>
+      <line class="ln" x1="900" y1="400" x2="1160" y2="500"/>
+      <line class="ln" x1="900" y1="660" x2="1160" y2="500"/>
+      <line class="ln" x1="1160" y1="500" x2="1280" y2="500"/>
+    </svg>
+    <div class="endbox" style="left:60px;top:440px">Réseau du lycée<small>PC-01</small></div>
+    <div class="endbox" style="left:1280px;top:455px">Réseau du serveur<small>destination</small></div>
+    <div class="rnode" id="R1" style="left:380px;top:480px">R1</div>
+    <div class="rnode" id="R2" style="left:620px;top:320px">R2</div>
+    <div class="rnode" id="R3" style="left:620px;top:630px">R3</div>
+    <div class="rnode" id="R4" style="left:900px;top:400px">R4</div>
+    <div class="rnode" id="R5" style="left:900px;top:660px">R5</div>
+    <div class="rnode" id="R6" style="left:1160px;top:500px">R6</div>
+    <span class="tab" id="tR1" style="left:380px;top:480px"></span>
+    <span class="tab" id="tR2" style="left:620px;top:320px"></span>
+    <span class="tab" id="tR3" style="left:620px;top:630px"></span>
+    <span class="tab" id="tR4" style="left:900px;top:400px"></span>
+    <span class="tab" id="tR5" style="left:900px;top:660px"></span>
+    <span class="tab" id="tR6" style="left:1160px;top:500px"></span>
+    <div id="mapnote">Pour aller vers le réseau du serveur, chaque routeur sait seulement à quel voisin passer le paquet.</div>
+  </div>
+
+  <!-- ===== Scène E : la visio ===== -->
+  <div class="scene" id="sceneE">
+    <div id="visio">
+      <h2>Un appel vidéo : une image toutes les 40 ms environ</h2>
+      <div class="track" id="track"></div>
+      <div class="vrow">
+        <div class="vcard" id="vc1"><b>Redemander l'image 3 ?</b> Elle arriverait après l'image 5 : trop tard, elle ne sert plus à rien.</div>
+        <div class="vcard y" id="vc2"><b>On la saute.</b> On peut perdre une image isolée, mais pas le fil du temps.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Cartes ===== -->
+  <div class="card" id="arr"><h2 id="arrh">Arrivés au serveur, dans l'ordre d'arrivée</h2>
+    <div class="words" id="words"></div><p id="arrmsg"></p></div>
+  <div class="card" id="iptcp"><h2>Deux protocoles, deux rôles</h2>
+    <table>
+      <tr><th style="width:170px">Protocole</th><th>Son rôle</th></tr>
+      <tr class="r"><td><b>IP</b></td><td>adresse chaque paquet et le fait avancer de routeur en routeur, <b>sans garantie</b> : il peut se perdre ou arriver dans le désordre.</td></tr>
+      <tr class="r"><td><b>TCP</b></td><td>dans les deux ordinateurs : numérote, <b>remet dans l'ordre</b>, <b>redemande</b> ce qui manque.</td></tr>
+    </table>
+    <p id="iptcpp">Aucun des deux ne garantit <b>quand</b> un paquet arrive. Le Web (HTTP, HTTPS) et la mise à l'heure des ordinateurs (NTP) s'appuient sur eux.</p>
+  </div>
+  <div class="card" id="recap"><h3>À retenir</h3>
+    <p class="rl">Un <b>routeur</b> relie des réseaux ; la <b>passerelle</b> d'un PC est l'adresse du routeur dans son réseau.</p>
+    <p class="rl">Le routage se fait <b>de proche en proche</b> : chaque routeur connaît ses voisins, pas toute la carte.</p>
+    <p class="rl">Chaque routeur enlève 1 au <b>TTL</b> ; à 0, le paquet est <b>détruit</b>.</p>
+    <p class="rl"><b>IP</b> achemine sans garantie ; <b>TCP</b> remet dans l'ordre et redemande ce qui manque.</p>
+    <p class="rl">Fiable ne veut pas dire rapide : <b>aucune garantie de délai</b>.</p>
+  </div>
+
+  <div id="packets"></div>
+  <div id="parts"><span>1 · Routeur</span><span>2 · De proche en proche</span><span>3 · TTL</span><span>4 · TCP</span><span>5 · Délai</span><span>6 · À retenir</span></div>
+  <div id="subbar">
+    <p id="sub" aria-live="polite"></p>
+    <div class="ctl">
+      <button id="restart" title="Recommencer (touche Début)" aria-label="Recommencer">↺</button>
+      <button id="prev" title="Étape précédente (←)" aria-label="Étape précédente">←</button>
+      <button id="pause" title="Pause (P)" aria-label="Pause (P)" disabled>❚❚</button>
+      <span class="num" id="num"></span>
+      <button id="next" title="Étape suivante (→, espace)">Suivant →</button>
+      <button id="fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+    </div>
+  </div>
+  <div class="hint">→ / espace : étape suivante · P : pause · ← : retour · F : plein écran</div>
+  <div id="pausebadge">❚❚ PAUSE · P ou → pour reprendre</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+let scale=1;
+function fit(){scale=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${scale})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- moteur d'étapes (repris des animations « Client / serveur » et « VLAN ») ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fast=RM,running=false,step=0,nav=false,paused=false,frozen=[];
+const pend=new Set();
+const D=ms=>fast?1:ms;
+function startT(o){o.t0=performance.now();o.t=setTimeout(()=>{pend.delete(o);o.r()},o.rem)}
+const wait=ms=>fast?Promise.resolve():new Promise(r=>{const o={r,rem:ms,t:null};pend.add(o);if(!paused)startT(o)});
+function pause(){if(paused||!running)return;paused=true;pend.forEach(o=>{if(o.t!=null){clearTimeout(o.t);o.t=null;o.rem=Math.max(0,o.rem-(performance.now()-o.t0))}});
+ frozen=document.getAnimations().filter(a=>a.playState==='running');frozen.forEach(a=>a.pause());pui()}
+function resume(){if(!paused)return;paused=false;frozen.forEach(a=>a.play());frozen=[];pend.forEach(o=>{if(o.t==null)startT(o)});pui()}
+function pui(){const b=$('#pause');b.textContent=paused?'▶':'❚❚';b.disabled=!running&&!paused;$('#pausebadge').classList.toggle('show',paused)}
+const isCss=a=>(window.CSSAnimation&&a instanceof CSSAnimation)||(window.CSSTransition&&a instanceof CSSTransition);
+function skip(){resume();fast=true;pend.forEach(o=>{clearTimeout(o.t);o.r()});pend.clear();document.getAnimations().forEach(a=>{if(!isCss(a))a.finish()})}
+
+/* ---------- outils ---------- */
+function packet(title,tag,cls='',ttl=null){const p=document.createElement('div');p.className='pk '+cls;
+ p.innerHTML=`<b>${title}</b>${tag?`<span>${tag}</span>`:''}${ttl!==null?`<span class="ttl">TTL ${ttl}</span>`:''}`;$('#packets').append(p);return p}
+async function travel(el,pts,ms){
+ const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const T=L[L.length-1]||1;
+ const kf=pts.map((p,i)=>({transform:`translate(${p[0]}px,${p[1]}px)`,opacity:1,offset:L[i]/T}));
+ const a=el.animate(kf,{duration:D(ms),fill:'forwards',easing:'ease-in-out'});try{await a.finished}catch(e){}
+}
+async function move(title,tag,cls,pts,ms){const p=packet(title,tag,cls);await travel(p,pts,ms);p.remove()}
+function put(el,pt){el.style.opacity=1;el.style.transform=`translate(${pt[0]}px,${pt[1]}px)`}
+function pos(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return[(r.left+r.width/2-s.left)/scale,(r.top+r.height/2-s.top)/scale]}
+async function fly(text,fromEl,toEl,ms,bg){
+ const f=document.createElement('div');f.className='flyer';f.textContent=text;if(bg)f.style.background=bg;$('#packets').append(f);
+ const a=pos(fromEl),b=pos(toEl);
+ const an=f.animate([{transform:`translate(${a[0]}px,${a[1]}px) translate(-50%,-50%)`},{transform:`translate(${b[0]}px,${b[1]}px) translate(-50%,-50%)`}],{duration:D(ms),fill:'forwards',easing:'ease-in-out'});
+ try{await an.finished}catch(e){}f.remove()
+}
+function boom(text,pt){const b=document.createElement('div');b.className='boom';b.textContent=text;b.style.left=pt[0]+'px';b.style.top=pt[1]+'px';$('#packets').append(b);return b}
+function scr(pc,text='',cls=''){const s=$(`#${pc} .scr`);s.textContent=text;s.className='scr '+cls}
+const open=id=>$('#'+id).classList.add('open'), close=(...ids)=>ids.forEach(id=>$('#'+id).classList.remove('open'));
+const scene=s=>{stage.classList.remove('sB','sC','sE');stage.classList.add(s)};
+const hot=(id,on=true)=>$('#'+id).classList.toggle('hot',on);
+const clearP=()=>{document.getAnimations().forEach(a=>{if(!isCss(a))a.cancel()});$('#packets').innerHTML=''};
+const repair=()=>$('#l24').classList.remove('down');
+
+/* scène B : trajets */
+const B={P1:[165,546],P2:[425,546],P3:[1185,546],R:[800,370]};
+const P1R=[B.P1,[165,370],[460,370],B.R], RP3=[B.R,[1185,370],B.P3], P1P2=[B.P1,[165,370],[425,370],B.P2];
+function gw(on){const g=$('#gw1');g.textContent=on?'passerelle : 192.168.1.1':'passerelle : —';g.classList.toggle('set',on)}
+/* scène C : carte */
+const RP={L:[175,485],R1:[380,480],R2:[620,320],R3:[620,630],R4:[900,400],R5:[900,660],R6:[1160,500],S:[1395,500]};
+const TAB0={R1:'→ R2',R2:'→ R4',R3:'→ R5',R4:'→ R6',R5:'→ R6',R6:'livre au serveur'};
+function tabs(map,cls={}){for(const r in TAB0){const t=$('#t'+r);t.textContent=map[r];t.className='tab show '+(cls[r]||'')}}
+function hideTabs(){$$('.tab').forEach(t=>t.className='tab')}
+/* fait avancer un paquet de nœud en nœud ; le TTL baisse en traversant chaque routeur */
+async function hop(nodes,ttl,cls='',title='Paquet',ms=900,stopAtZero=true){
+ const p=packet(title,'',cls,ttl);put(p,RP[nodes[0]]);
+ for(let i=1;i<nodes.length;i++){
+  await travel(p,[RP[nodes[i-1]],RP[nodes[i]]],ms);
+  const n=nodes[i];
+  if(n[0]==='R'){hot(n);ttl-=1;p.querySelector('.ttl').textContent='TTL '+ttl;await wait(350);hot(n,false);
+   if(ttl<=0&&stopAtZero){p.classList.add('dead');return {p,ttl,at:n}}}
+ }
+ return {p,ttl,at:nodes[nodes.length-1]};
+}
+/* TCP */
+const WORDS={1:'LE',2:'CONTRÔLE',3:'EST',4:'DÉCALÉ',5:'À',6:'JEUDI'};
+function words(list){$('#words').innerHTML=list.map(n=>n==='gap'?'<span class="wd gap">? ? ?</span>':`<span class="wd${n==='4n'?' new':''}"><i>${parseInt(n)}</i>${WORDS[parseInt(n)]}</span>`).join('')}
+/* visio */
+const TX=[60,240,420,600,780,960,1140];
+function frames(n,lost=false){$('#track').innerHTML=Array.from({length:n},(_,i)=>{const k=i+1,l=lost&&k===3;
+ return `<div class="frame show${l?' lost':''}" style="left:${TX[i]}px">${l?'✕':'image'}<small>${l?'image 3 perdue':k}</small></div><span class="tl" style="left:${TX[i]+65}px">${k*40} ms</span>`}).join('')}
+
+function reset(){
+ document.getAnimations().forEach(a=>{if(!isCss(a))a.cancel()});
+ pend.forEach(o=>clearTimeout(o.t));pend.clear();paused=false;frozen=[];
+ $('#packets').innerHTML='';stage.classList.remove('rt');scene('sB');
+ ['pc1','pc2','pc3','pc4'].forEach(p=>scr(p));gw(false);$('#rtrttl').textContent='';
+ $$('.rnode').forEach(r=>r.classList.remove('hot'));hideTabs();$('#l24').classList.remove('down');$('#mapnote').classList.remove('show');
+ $$('.card').forEach(c=>c.classList.remove('open'));$('#words').innerHTML='';$('#arrmsg').textContent='';
+ $('#arrh').textContent="Arrivés au serveur, dans l'ordre d'arrivée";
+ $$('.rl,#iptcp tr.r,.vcard').forEach(e=>e.classList.remove('show'));$('#track').innerHTML='';
+}
+
+/* ---------- étapes ---------- */
+const STEPS=[
+{p:0,sub:"Au livret 1, PC-01 n'a pas pu joindre PC-03 : [deux réseaux différents].",run:async()=>{}},
+{p:0,sub:"PC-01 essaie quand même. Sans passerelle, le paquet [ne part même pas].",run:async()=>{
+ scr('pc1','ping\n192.168.2.30','ask');await wait(900);
+ const p=packet('ping','vers 192.168.2.30');await travel(p,[B.P1,[165,440]],800);p.remove();
+ scr('pc1','Échec ✕\npas de passerelle','bad');scr('pc3','Rien reçu','no')}},
+{p:0,sub:"Un [routeur] relie les deux réseaux. Il a un port dans chacun, avec une adresse dans chacun.",run:async()=>{
+ scr('pc1');scr('pc3');stage.classList.add('rt')}},
+{p:0,sub:"La [passerelle] de PC-01, c'est l'adresse du routeur dans son réseau : 192.168.1.1.",run:async()=>{
+ stage.classList.add('rt');await fly('192.168.1.1',$('#rp1'),$('#gw1'),1400);gw(true)}},
+{p:0,sub:"Le paquet part avec un TTL de 128. Le routeur le fait suivre… et [enlève 1] : 127.",run:async()=>{
+ stage.classList.add('rt');gw(true);scr('pc1','ping\n192.168.2.30','ask');
+ const p=packet('ping','vers 192.168.2.30','',128);await travel(p,P1R,2000);
+ $('#rtrttl').textContent='TTL 128 → 127';await wait(600);p.querySelector('.ttl').textContent='TTL 127';
+ await travel(p,RP3,1600);p.remove();scr('pc3','Reçu ✓','ans');
+ await move('Réponse','TTL=127','rep',[...RP3].reverse().concat(P1R.slice().reverse().slice(1)),3000);
+ scr('pc1','Réponse\nTTL=127','ans')}},
+{p:0,sub:"Vers PC-02, même réseau : [aucun routeur], le TTL reste 128.",run:async()=>{
+ stage.classList.add('rt');gw(true);$('#rtrttl').textContent='';scr('pc3');scr('pc1','ping\n192.168.1.20','ask');
+ const p=packet('ping','vers 192.168.1.20','',128);await travel(p,P1P2,2000);p.remove();scr('pc2','Reçu ✓','ans');
+ await move('Réponse','TTL=128','rep',[...P1P2].reverse(),2000);scr('pc1','Réponse\nTTL=128','ans')}},
+{p:1,sub:"Sur Internet : des dizaines de milliers de réseaux. [Aucun routeur ne connaît toute la carte.]",run:async()=>{
+ scene('sC');hideTabs()}},
+{p:1,sub:"Chaque routeur sait seulement [à quel voisin passer] le paquet pour aller vers le serveur.",run:async()=>{
+ scene('sC');$('#mapnote').classList.add('show');
+ for(const r of Object.keys(TAB0)){const t=$('#t'+r);t.textContent=TAB0[r];t.className='tab show';await wait(330)}}},
+{p:1,sub:"Le paquet avance [de proche en proche] : R1, R2, R4, R6. Il part avec un TTL de 64 et arrive avec 60.",run:async()=>{
+ scene('sC');$('#mapnote').classList.add('show');tabs(TAB0);
+ const r=await hop(['L','R1','R2','R4','R6','S'],64);await wait(500);r.p.remove()}},
+{p:1,sub:"Panne entre R2 et R4 ! Les routeurs [préviennent leurs voisins] et R1 change de route.",run:async()=>{
+ scene('sC');tabs(TAB0);$('#l24').classList.add('down');await wait(700);
+ await fly('panne vers R4',$('#R2'),$('#R1'),1200,'var(--r1)');
+ await fly('je passe par R5',$('#R3'),$('#R1'),1200,'var(--g1)');
+ tabs({...TAB0,R1:'→ R3'},{R1:'chg'})}},
+{p:1,sub:"Nouveau chemin : [R1, R3, R5, R6]. Pas besoin de carte globale.",run:async()=>{
+ scene('sC');$('#l24').classList.add('down');tabs({...TAB0,R1:'→ R3'},{R1:'chg'});
+ const r=await hop(['L','R1','R3','R5','R6','S'],64);await wait(500);r.p.remove()}},
+{p:2,sub:"Erreur de réglage : R3 envoie vers R4, et R4 renvoie vers R3. [Une boucle !]",run:async()=>{
+ scene('sC');$('#l24').classList.add('down');
+ tabs({...TAB0,R1:'→ R3',R3:'→ R4',R4:'→ R3'},{R1:'chg',R3:'err',R4:'err'})}},
+{p:2,sub:"Chaque routeur enlève 1 au TTL. Parti avec 5, il tombe à 0 dans R4 : [le paquet est détruit].",run:async()=>{
+ scene('sC');$('#l24').classList.add('down');tabs({...TAB0,R1:'→ R3',R3:'→ R4',R4:'→ R3'},{R1:'chg',R3:'err',R4:'err'});
+ const r=await hop(['L','R1','R3','R4','R3','R4'],5,'','Paquet',1000);
+ boom('TTL 0 : détruit ✕',[RP.R4[0],RP.R4[1]-70])}},
+{p:3,sub:"Ligne réparée. Un message en 6 paquets numérotés : ils ne suivent pas tous [le même chemin]…",run:async()=>{
+ clearP();repair();scene('sC');tabs(TAB0);$('#mapnote').classList.remove('show');open('arr');words([]);
+ const up=['L','R1','R2','R4','R6','S'],down=['L','R1','R3','R5','R6','S'];
+ const send=async(n,path,ms)=>{const p=packet('n° '+n,WORDS[n],'sm');await travel(p,path.map(k=>RP[k]),ms);p.remove()};
+ const arrived=[];const add=n=>{arrived.push(n);words(arrived)};
+ const lost=(async()=>{await wait(500);const p=packet('n° 4',WORDS[4],'sm');await travel(p,['L','R1','R2'].map(k=>RP[k]),1300);
+  p.classList.add('dead');const b=boom('perdu ✕',[RP.R2[0]+80,RP.R2[1]-10]);await wait(900);p.remove();b.remove()})();
+ await Promise.all([
+  send(3,up,2400).then(()=>add(3)),
+  wait(350).then(()=>send(1,down,2600)).then(()=>add(1)),
+  wait(700).then(()=>send(6,up,2600)).then(()=>add(6)),
+  wait(1050).then(()=>send(2,down,2700)).then(()=>add(2)),
+  wait(1400).then(()=>send(5,down,2700)).then(()=>add(5)),lost]);
+ $('#arrmsg').textContent='dans le désordre… et il en manque un'}},
+{p:3,sub:"[TCP remet dans l'ordre] grâce aux numéros… et voit qu'il manque le n° 4.",run:async()=>{
+ clearP();repair();scene('sC');tabs(TAB0);open('arr');$('#arrh').textContent='Remis dans l\'ordre par TCP';
+ words(['1','2','3','gap','5','6']);$('#arrmsg').textContent='« LE CONTRÔLE EST À JEUDI » : le sens change !'}},
+{p:3,sub:"[TCP redemande] le n° 4. Il arrive : le message est complet.",run:async()=>{
+ clearP();repair();scene('sC');tabs(TAB0);open('arr');$('#arrh').textContent='Remis dans l\'ordre par TCP';words(['1','2','3','gap','5','6']);$('#arrmsg').textContent='';
+ await move('TCP : redemande','le n° 4','rep',['S','R6','R5','R3','R1','L'].map(k=>RP[k]),2600);
+ const p=packet('n° 4',WORDS[4],'sm');await travel(p,['L','R1','R3','R5','R6','S'].map(k=>RP[k]),2600);p.remove();
+ words(['1','2','3','4n','5','6']);$('#arrmsg').textContent='LE CONTRÔLE EST DÉCALÉ À JEUDI ✓'}},
+{p:4,sub:"Mais redemander prend du temps. Ni Internet ni TCP ne garantissent [quand] un paquet arrive.",run:async()=>{
+ clearP();close('arr');hideTabs();scene('sE');for(let n=1;n<=5;n++){frames(n,n>=3);await wait(450)}}},
+{p:4,sub:"En visio, une image en retard [ne sert plus à rien] : on la saute, la conversation continue.",run:async()=>{
+ close('arr');scene('sE');frames(7,true);await wait(300);$('#vc1').classList.add('show');await wait(900);$('#vc2').classList.add('show')}},
+{p:4,sub:"Deux protocoles : [IP] achemine, [TCP] fiabilise. Aucun ne garantit le délai.",run:async()=>{
+ scene('sE');frames(7,true);$$('.vcard').forEach(v=>v.classList.add('show'));open('iptcp');await wait(400);
+ for(const r of $$('#iptcp tr.r')){r.classList.add('show');await wait(600)}}},
+{p:5,sub:"À retenir : un [routeur] relie, le routage va [de proche en proche], [TCP] ne perd rien.",run:async()=>{
+ scene('sE');close('iptcp');open('recap');await wait(400);for(const r of $$('.rl')){r.classList.add('show');await wait(450)}}}
+];
+const N=STEPS.length;
+const K=s=>s.replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>');
+function ui(){$('#num').textContent=`${step} / ${N-1}`;$('#prev').disabled=step===0;$('#next').disabled=step===N-1;$('#next').textContent=step===0?'Commencer →':'Suivant →';
+ $$('#parts span').forEach((s,i)=>s.classList.toggle('on',i===STEPS[step].p))}
+function setSub(i){$('#sub').innerHTML=K(STEPS[i].sub)}
+async function play(i){running=true;fast=RM;setSub(i);ui();pui();try{await STEPS[i].run()}catch(e){console.error(e)}running=false;fast=RM;pui()}
+async function next(){if(paused){resume();return}if(nav)return;if(running){skip();return}if(step>=N-1)return;step++;await play(step)}
+async function goto(n){
+ if(nav)return;nav=true;
+ resume();if(running){skip();while(running)await new Promise(r=>setTimeout(r,20))}
+ stage.classList.add('instant');fast=true;reset();running=true;
+ for(let i=1;i<=n;i++){try{await STEPS[i].run()}catch(e){console.error(e)}}
+ running=false;step=n;setSub(n);fast=RM;ui();pui();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('instant')));nav=false;
+}
+const prev=()=>{if(step>0)goto(step-1)};
+const on=(id,f)=>$(id).addEventListener('click',e=>{e.stopPropagation();f()});
+on('#next',next);on('#prev',prev);on('#pause',()=>paused?resume():pause());on('#restart',()=>goto(0));
+function full(){const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen?.().catch(()=>{})}
+on('#fs',full);
+stage.addEventListener('click',e=>{if(!e.target.closest('button'))next()});
+addEventListener('keydown',e=>{
+ const k=e.key;
+ if(e.target.closest?.('button')&&(k===' '||k==='Enter'))return;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home'){e.preventDefault();goto(0)}
+ else if(k==='f'||k==='F')full();
+ else if(k==='p'||k==='P'||k==='MediaPlayPause'){e.preventDefault();paused?resume():pause()}
+});
+reset();setSub(0);ui();
+window.__goto=goto;window.__state=()=>({step,running,N});
+}
+</script>
+</body>
+</html>

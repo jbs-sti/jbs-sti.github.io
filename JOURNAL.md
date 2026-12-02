@@ -16,6 +16,24 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- SNT, thème Internet (`snt/03-internet/`, demande du 2026-12-02, plan validé
+  pas à pas avec l'enseignant) : **3 livrets** de 1 h 30 — (1) paquets,
+  adresses IP, DNS ; (2) routage, TTL, TCP ; (3) supports physiques,
+  pair-à-pair, trafic, enjeux. Format imposé pour les livrets SNT : ni
+  « Vérifie que tu as compris », ni bilan, ni test d'entrée, ni tableau des
+  problèmes ; une présentation `/animation-cours` par livret (plus de beamer).
+  Postes sous Linux mais **aucune commande à taper** : manipulations dans le
+  simulateur en ligne de l'académie de Bordeaux (v4.1,
+  `app-techno-bordeaux.vercel.app/simulation_reseaux_academie_bordeaux.html`),
+  Filius n'étant pas installé. Codex écrit le livret LaTeX
+  (`fichiers/*.tex` + PDF élève ; corrigé dans `.review/`), Claude Code
+  l'animation ; une branche et une PR par livret. Livret 1 : PR #141 ;
+  livret 2 : branche `cours/snt-internet-livret-2`, PR ouverte (créée depuis
+  `main` avant la fusion de #141 : conflit attendu dans ce journal, à
+  résoudre par fusion de `main` dans la branche). Tous en brouillon.
+  **À faire** : livret 3 (sections à partir de 9, documents à partir de 7,
+  activités 3.x). `fiche-adressage-ip` reste en brouillon, telle quelle.
+
 - BTS CIEL 1, réseaux (demande du 2026-12-02, branche
   `infra/bts1-reorganisation`, PR ouverte) : HTTP passe en chapitre 05, TCP
   et UDP en 06, DHCP en 07 ; pages BTS1 avec listes « Cours » et « Travaux
@@ -393,6 +411,23 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+### 2026-12-02 — cours/snt-internet-livret-2
+
+- Demande de l'enseignant : « va y » (suite du plan Internet validé).
+- `snt/03-internet/cours-livret-2-routage-tcp` (brouillon, order 25) : livret
+  élève de 4 pages écrit par Codex (sections 5 à 8, documents 4 à 6,
+  activités 2.1 à 2.4) : routeur et passerelle dans le simulateur (TTL 128
+  puis 127), routage de proche en proche sur papier (R1 à R6, TTL 64 → 60,
+  panne R2–R4, boucle R3–R4 : paquet détruit par R4), TCP (« LE CONTRÔLE EST
+  DÉCALÉ À JEUDI », paquet 4 perdu), fiabilité sans garantie de délai.
+  9 constats signalés une fois, tous traités.
+- Animation `animation-routage-tcp.html` (20 étapes) jouée dans Chromium sans
+  écran : aucune erreur, pause et retour OK.
+- Pas de `traceroute` réel : bloqué depuis le poste de travail, et un relevé
+  personnel exposerait l'adresse de la box de l'enseignant.
+- Vérification : `verifier_sources.py` 0 erreur ; rendu Quarto avec
+  `-M draft:false` : page, PDF, livret et animation présents dans `_site`.
 
 ### 2026-12-01 — cours/snt-web-revision-publier
 

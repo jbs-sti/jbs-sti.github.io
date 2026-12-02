@@ -20,6 +20,10 @@ draft: true
 lang: fr
 formation: "SNT"
 number-sections: false
+resources:
+  - fichiers/animation-routage-tcp.html
+  - fichiers/Nunito-VF.ttf
+  - fichiers/OFL-Nunito.txt
 ---
 
 ## Document
@@ -27,3 +31,28 @@ number-sections: false
 Le livret élève de la séance est à télécharger en PDF :
 
 **[Télécharger le document (PDF)](fichiers/livret-2-routage-tcp.pdf)**
+
+## Présentation animée
+
+La présentation de la séance, à projeter : un clic par étape.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/animation-routage-tcp.html" title="Animation : acheminer les paquets"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir l'animation en grand](fichiers/animation-routage-tcp.html){target="_blank"}
+
+Cliquez dans l'animation pour avancer. Au clavier : flèche droite (suite),
+flèche gauche (retour), `P` (pause), `F` (plein écran).
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+**Animation en ligne :** <https://jbs-sti.github.io/snt/03-internet/cours-livret-2-routage-tcp/fichiers/animation-routage-tcp.html>. Le livret en PDF reprend toutes ses notions.
+
+:::
