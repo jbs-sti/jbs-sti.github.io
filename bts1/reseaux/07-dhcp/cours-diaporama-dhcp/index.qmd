@@ -3,7 +3,7 @@ title: "Cours — Le protocole DHCP (diaporama)"
 description: "Diaporama pour distinguer services, protocoles et ports, puis comprendre la configuration IPv4 automatique par DHCP."
 type: cours
 domaine: reseaux
-chapitre: "06 — DHCP"
+chapitre: "07 — DHCP"
 categories: [cours, reseaux]
 mots-cles: [DHCP, DORA, bail, pool, ports, UDP, relais DHCP]
 objectifs:
@@ -21,6 +21,7 @@ draft: false
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-11-18).
 aliases:
+  - /bts1/reseaux/06-dhcp/cours-diaporama-dhcp/index.html
   - /bts1/reseaux/06-services-reseau/cours-diaporama-dhcp/index.html
 ---
 

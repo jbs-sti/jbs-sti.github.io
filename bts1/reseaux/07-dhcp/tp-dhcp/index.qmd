@@ -3,7 +3,7 @@ title: "TP — Distribuer automatiquement les adresses IP"
 description: "Configurer un serveur DHCP dans Packet Tracer, observer l'échange entre client et serveur, dimensionner le pool et diagnostiquer une panne."
 type: tp
 domaine: reseaux
-chapitre: "06 — DHCP"
+chapitre: "07 — DHCP"
 categories: [tp, reseaux]
 mots-cles: [DHCP, Packet Tracer, pool DHCP, DORA, bail, APIPA, ipconfig, adresse IP statique]
 objectifs:
@@ -23,6 +23,7 @@ draft: false
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-11-18).
 aliases:
+  - /bts1/reseaux/06-dhcp/tp-dhcp/index.html
   - /bts1/reseaux/06-services-reseau/tp-dhcp/index.html
 ---
 

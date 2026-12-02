@@ -3,7 +3,7 @@ title: "Cours — Le protocole HTTP (diaporama)"
 description: "Diaporama pour lire une URL, comprendre les requêtes et réponses HTTP, puis distinguer HTTP et HTTPS."
 type: cours
 domaine: reseaux
-chapitre: "07 — HTTP"
+chapitre: "05 — HTTP"
 categories: [cours, reseaux]
 mots-cles: [HTTP, HTTPS, URL, TCP, GET, POST, codes d’état, TLS]
 objectifs:
@@ -21,6 +21,7 @@ draft: false
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-11-18).
 aliases:
+  - /bts1/reseaux/07-http/cours-diaporama-http/index.html
   - /bts1/reseaux/06-services-reseau/cours-diaporama-http/index.html
 ---
 
