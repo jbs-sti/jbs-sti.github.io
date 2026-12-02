@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Des paquets et des adresses — animation</title>
+<style>
+@font-face{font-family:Nunito;src:url(Nunito-VF.ttf) format("truetype");font-weight:200 1000}
+:root{--paper:#F4F2EC;--paper2:#ECE9E0;--ink:#16150F;--ink2:#4A4840;--ink3:#6E6B62;--line:#8C8980;--yel:#F6D77A;--gold:#D9A21B;--blue:#9CC3E6;--red:#C8372D;--green:#2F6B4F;--g1:#cfe6d6;--r1:#f3d2cd;--b1:#d3e5f4;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--paper);user-select:none}
+.instant,.instant *{transition:none!important}
+.mono{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.eyebrow{position:absolute;left:40px;top:20px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--ink3)}
+h1{position:absolute;left:40px;top:40px;margin:0;font-weight:1000;font-size:46px;line-height:1;text-transform:uppercase}
+.legend{position:absolute;right:40px;top:38px;display:flex;gap:12px;opacity:0;transition:opacity .4s}
+.B .legend{opacity:1}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:900;font-size:16px;background:#fff;white-space:nowrap}
+.pill.rq{background:var(--yel)}.pill.rp{background:var(--blue)}.pill.ot{background:var(--paper2)}
+/* ---------- scènes ---------- */
+.scene{position:absolute;inset:0;transition:opacity .5s;pointer-events:none}
+#sceneA{opacity:1}#sceneB{opacity:0}
+.B #sceneA{opacity:0}.B #sceneB{opacity:1}
+svg.wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+.w{stroke:var(--ink2);stroke-width:5;fill:none}
+/* scène A : réseau de réseaux */
+.net{opacity:0;transition:opacity .5s}
+.net.show{opacity:1}
+.net ellipse{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.net text{font:900 17px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}
+.lnk{opacity:0;transition:opacity .5s}.lnk.show{opacity:1}
+.lnk line{stroke:var(--ink2);stroke-width:5}
+.lnk circle{fill:var(--ink)}
+#inetbox{position:absolute;left:340px;top:318px;width:975px;height:400px;border:4px dashed var(--ink);border-radius:30px;opacity:0;transition:opacity .5s}
+#inetbox.show{opacity:1}
+#inetbox span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:var(--ink);color:var(--yel);border-radius:99px;padding:4px 20px;font-weight:1000;font-size:19px;white-space:nowrap}
+#svc{position:absolute;left:340px;top:140px;width:975px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+#svc .t{width:100%;text-align:center;font-weight:900;font-size:19px;color:var(--ink2);opacity:0;transition:opacity .4s}
+#svc .t.show{opacity:1}
+#svc .pill{font-size:19px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+#svc .pill.show{opacity:1;transform:none}
+#svc .pill.web{background:var(--yel)}
+/* appareils */
+.pc{position:absolute;width:250px;text-align:center}
+.mon{margin:0 auto;width:226px;height:132px;border-radius:12px;background:#22211d;padding:9px;transition:box-shadow .3s}
+.scr{height:100%;border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:19px;line-height:1.25;padding:4px 8px;white-space:pre-line;transition:background .3s}
+.scr.ask{background:var(--yel)}.scr.ans{background:var(--blue)}.scr.no{background:var(--paper2);color:var(--ink2)}.scr.bad{background:var(--r1);border:3px solid var(--red)}
+.scr.url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px}
+.foot{width:70px;height:12px;margin:0 auto;background:#8C8980;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.pc h3{margin:6px 0 0;font-size:21px;font-weight:1000;line-height:1.2}
+.pc p{margin:0;font-size:19px;font-weight:900;color:var(--ink2)}
+.pc p.ipl{display:inline-block;border-radius:99px;padding:0 10px;transition:box-shadow .3s,background .3s}
+.hot{box-shadow:0 0 0 5px var(--gold)!important;background:var(--yel)}
+.mon.hot{background:#22211d}
+#pc3,#w3{opacity:0;transition:opacity .5s}
+.pc3 #pc3,.pc3 #w3{opacity:1}
+.rack{position:absolute;width:240px;height:300px;background:#22211d;border:3px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.rack i{flex:1;background:#3a3832;border-radius:6px;position:relative}
+.rack i::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#57d27a;box-shadow:18px 0 0 #57d27a,36px 0 0 #3a3832}
+.rack i::after{content:"";position:absolute;right:14px;top:30%;width:70px;height:40%;background:repeating-linear-gradient(90deg,#55524a 0 4px,transparent 4px 8px)}
+.rack.busy i::before{animation:blink .25s steps(2) infinite}
+@keyframes blink{50%{background:#F6D77A}}
+.slab{position:absolute;width:300px;text-align:center}
+.slab h3{margin:0;font-size:21px;font-weight:1000}
+.slab p{margin:2px 0 0;font-size:19px;font-weight:900;color:var(--ink2)}
+.slab .roles{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.slab .roles span{border:2px solid var(--ink);border-radius:99px;padding:1px 12px;font-weight:1000;font-size:15px;background:#fff}
+.sw{position:absolute;left:600px;top:330px;width:400px;height:80px;border:2.5px solid var(--ink);border-radius:14px;background:linear-gradient(#ebe8df,#c9c5ba);box-shadow:6px 6px 0 var(--ink)}
+.sw b{position:absolute;left:0;right:0;top:8px;text-align:center;font-weight:1000;font-size:19px}
+.sw .ports{position:absolute;left:40px;right:40px;bottom:12px;display:flex;justify-content:space-between}
+.sw .ports s{width:18px;height:22px;border:2px solid var(--ink);border-radius:3px;background:#22211d}
+/* paquets */
+#packets{position:absolute;inset:0;pointer-events:none;z-index:6}
+.pk{position:absolute;left:0;top:0;width:180px;height:56px;margin:-28px 0 0 -90px;border:2.5px solid var(--ink);border-radius:12px;background:var(--yel);box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;opacity:0;text-align:center}
+.pk b{font-size:18px;font-weight:1000}.pk span{font-size:14px;font-weight:900}
+.pk.rep{background:var(--blue)}.pk.oth{background:var(--paper2)}
+.pk.wide{width:300px;margin-left:-150px}
+.pk.big{width:330px;height:76px;margin:-38px 0 0 -165px}
+.pk.big b{font-size:22px}
+.pk.bad{background:var(--r1);border:3px solid var(--red)}
+.flyer{position:absolute;left:0;top:0;border:2.5px solid var(--ink);border-radius:99px;padding:4px 14px;font-weight:1000;font-size:18px;background:var(--yel);white-space:nowrap;z-index:7}
+.bub{position:absolute;background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:8px 16px;font-weight:900;font-size:19px;line-height:1.3;white-space:pre-line;opacity:0;transition:opacity .3s;z-index:5;text-align:center}
+.bub.show{opacity:1}
+.bub.bad{background:var(--r1);border-color:var(--red)}
+/* cartes */
+.card{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none;z-index:5;padding:12px 22px}
+.card.open{opacity:1;transform:none}
+.card h2{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);font-weight:900}
+#calc{left:330px;top:104px;width:940px;height:190px}
+#calc .eq{margin-top:10px;font-size:30px;font-weight:1000;text-align:center}
+#calc .eq b{background:var(--yel);border:2px solid var(--ink);border-radius:10px;padding:0 10px}
+.chips{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.chip{min-width:54px;height:44px;border:2.5px solid var(--ink);border-radius:10px;background:var(--yel);display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:19px;padding:0 10px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
+.chip.show{opacity:1;transform:none}
+.chip.dots{background:transparent;border-style:dashed}
+#pkt{left:260px;top:104px;width:1080px;height:190px}
+.fr{display:flex;margin-top:12px;height:72px;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.fr div{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2.5px solid var(--ink);line-height:1.15;font-weight:900;font-size:15px;color:var(--ink2)}
+.fr div:last-child{border:0}
+.fr div b{font-size:20px;color:var(--ink);font-weight:1000;min-height:24px;white-space:nowrap}
+#c_src,#c_dst{width:230px;background:var(--b1)}#c_num{width:170px;background:var(--b1)}#c_con{flex:1;background:var(--g1)}
+.brace{display:flex;margin-top:6px;font-weight:900;font-size:16px;color:var(--ink2)}
+.brace span{text-align:center;border-top:3px solid var(--ink2);padding-top:2px}
+#order{left:1080px;top:104px;width:480px;height:190px}
+#order p{margin:12px 0 0;font-size:19px;font-weight:900;text-align:center}
+#ipc{left:300px;top:98px;width:1000px;height:224px;padding:10px 22px}
+.iprow{display:flex;align-items:center;gap:8px;height:40px;margin-top:5px;opacity:0;transition:opacity .4s}
+.iprow.show{opacity:1}
+.iprow .who{width:120px;font-weight:1000;font-size:19px}
+.iprow .o{width:74px;height:36px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:1000;font-size:22px;background:#fff;transition:background .4s}
+.iprow .dot{font-weight:1000;font-size:24px}
+.iprow .v{margin-left:16px;font-weight:1000;font-size:20px;opacity:0;transition:opacity .4s}
+.iprow .v.show{opacity:1}
+.iprow .v.ok{color:var(--green)}.iprow .v.ko{color:var(--red)}
+#ipc.mask .o.n{background:var(--g1)}
+#ipc.mask .o.m{background:var(--yel)}
+#ipc.mask .iprow .o.n.diff{background:var(--r1);border-color:var(--red);border-style:dashed}
+#maskrow .o{background:var(--paper2);font-size:20px}
+#maskrow .o.n,#maskrow .o.m{background:var(--paper2)!important}
+#ipcap{margin-left:16px;font-weight:900;font-size:18px;color:var(--ink2)}
+#need{left:290px;top:104px;width:760px;height:150px}
+#need p{margin:14px 0 0;font-size:24px;font-weight:900}
+#need .q{display:inline-block;min-width:170px;text-align:center;border:2.5px dashed var(--red);border-radius:10px;padding:0 10px;background:var(--r1);font-family:ui-monospace,Menlo,Consolas,monospace;transition:background .3s}
+#need .q.ok{border:2.5px solid var(--ink);background:var(--blue)}
+#ann{left:1110px;top:104px;width:450px;height:150px;background:var(--ink);color:var(--paper)}
+#ann h2{color:var(--yel)}
+#ann .ln{margin-top:14px;font-size:21px;font-weight:700;display:flex;justify-content:space-between;padding:4px 10px;border-radius:8px;transition:background .3s,color .3s}
+#ann .ln.hl{background:var(--yel);color:var(--ink)}
+#ann .ln.more{margin-top:4px;color:var(--line);font-size:17px}
+#real{left:230px;top:110px;width:1140px;height:440px;padding:20px 34px}
+#real table{border-collapse:collapse;width:100%;margin-top:12px;font-size:22px}
+#real th{background:var(--ink);color:var(--yel);text-align:left;padding:6px 14px;font-weight:1000;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+#real td{border-bottom:2px solid var(--paper2);padding:7px 14px;font-weight:800}
+#real td.m{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+#real tr.r{opacity:0;transition:opacity .35s}#real tr.r.show{opacity:1}
+#real .note{margin:12px 0 0;font-size:18px;font-weight:800;color:var(--ink2)}
+#recap{left:230px;top:110px;width:1140px;height:470px;background:var(--yel);padding:28px 44px}
+#recap h3{margin:0 0 18px;font-size:34px;font-weight:1000;text-transform:uppercase}
+.rl{font-size:27px;font-weight:800;margin:0 0 16px;line-height:1.3;opacity:0;transition:opacity .35s}
+.rl.show{opacity:1}.rl b{font-weight:1000}
+/* bas de scène */
+#parts{position:absolute;left:0;right:0;top:737px;display:flex;justify-content:center;gap:10px}
+#parts span{border:2px solid var(--line);border-radius:99px;padding:3px 16px;font-weight:900;font-size:14px;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase}
+#parts span.on{background:var(--ink);border-color:var(--ink);color:var(--yel)}
+#subbar{position:absolute;left:40px;right:40px;top:776px;height:100px;background:var(--ink);border-radius:18px;display:flex;align-items:center;padding:0 20px 0 32px;gap:22px;z-index:8}
+#sub{flex:1;color:var(--paper);font-size:29px;font-weight:700;line-height:1.3;margin:0}
+#sub .k{color:var(--yel);font-weight:1000}
+.ctl{display:flex;align-items:center;gap:10px;flex:none}
+.ctl button{height:52px;min-width:52px;border-radius:99px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:900 17px Nunito,system-ui,sans-serif;cursor:pointer;padding:0 16px}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl #next{background:var(--yel);color:var(--ink);border-color:var(--yel);box-shadow:4px 4px 0 var(--paper);padding:0 22px}
+.ctl button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.num{color:var(--line);font-weight:900;font-size:15px;min-width:64px;text-align:center}
+.hint{position:absolute;right:44px;top:880px;font-size:13px;color:var(--ink3);font-weight:700}
+#pausebadge{position:absolute;right:40px;top:737px;background:var(--yel);border:2px solid var(--ink);border-radius:99px;padding:3px 16px;font-weight:1000;font-size:14px;z-index:9;opacity:0}
+#pausebadge.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="eyebrow">SNT · Seconde · Internet · Livret 1</div>
+  <h1>Des paquets et des adresses</h1>
+  <div class="legend"><span class="pill rq">Envoi de PC-01</span><span class="pill rp">Réponse</span><span class="pill ot">Autre poste</span></div>
+
+  <!-- ===== Scène A : un réseau de réseaux ===== -->
+  <div class="scene" id="sceneA">
+    <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+      <g class="lnk" id="l0"><line x1="300" y1="530" x2="358" y2="570"/></g>
+      <g class="lnk" id="l1"><line x1="520" y1="530" x2="640" y2="460"/><circle cx="580" cy="495" r="10"/></g>
+      <g class="lnk" id="l2"><line x1="560" y1="610" x2="660" y2="635"/><circle cx="610" cy="622" r="10"/></g>
+      <g class="lnk" id="l3"><line x1="815" y1="430" x2="875" y2="455"/><circle cx="845" cy="442" r="10"/></g>
+      <g class="lnk" id="l4"><line x1="830" y1="600" x2="930" y2="520"/><circle cx="880" cy="560" r="10"/></g>
+      <g class="lnk" id="l5"><line x1="1070" y1="515" x2="1110" y2="565"/><circle cx="1090" cy="540" r="10"/></g>
+      <g class="lnk" id="l6"><line x1="875" y1="650" x2="1060" y2="625"/><circle cx="968" cy="638" r="10"/></g>
+      <g class="lnk" id="l7"><line x1="1280" y1="600" x2="1335" y2="540"/></g>
+      <g class="net" id="n1"><ellipse cx="460" cy="580" rx="115" ry="58"/><text x="460" y="586">Réseau du lycée</text></g>
+      <g class="net" id="n2"><ellipse cx="700" cy="420" rx="120" ry="58"/><text x="700" y="426">Opérateur A</text></g>
+      <g class="net" id="n3"><ellipse cx="760" cy="645" rx="120" ry="55"/><text x="760" y="651">Opérateur B</text></g>
+      <g class="net" id="n4"><ellipse cx="990" cy="470" rx="120" ry="58"/><text x="990" y="476">Opérateur C</text></g>
+      <g class="net" id="n5"><ellipse cx="1170" cy="615" rx="115" ry="58"/><text x="1170" y="611">Réseau de</text><text x="1170" y="631">l'hébergeur</text></g>
+    </svg>
+    <div id="inetbox"><span>INTERNET · un réseau de réseaux</span></div>
+    <div id="svc"><div class="t">Des services qui utilisent Internet :</div>
+      <span class="pill web">Le Web</span><span class="pill">Le courriel</span><span class="pill">La visio</span><span class="pill">Les jeux en ligne</span><span class="pill">La musique en ligne</span></div>
+    <div class="pc" id="pca" style="left:50px;top:460px"><div class="mon"><div class="scr">Saint-Denis</div></div><div class="foot"></div><h3>Ton ordinateur</h3></div>
+    <div class="rack" style="left:1340px;top:330px"><i></i><i></i><i></i><i></i></div>
+    <div class="slab" style="left:1310px;top:642px"><h3>Un serveur</h3><p>à l'autre bout du monde</p></div>
+  </div>
+
+  <!-- ===== Scène B : le réseau du lycée ===== -->
+  <div class="scene" id="sceneB">
+    <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+      <path class="w" d="M215 470V440H680V410"/>
+      <path class="w" d="M525 470V455H740V410"/>
+      <path class="w" d="M1000 370H1240"/>
+      <path class="w" id="w3" d="M885 500V410"/>
+    </svg>
+    <div class="sw"><b>Switch</b><div class="ports"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div>
+    <div class="pc" id="pc1" style="left:90px;top:470px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>PC-01</h3><p class="ipl" id="ip1">192.168.1.10</p></div>
+    <div class="pc" id="pc2" style="left:400px;top:470px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>PC-02</h3><p class="ipl" id="ip2">192.168.1.20</p></div>
+    <div class="pc" id="pc3" style="left:760px;top:500px"><div class="mon"><div class="scr"></div></div><div class="foot"></div><h3>PC-03</h3><p class="ipl" id="ip3">192.168.2.30</p></div>
+    <div class="rack" id="srv" style="left:1240px;top:300px"><i></i><i></i><i></i><i></i></div>
+    <div class="slab" style="left:1210px;top:612px"><h3>Serveur du lycée</h3><p class="ipl" id="ips">192.168.1.50</p><div class="roles"><span>Web : www.monlycee.fr</span><span>DNS</span></div></div>
+    <div class="bub" id="bub" style="left:1150px;top:206px;width:420px"></div>
+  </div>
+
+  <!-- ===== Cartes ===== -->
+  <div class="card" id="calc"><h2>Découper en paquets</h2>
+    <div class="eq">3 000 000 octets ÷ 1 500 octets par paquet = <b>2 000 paquets</b></div>
+    <div class="chips"><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip dots">…</span><span class="chip">2 000</span></div>
+  </div>
+  <div class="card" id="pkt"><h2>Un paquet, ouvert (représentation simplifiée)</h2>
+    <div class="fr">
+      <div id="c_src">Adresse source<b id="f_src"></b></div>
+      <div id="c_dst">Adresse destination<b id="f_dst"></b></div>
+      <div id="c_num">Numéro<b id="f_num"></b></div>
+      <div id="c_con">Contenu<b id="f_con"></b></div>
+    </div>
+    <div class="brace"><span style="width:630px">en-tête : pour livrer et remettre en ordre</span><span style="flex:1;margin-left:8px">un morceau de la photo</span></div>
+  </div>
+  <div class="card" id="order"><h2>Arrivés au serveur</h2>
+    <div class="chips" id="ochips"></div><p id="ores"></p></div>
+  <div class="card" id="ipc"><h2>Adresse IPv4 : 4 nombres de 0 à 255 (32 bits)</h2>
+    <div class="iprow show" id="maskrow" style="opacity:0"><span class="who">Masque</span><span class="o n">255</span><span class="dot">.</span><span class="o n">255</span><span class="dot">.</span><span class="o n">255</span><span class="dot">.</span><span class="o m">0</span><span id="ipcap">vert : le réseau · jaune : la machine</span></div>
+    <div class="iprow" id="r1"><span class="who">PC-01</span><span class="o n">192</span><span class="dot">.</span><span class="o n">168</span><span class="dot">.</span><span class="o n">1</span><span class="dot">.</span><span class="o m">10</span></div>
+    <div class="iprow" id="r2"><span class="who">PC-02</span><span class="o n">192</span><span class="dot">.</span><span class="o n">168</span><span class="dot">.</span><span class="o n">1</span><span class="dot">.</span><span class="o m">20</span><span class="v ok">même réseau ✓</span></div>
+    <div class="iprow" id="r3"><span class="who">PC-03</span><span class="o n">192</span><span class="dot">.</span><span class="o n">168</span><span class="dot">.</span><span class="o n diff">2</span><span class="dot">.</span><span class="o m">30</span><span class="v ko">autre réseau ✕</span></div>
+  </div>
+  <div class="card" id="need"><h2>Le paquet que PC-01 doit envoyer</h2>
+    <p>source <span class="mono">192.168.1.10</span> → destination <span class="q" id="qdst">? ? ?</span></p></div>
+  <div class="card" id="ann"><h2>Serveur DNS · annuaire</h2>
+    <div class="ln mono" id="annl"><span>www.monlycee.fr</span><span id="annip">192.168.1.50</span></div>
+    <div class="ln more">un nom et une adresse IP par ligne</div></div>
+  <div class="card" id="real"><h2>Sur Internet : relevés réels du 2 décembre 2026 (commande nslookup)</h2>
+    <table>
+      <tr><th>Nom</th><th>Adresse(s) IPv4</th></tr>
+      <tr class="r"><td class="m">www.lasallesaintdenis.com</td><td class="m">87.98.154.146</td></tr>
+      <tr class="r"><td class="m">fr.wikipedia.org</td><td class="m">185.15.58.224 <span style="font-family:Nunito;font-weight:800;color:#4A4840">(alias de dyna.wikimedia.org)</span></td></tr>
+      <tr class="r"><td class="m">www.education.gouv.fr</td><td class="m">141.101.90.104 · .105 · .106 · .107</td></tr>
+      <tr><th>Adresse IPv4</th><th>Nom</th></tr>
+      <tr class="r"><td class="m">8.8.8.8</td><td class="m">dns.google</td></tr>
+      <tr class="r"><td class="m">1.1.1.1</td><td class="m">one.one.one.one</td></tr>
+    </table>
+    <p class="note">Ces adresses peuvent changer. Un nom peut avoir plusieurs adresses : plusieurs serveurs se partagent le travail.</p>
+  </div>
+  <div class="card" id="recap"><h3>À retenir</h3>
+    <p class="rl"><b>Internet</b> est un réseau de réseaux. Le <b>Web</b> est un service qui l'utilise.</p>
+    <p class="rl">Les données voyagent en <b>paquets</b> : des adresses, un numéro, un morceau de contenu.</p>
+    <p class="rl">Une <b>adresse IPv4</b> : 4 nombres de 0 à 255. Masque 255.255.255.0 : les 3 premiers désignent le réseau.</p>
+    <p class="rl">Le <b>DNS</b> est un annuaire : il traduit un nom en adresse IP.</p>
+    <p class="rl">Livret 2 : comment un paquet trouve son <b>chemin</b> d'un réseau à l'autre.</p>
+  </div>
+
+  <div id="packets"></div>
+  <div id="parts"><span>1 · Réseau de réseaux</span><span>2 · Paquets</span><span>3 · Adresse IP</span><span>4 · DNS</span><span>5 · À retenir</span></div>
+  <div id="subbar">
+    <p id="sub" aria-live="polite"></p>
+    <div class="ctl">
+      <button id="restart" title="Recommencer (touche Début)" aria-label="Recommencer">↺</button>
+      <button id="prev" title="Étape précédente (←)" aria-label="Étape précédente">←</button>
+      <button id="pause" title="Pause (P)" aria-label="Pause (P)" disabled>❚❚</button>
+      <span class="num" id="num"></span>
+      <button id="next" title="Étape suivante (→, espace)">Suivant →</button>
+      <button id="fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+    </div>
+  </div>
+  <div class="hint">→ / espace : étape suivante · P : pause · ← : retour · F : plein écran</div>
+  <div id="pausebadge">❚❚ PAUSE · P ou → pour reprendre</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+let scale=1;
+function fit(){scale=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${scale})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- moteur d'étapes (repris des animations « Client / serveur » et « VLAN ») ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fast=RM,running=false,step=0,nav=false,paused=false,frozen=[];
+const pend=new Set();
+const D=ms=>fast?1:ms;
+function startT(o){o.t0=performance.now();o.t=setTimeout(()=>{pend.delete(o);o.r()},o.rem)}
+const wait=ms=>fast?Promise.resolve():new Promise(r=>{const o={r,rem:ms,t:null};pend.add(o);if(!paused)startT(o)});
+function pause(){if(paused||!running)return;paused=true;pend.forEach(o=>{if(o.t!=null){clearTimeout(o.t);o.t=null;o.rem=Math.max(0,o.rem-(performance.now()-o.t0))}});
+ frozen=document.getAnimations().filter(a=>a.playState==='running');frozen.forEach(a=>a.pause());pui()}
+function resume(){if(!paused)return;paused=false;frozen.forEach(a=>a.play());frozen=[];pend.forEach(o=>{if(o.t==null)startT(o)});pui()}
+function pui(){const b=$('#pause');b.textContent=paused?'▶':'❚❚';b.disabled=!running&&!paused;$('#pausebadge').classList.toggle('show',paused)}
+const isCss=a=>(window.CSSAnimation&&a instanceof CSSAnimation)||(window.CSSTransition&&a instanceof CSSTransition);
+function skip(){resume();fast=true;pend.forEach(o=>{clearTimeout(o.t);o.r()});pend.clear();document.getAnimations().forEach(a=>{if(!isCss(a))a.finish()})}
+
+/* ---------- trajets (coordonnées de scène) ---------- */
+const PATH={
+ A:[[175,526],[300,530],[460,580],[580,495],[700,420],[845,442],[990,470],[1090,540],[1170,615],[1308,570],[1460,480]],
+ P1S:[[215,536],[215,440],[680,440],[680,390],[800,370],[1120,370],[1360,450]],
+ P2S:[[525,536],[525,455],[740,455],[740,390],[800,370],[1120,370],[1360,450]],
+ P1X:[[215,536],[215,440]]
+};
+const rev=p=>[...p].reverse();
+function packet(title,tag,cls=''){const p=document.createElement('div');p.className='pk '+cls;p.innerHTML=`<b>${title}</b>${tag?`<span>${tag}</span>`:''}`;$('#packets').append(p);return p}
+async function travel(el,pts,ms){
+ const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const T=L[L.length-1]||1;
+ const kf=pts.map((p,i)=>({transform:`translate(${p[0]}px,${p[1]}px)`,opacity:1,offset:L[i]/T}));
+ const a=el.animate(kf,{duration:D(ms),fill:'forwards',easing:'ease-in-out'});try{await a.finished}catch(e){}
+}
+async function move(title,tag,cls,pts,ms){const p=packet(title,tag,cls);await travel(p,pts,ms);p.remove()}
+function put(el,pt){el.style.opacity=1;el.style.transform=`translate(${pt[0]}px,${pt[1]}px)`}
+function pos(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return[(r.left+r.width/2-s.left)/scale,(r.top+r.height/2-s.top)/scale]}
+async function fly(text,fromEl,toEl,ms,bg){
+ const f=document.createElement('div');f.className='flyer';f.textContent=text;if(bg)f.style.background=bg;$('#packets').append(f);
+ const a=pos(fromEl),b=pos(toEl);
+ const an=f.animate([{transform:`translate(${a[0]}px,${a[1]}px) translate(-50%,-50%)`},{transform:`translate(${b[0]}px,${b[1]}px) translate(-50%,-50%)`}],{duration:D(ms),fill:'forwards',easing:'ease-in-out'});
+ try{await an.finished}catch(e){}f.remove()
+}
+async function typeIn(el,text,ms=60){if(fast){el.textContent=text;return}el.textContent='';for(const c of text){el.textContent+=c;await wait(ms)}}
+function scr(pc,text='',cls=''){const s=$(`#${pc} .scr`);s.textContent=text;s.className='scr '+cls}
+const open=id=>$('#'+id).classList.add('open'), close=(...ids)=>ids.forEach(id=>$('#'+id).classList.remove('open'));
+const hot=(sel,on=true)=>$(sel).classList.toggle('hot',on);
+function bub(text,cls=''){const b=$('#bub');b.textContent=text;b.className='bub'+(text?' show '+cls:'')}
+const B=()=>stage.classList.add('B');
+const showAll=sel=>$$(sel).forEach(e=>e.classList.add('show'));
+function sceneB(){B();$$('.net,.lnk').forEach(e=>e.classList.add('show'))}
+
+function reset(){
+ document.getAnimations().forEach(a=>{if(!isCss(a))a.cancel()});
+ pend.forEach(o=>clearTimeout(o.t));pend.clear();paused=false;frozen=[];
+ $('#packets').innerHTML='';stage.classList.remove('B','pc3');
+ $$('.net,.lnk,#inetbox,#svc .t,#svc .pill,.chip,.iprow,.v,.rl,#real tr.r').forEach(e=>e.classList.remove('show'));
+ $$('.card').forEach(c=>c.classList.remove('open'));$('#ipc').classList.remove('mask');$('#maskrow').style.opacity=0;
+ $$('.hot').forEach(e=>e.classList.remove('hot'));$('#srv').classList.remove('busy');
+ scr('pca','Saint-Denis');scr('pc1');scr('pc2');scr('pc3');bub('');
+ ['f_src','f_dst','f_num','f_con'].forEach(id=>$('#'+id).textContent='');
+ $('#ochips').innerHTML='';$('#ores').textContent='';
+ $('#qdst').textContent='? ? ?';$('#qdst').classList.remove('ok');$('#annl').classList.remove('hl');
+}
+
+/* ---------- étapes ---------- */
+const STEPS=[
+{p:0,sub:"Ton ordinateur veut joindre un serveur [à l'autre bout du monde]. Qu'y a-t-il entre les deux ?",run:async()=>{}},
+{p:0,sub:"Des [réseaux] qui appartiennent à des propriétaires différents, reliés entre eux par des routeurs.",run:async()=>{
+ for(const n of ['n1','n2','n3','n4','n5']){$('#'+n).classList.add('show');await wait(380)}
+ for(const l of ['l0','l1','l2','l3','l4','l5','l6','l7']){$('#'+l).classList.add('show');await wait(160)}}},
+{p:0,sub:"Les données passent [de réseau en réseau], sans chef central : c'est Internet, un réseau de réseaux.",run:async()=>{
+ showAll('.net');showAll('.lnk');scr('pca','Je demande\nune photo','ask');
+ await move('Demande','','',PATH.A,3600);$('#inetbox').classList.add('show');
+ await move('Photo','','rep',rev(PATH.A),3000);scr('pca','Photo reçue ✓','ans')}},
+{p:0,sub:"Le Web n'est qu'[un service] parmi d'autres qui utilisent Internet.",run:async()=>{
+ showAll('.net');showAll('.lnk');$('#inetbox').classList.add('show');scr('pca','Saint-Denis');
+ $('#svc .t').classList.add('show');for(const p of $$('#svc .pill')){p.classList.add('show');await wait(300)}}},
+{p:1,sub:"Au lycée, PC-01 veut envoyer [photo.jpg (3 Mo)] au serveur. Le câble est partagé avec PC-02.",run:async()=>{
+ sceneB();await wait(500);scr('pc1','photo.jpg\n3 Mo','ask');scr('pc2','Je veux aussi\nenvoyer','no')}},
+{p:1,sub:"D'un seul bloc ? Le câble serait [occupé] pendant tout l'envoi : PC-02 devrait attendre.",run:async()=>{
+ sceneB();scr('pc1','photo.jpg\n3 Mo','ask');
+ const w=packet('PC-02','attend…','oth');put(w,[625,455]);scr('pc2','J\'attends…','no');
+ await move('photo.jpg','3 Mo d\'un seul bloc','big',PATH.P1S,5200);$('#srv').classList.add('busy');await wait(600);$('#srv').classList.remove('busy');
+ w.remove();scr('pc2','Enfin mon tour…','no')}},
+{p:1,sub:"Et si [un seul octet] est abîmé en route ? Il faut [tout renvoyer] : 3 Mo de plus.",run:async()=>{
+ sceneB();scr('pc1','photo.jpg\n3 Mo','ask');scr('pc2');
+ await move('photo.jpg','1 octet abîmé ✕','big bad',PATH.P1S,3000);
+ bub('Fichier abîmé :\ntout renvoyer (3 Mo) !','bad');scr('pc1','Tout\nrecommencer ?','bad')}},
+{p:1,sub:"Solution : [découper en paquets]. 3 000 000 octets ÷ 1 500 = [2 000 paquets].",run:async()=>{
+ sceneB();bub('');scr('pc1','photo.jpg\n→ paquets','ask');open('calc');await wait(500);
+ for(const c of $$('#calc .chip')){c.classList.add('show');await wait(260)}}},
+{p:1,sub:"Chaque paquet porte [des adresses] et [un numéro], en plus d'un morceau de contenu.",run:async()=>{
+ sceneB();close('calc');scr('pc1','photo.jpg\n→ paquets','ask');open('pkt');await wait(500);
+ hot('#ip1');await fly('192.168.1.10',$('#ip1'),$('#f_src'),1200,'var(--b1)');$('#f_src').textContent='192.168.1.10';hot('#ip1',false);
+ hot('#ips');await fly('192.168.1.50',$('#ips'),$('#f_dst'),1200,'var(--b1)');$('#f_dst').textContent='192.168.1.50';hot('#ips',false);
+ await fly('n° 1 sur 2 000',$('#pc1 .scr'),$('#f_num'),1000,'var(--b1)');$('#f_num').textContent='1 / 2 000';
+ await fly('morceau 1 de photo.jpg',$('#pc1 .scr'),$('#f_con'),1100,'var(--g1)');$('#f_con').textContent='morceau 1 de photo.jpg'}},
+{p:1,sub:"PC-01 et PC-02 [se partagent le câble] : leurs paquets passent chacun à leur tour.",run:async()=>{
+ sceneB();close('calc','pkt');scr('pc1','J\'envoie…','ask');scr('pc2','J\'envoie…','no');
+ const go=(t,ms)=>wait(t).then(()=>ms());
+ await Promise.all([
+  go(0,()=>move('Paquet 1','PC-01 → serveur','',PATH.P1S,2600)),
+  go(650,()=>move('PC-02','→ serveur','oth',PATH.P2S,2600)),
+  go(1300,()=>move('Paquet 2','PC-01 → serveur','',PATH.P1S,2600)),
+  go(1950,()=>move('PC-02','→ serveur','oth',PATH.P2S,2600)),
+  go(2600,()=>move('Paquet 3','PC-01 → serveur','',PATH.P1S,2600))]);
+ scr('pc2','Envoyé ✓','no')}},
+{p:1,sub:"Grâce au [numéro], le serveur range chaque morceau à sa place et reconstitue la photo.",run:async()=>{
+ sceneB();close('calc','pkt');scr('pc1','J\'envoie…','ask');scr('pc2','Envoyé ✓','no');open('order');
+ const oc=$('#ochips');oc.innerHTML=['1','2','3','4','…','2 000'].map(t=>`<span class="chip${t==='…'?' dots':''}">${t}</span>`).join('');
+ for(const c of $$('#ochips .chip')){c.classList.add('show');await wait(300)}
+ $('#ores').textContent='photo.jpg reconstituée ✓';scr('pc1','photo.jpg\nenvoyée ✓','ans')}},
+{p:2,sub:"Pour livrer un paquet, il faut [désigner la bonne machine] : c'est son adresse IP.",run:async()=>{
+ sceneB();close('order');scr('pc1');scr('pc2');open('ipc');$('#r1').classList.add('show');hot('#ip1')}},
+{p:2,sub:"Avec le masque 255.255.255.0 : [les 3 premiers nombres désignent le réseau], le dernier la machine.",run:async()=>{
+ sceneB();close('order');open('ipc');$('#r1').classList.add('show');hot('#ip1',false);
+ $('#maskrow').style.opacity=1;await wait(500);$('#ipc').classList.add('mask')}},
+{p:2,sub:"PC-02 a les mêmes 3 premiers nombres : [même réseau]. PC-01 peut le joindre directement.",run:async()=>{
+ sceneB();open('ipc');$('#maskrow').style.opacity=1;$('#ipc').classList.add('mask');$('#r1').classList.add('show');
+ hot('#ip2');$('#r2').classList.add('show');await wait(500);$('#r2 .v').classList.add('show');
+ scr('pc1','ping\n192.168.1.20','ask');
+ await move('ping','vers 192.168.1.20','',[PATH.P1S[0],...PATH.P1S.slice(1,5),...rev(PATH.P2S).slice(2)],2400);
+ scr('pc2','Reçu ✓','ans');hot('#ip2',false)}},
+{p:2,sub:"PC-03 arrive avec 192.168.2.30 : [autre réseau]. Seul, PC-01 ne sait pas l'atteindre.",run:async()=>{
+ sceneB();open('ipc');$('#maskrow').style.opacity=1;$('#ipc').classList.add('mask');showAll('#r1,#r2,#r2 .v');scr('pc2');
+ stage.classList.add('pc3');await wait(500);hot('#ip3');$('#r3').classList.add('show');await wait(500);$('#r3 .v').classList.add('show');hot('#ip3',false);
+ scr('pc1','ping\n192.168.2.30','ask');await wait(900);
+ const p=packet('ping','vers 192.168.2.30','');await travel(p,PATH.P1X,900);p.remove();
+ scr('pc1','Échec ✕\nautre réseau','bad');scr('pc3','Rien reçu','no')}},
+{p:3,sub:"On tape [www.monlycee.fr]… mais un paquet a besoin d'une [adresse IP] de destination.",run:async()=>{
+ sceneB();stage.classList.add('pc3');close('ipc');scr('pc3');
+ const s=$('#pc1 .scr');s.className='scr url';await typeIn(s,'www.monlycee.fr');open('need')}},
+{p:3,sub:"PC-01 demande à son [serveur DNS] : « Quelle est l'adresse de www.monlycee.fr ? »",run:async()=>{
+ sceneB();stage.classList.add('pc3');scr('pc1','www.monlycee.fr','url');open('need');
+ await move('DNS : adresse de','www.monlycee.fr ?','wide',PATH.P1S,2600);
+ open('ann');await wait(600);$('#annl').classList.add('hl')}},
+{p:3,sub:"Le DNS répond [192.168.1.50]. PC-01 peut enfin envoyer sa demande de page.",run:async()=>{
+ sceneB();stage.classList.add('pc3');scr('pc1','www.monlycee.fr','url');open('need');open('ann');$('#annl').classList.add('hl');
+ await move('DNS : réponse','www.monlycee.fr = 192.168.1.50','wide rep',rev(PATH.P1S),2600);
+ await fly('192.168.1.50',$('#annip'),$('#qdst'),1300,'var(--blue)');$('#qdst').textContent='192.168.1.50';$('#qdst').classList.add('ok');
+ await move('Demande de la page','vers 192.168.1.50','wide',PATH.P1S,2400);
+ await move('La page','','rep',rev(PATH.P1S),2200);scr('pc1','Bienvenue sur\nwww.monlycee.fr','ans')}},
+{p:3,sub:"Sur Internet, même principe avec [de nombreux serveurs DNS] répartis dans le monde. De vrais exemples :",run:async()=>{
+ sceneB();stage.classList.add('pc3');close('need','ann');open('real');await wait(400);
+ for(const r of $$('#real tr.r')){r.classList.add('show');await wait(450)}}},
+{p:4,sub:"À retenir : des [paquets], des [adresses IP], et le [DNS] pour passer du nom à l'adresse.",run:async()=>{
+ sceneB();stage.classList.add('pc3');close('need','ann','real');open('recap');await wait(400);
+ for(const r of $$('.rl')){r.classList.add('show');await wait(450)}}}
+];
+const N=STEPS.length;
+const K=s=>s.replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>');
+function ui(){$('#num').textContent=`${step} / ${N-1}`;$('#prev').disabled=step===0;$('#next').disabled=step===N-1;$('#next').textContent=step===0?'Commencer →':'Suivant →';
+ $$('#parts span').forEach((s,i)=>s.classList.toggle('on',i===STEPS[step].p))}
+function setSub(i){$('#sub').innerHTML=K(STEPS[i].sub)}
+async function play(i){running=true;fast=RM;setSub(i);ui();pui();try{await STEPS[i].run()}catch(e){console.error(e)}running=false;fast=RM;pui()}
+async function next(){if(paused){resume();return}if(nav)return;if(running){skip();return}if(step>=N-1)return;step++;await play(step)}
+async function goto(n){
+ if(nav)return;nav=true;
+ resume();if(running){skip();while(running)await new Promise(r=>setTimeout(r,20))}
+ stage.classList.add('instant');fast=true;reset();running=true;
+ for(let i=1;i<=n;i++){try{await STEPS[i].run()}catch(e){console.error(e)}}
+ running=false;step=n;setSub(n);fast=RM;ui();pui();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('instant')));nav=false;
+}
+const prev=()=>{if(step>0)goto(step-1)};
+const on=(id,f)=>$(id).addEventListener('click',e=>{e.stopPropagation();f()});
+on('#next',next);on('#prev',prev);on('#pause',()=>paused?resume():pause());on('#restart',()=>goto(0));
+function full(){const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen?.().catch(()=>{})}
+on('#fs',full);
+stage.addEventListener('click',e=>{if(!e.target.closest('button'))next()});
+addEventListener('keydown',e=>{
+ const k=e.key;
+ if(e.target.closest?.('button')&&(k===' '||k==='Enter'))return;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home'){e.preventDefault();goto(0)}
+ else if(k==='f'||k==='F')full();
+ else if(k==='p'||k==='P'||k==='MediaPlayPause'){e.preventDefault();paused?resume():pause()}
+});
+reset();setSub(0);ui();
+window.__goto=goto;window.__state=()=>({step,running,N});
+}
+</script>
+</body>
+</html>
