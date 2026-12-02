@@ -154,9 +154,10 @@ Relis l'activité 1.3 du livret 1 : le ping vers \texttt{192.168.2.30} échoue. 
 \sect{5. Le routeur : relier deux réseaux}
 PC-01 (\texttt{192.168.1.10}) ne peut pas joindre PC-03 (\texttt{192.168.2.30}) sans intermédiaire. Un \textbf{routeur} relie les deux réseaux : il possède un port et une adresse IP dans chacun.
 La \textbf{passerelle} d'un PC est l'adresse du routeur dans son réseau. Le PC lui confie les paquets destinés à un autre réseau.
+\motsproposes{routeur • passerelle • port}
+Un \trou{routeur} possède un \trou{port} dans chaque réseau ; son adresse dans le réseau du PC est sa \trou{passerelle}.
 \Needspace{13\baselineskip}
 \begin{docbox}{Document 4 — Deux réseaux reliés par un routeur}
-\raggedright
 \centering
 \begin{tikzpicture}[font=\footnotesize, x=0.94cm, every node/.style={align=center}]
 \node[draw] (s1) at (3.4,0) {Switch 1};
@@ -175,7 +176,7 @@ La \textbf{passerelle} d'un PC est l'adresse du routeur dans son réseau. Le PC 
 \activite{Activité 2.1 — Construire et tester dans le simulateur}
 Ouvre « Simulation réseaux » de l'académie de Bordeaux, version 4.1 :\par
 {\small\ttfamily https://app-techno-bordeaux.vercel.app/\allowbreak simulation\_reseaux\_academie\_bordeaux.html}\par
-Toutes les commandes se tapent dans le \textbf{terminal simulé de la page}.
+Toutes les commandes se tapent dans le \textbf{terminal simulé de la page}. La commande \texttt{tracert} affiche la liste des routeurs traversés jusqu'à la destination.
 \begin{enumerate}[leftmargin=*,nosep]
 \item Dans « 1 Construire », ajoute quatre PC, deux switches et un routeur. Avec l'outil « Câble », relie les équipements comme au Document 4.
 \item Clique sur chaque PC, coche « Je la choisis » et saisis son adresse, son masque et sa passerelle, comme dans le document.
@@ -186,7 +187,7 @@ Toutes les commandes se tapent dans le \textbf{terminal simulé de la page}.
 a) Quelle adresse de routeur apparaît dans l'itinéraire ?
 \reponse{1}{192.168.1.1.}
 b) Compare le \texttt{TTL=} de \texttt{ping 192.168.1.20} avec celui du ping vers PC-03. Pourquoi diffèrent-ils ?
-\reponse{1}{128 vers PC-02 et 127 vers PC-03 : le routeur a retiré 1.}
+\reponse{2}{128 vers PC-02 et 127 vers PC-03 : le routeur a retiré 1.}
 \Needspace{5\baselineskip}
 c) Facultatif : dans « Échanges », à qui PC-01 demande-t-il l'adresse MAC pour joindre PC-03 ?
 \reponse{1}{À sa passerelle, 192.168.1.1.}
@@ -220,7 +221,12 @@ R1 & par R2 \\\hline R2 & par R4 \\\hline R3 & par R5 \\\hline R4 & par R6 \\\hl
 \end{minipage}
 \end{docbox}
 \activite{Activité 2.2 — Suivre un paquet sur papier}
-Pour suivre un paquet : 1. Lis la ligne du routeur actuel. 2. Passe au voisin indiqué. 3. Recommence jusqu'au serveur.\par
+Pour suivre un paquet :
+\begin{enumerate}[leftmargin=*,nosep]
+\item Lis la ligne du routeur actuel.
+\item Passe au voisin indiqué.
+\item Recommence jusqu'au serveur.
+\end{enumerate}
 a) Quel chemin suit un paquet de R1 au serveur ? Combien de routeurs traverse-t-il ?
 \reponse{2}{R1 → R2 → R4 → R6 : 4 routeurs.}
 Le paquet part avec un \textbf{TTL} de 64. Chaque routeur enlève 1 à ce compteur.\par
@@ -229,26 +235,32 @@ b) Quel est le TTL après R6 ?
 c) La liaison R2–R4 tombe en panne. R2 prévient ses voisins ; R1 apprend de R3 que celui-ci joint le serveur par R5. Par qui R1 passe-t-il désormais ? Quel est le nouveau chemin ?
 \reponse{2}{R1 passe par R3 : R1 → R3 → R5 → R6.}
 d) Une erreur fait envoyer R3 vers R4 et R4 vers R3. R1 envoie le paquet à R3. Son TTL initial est 5. Chaque routeur enlève 1 ; à 0, il détruit le paquet. Où est-il détruit ? Pourquoi cette règle est-elle utile ?
-\reponse{2}{R1 (4) → R3 (3) → R4 (2) → R3 (1) → R4 (0) : R4 le détruit au cinquième passage. Sans TTL, il tournerait sans fin et encombrerait le réseau.}
+\reponse{2}{R1 (4) → R3 (3) → R4 (2) → R3 (1) → R4 (0) : détruit par R4, au 5e routeur traversé. Sans TTL, il tournerait sans fin et encombrerait le réseau.}
 \ensei{Jouer la scène en classe : un élève représente un routeur, une fiche représente un paquet et porte son TTL.}
 \aretenir{Chaque routeur transmet le paquet de proche en proche. Le TTL limite son trajet : à 0, le paquet est détruit.}
 \sect{7. TCP : ne rien perdre}
 IP achemine les paquets « au mieux » : une panne ou un TTL à 0 peut en faire perdre. Des paquets peuvent aussi emprunter des chemins différents et arriver en désordre. Pour un fichier, il ne doit rien manquer.
-Dans les ordinateurs émetteur et destinataire, \textbf{TCP} numérote les données, confirme leur réception, les remet dans l'ordre et redemande les morceaux manquants. C'est le rôle du numéro simplifié du Document 2 du livret 1 ; les routeurs n'effectuent pas ce travail TCP.
+Dans les ordinateurs émetteur et destinataire, \textbf{TCP} numérote les données, confirme leur réception, les remet dans l'ordre et redemande les morceaux manquants. C'est à cela que sert le numéro vu au livret 1 (Document 2). Les routeurs, eux, ne s'en occupent pas.
+\motsproposes{ordre • redemande • numéros}
+TCP utilise les \trou[2cm]{numéros} pour remettre les données dans l'\trou[2cm]{ordre} et \trou[2cm]{redemande} les morceaux manquants.
 \Needspace{7\baselineskip}
 \begin{docbox}{Document 6 — Paquets reçus dans le désordre}
 \raggedright
-Message découpé en six paquets. Reçus : \fbox{3 EST} \quad \fbox{1 LE} \quad \fbox{6 JEUDI} \quad \fbox{2 CONTRÔLE} \quad \fbox{5 À}. Le paquet 4 manque.
+Message découpé en six paquets. Reçus :\par
+\begin{center}
+\fbox{3 EST} \quad \fbox{1 LE} \quad \fbox{6 JEUDI} \quad \fbox{2 CONTRÔLE} \quad \fbox{5 À}
+\end{center}
+Le paquet 4 manque.
 \end{docbox}
 \activite{Activité 2.3 — Retrouver le message}
 a) Remets les paquets reçus dans l'ordre de leurs numéros.
-\reponse{3}{1 LE, 2 CONTRÔLE, 3 EST, 5 À, 6 JEUDI.}
+\reponse{1}{1 LE, 2 CONTRÔLE, 3 EST, 5 À, 6 JEUDI.}
 b) Lis le message sans le paquet manquant. Que remarques-tu ?
-\reponse{3}{« LE CONTRÔLE EST À JEUDI » : le sens change.}
+\reponse{2}{« LE CONTRÔLE EST À JEUDI » : le sens change.}
 c) Quel paquet TCP redemande-t-il ?
 \reponse{2}{Le n° 4 : DÉCALÉ. Le message complet est « LE CONTRÔLE EST DÉCALÉ À JEUDI ».}
 \aretenir{IP adresse et achemine chaque paquet sans garantie de livraison. TCP confirme, remet dans l'ordre et redemande les données manquantes. HTTP et HTTPS (Web), ainsi que NTP (mise à l'heure), s'appuient sur les protocoles d'Internet.}
-\Needspace{35\baselineskip}
+\Needspace{8\baselineskip}
 \sect{8. Fiable, mais pas forcément rapide}
 Redemander un paquet prend du temps. Ni Internet ni TCP ne garantissent le moment de son arrivée. Dans un appel vidéo, une image arrivée trop tard ne sert plus : mieux vaut la sauter que bloquer la suite.
 \activite{Activité 2.4 — Choisir selon l'usage}
@@ -261,7 +273,7 @@ Jeu en ligne & \case & \case\ \rep{✓} \\\hline
 Courriel avec pièce jointe & \case\ \rep{✓} & \case \\\hline
 \end{tabularx}\par
 Pourquoi redemander une image perdue n'a-t-il pas de sens dans un appel vidéo ?
-\reponse{5}{Elle arriverait trop tard : il faut garder le fil du temps.}
+\reponse{2}{Elle arriverait trop tard : il faut garder le fil du temps.}
 \ensei{Les choix indiquent la priorité de l'usage ; rapidité et intégrité peuvent aussi compter ensemble. Ne pas déduire le protocole employé par un appel vidéo.}
 \aretenir{Une transmission fiable peut prendre du temps. Pour une vidéo en direct, respecter le temps peut compter davantage qu'une image isolée.}
 \end{document}
