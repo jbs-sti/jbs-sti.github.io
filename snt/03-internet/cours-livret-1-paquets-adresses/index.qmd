@@ -1,0 +1,58 @@
+---
+title: "Livret 1 : des paquets et des adresses"
+description: "Comprendre pourquoi Internet découpe les données en paquets, comment une machine est désignée par son adresse IP et comment le DNS traduit un nom en adresse."
+type: cours
+domaine: snt
+chapitre: "03 — Internet"
+categories: [cours, snt]
+mots-cles: [Internet, paquet, adresse IP, IPv4, masque, DNS, nom de domaine, simulateur]
+objectifs:
+  - "Distinguer Internet du Web."
+  - "Expliquer pourquoi les données circulent en paquets et ce que contient un paquet."
+  - "Lire une adresse IPv4 et reconnaître si deux machines sont dans le même réseau."
+  - "Retrouver une adresse IP à partir d'un nom de domaine, et inversement, sur des exemples réels."
+prerequis:
+  - "Thématique Le Web : client, serveur et URL."
+duree: "1 h 30"
+order: 15
+date-modified: 2026-12-02
+draft: true
+lang: fr
+formation: "SNT"
+number-sections: false
+resources:
+  - fichiers/animation-paquets-adresses.html
+  - fichiers/Nunito-VF.ttf
+  - fichiers/OFL-Nunito.txt
+---
+
+## Document
+
+Le livret élève de la séance est à télécharger en PDF :
+
+**[Télécharger le document (PDF)](fichiers/livret-1-paquets-adresses.pdf)**
+
+## Présentation animée
+
+La présentation de la séance, à projeter : un clic par étape.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/animation-paquets-adresses.html" title="Animation : des paquets et des adresses"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir l'animation en grand](fichiers/animation-paquets-adresses.html){target="_blank"}
+
+Cliquez dans l'animation pour avancer. Au clavier : flèche droite (suite),
+flèche gauche (retour), `P` (pause), `F` (plein écran).
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+**Animation en ligne :** <https://jbs-sti.github.io/snt/03-internet/cours-livret-1-paquets-adresses/fichiers/animation-paquets-adresses.html>. Le livret en PDF reprend toutes ses notions.
+
+:::

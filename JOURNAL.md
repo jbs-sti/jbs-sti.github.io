@@ -33,6 +33,13 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   résoudre par fusion de `main` dans la branche). Tous en brouillon.
   **À faire** : livret 3 (sections à partir de 9, documents à partir de 7,
   activités 3.x). `fiche-adressage-ip` reste en brouillon, telle quelle.
+  l'animation ; une branche et une PR par livret. Livret 1 : branche
+  `cours/snt-internet-livret-1`, PR ouverte, brouillon. **À faire** : livrets
+  2 et 3. Pour le livret 2 : dans le simulateur, un routeur ne connaît que ses
+  réseaux directs et une passerelle (pas de reroutage automatique : le faire
+  en débranché) ; TTL 64, « TTL expiré lors du transit » possible avec deux
+  passerelles qui se renvoient le paquet. `fiche-adressage-ip` reste en
+  brouillon, telle quelle (demande de l'enseignant).
 
 - BTS CIEL 1, réseaux (demande du 2026-12-02, branche
   `infra/bts1-reorganisation`, PR ouverte) : HTTP passe en chapitre 05, TCP
@@ -428,6 +435,25 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   personnel exposerait l'adresse de la box de l'enseignant.
 - Vérification : `verifier_sources.py` 0 erreur ; rendu Quarto avec
   `-M draft:false` : page, PDF, livret et animation présents dans `_site`.
+### 2026-12-02 — cours/snt-internet-livret-1
+
+- Demande de l'enseignant : préparer le cours Internet de SNT « sur le même
+  modèle que le cours sur le Web », après lecture du programme officiel
+  (BO spécial n° 1 du 22 janvier 2019) et validation du plan.
+- `snt/03-internet/cours-livret-1-paquets-adresses` (brouillon, order 15) :
+  livret élève LaTeX de 4 pages écrit par Codex (style du livret 3 du Web),
+  13 constats signalés une fois, tous traités ; corrigé professeur compilé
+  dans `.review/snt-internet-1/` (non versionné). Document 3 : relevés DNS
+  réels faits le 2026-12-02 (`nslookup`).
+- Animation `animation-paquets-adresses.html` (20 étapes, Nunito locale) :
+  réseau de réseaux, paquets (3 Mo → 2 000 paquets), adresse IPv4 et masque,
+  DNS local puis exemples réels. Jouée dans Chromium sans écran : aucune
+  erreur, pause et retour OK.
+- Vérification : `verifier_sources.py` 0 erreur ; rendu Quarto avec
+  `-M draft:false` : page HTML, PDF de la page, livret et animation présents
+  dans `_site`.
+- Signalé : la page du simulateur charge Vercel Insights (mesure d'audience) ;
+  le site ne fait que la lier.
 
 ### 2026-12-01 — cours/snt-web-revision-publier
 
