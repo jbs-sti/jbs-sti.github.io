@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=18mm,top=22mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\usepackage{amssymb,pifont}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,colortbl,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,shadows,arrows.meta,fit,backgrounds,decorations.pathreplacing}
+\usepackage[edges]{forest}
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Version élève / professeur -------------------------------
+\newif\ifprof
+\ifdefined\PROF \proftrue \fi
+
+% ---------- Couleurs -------------------------------------------------
+\definecolor{navy}{HTML}{1F3864}
+\definecolor{bleuclair}{HTML}{DCE6F2}
+\definecolor{jaune}{HTML}{FFF6D5}
+\definecolor{jauneb}{HTML}{E3B31C}
+\definecolor{orangeT}{HTML}{C98A00}
+\definecolor{gris}{HTML}{EFEFEF}
+\definecolor{grisb}{HTML}{9A9A9A}
+\definecolor{vert}{HTML}{3A8A2E}
+\definecolor{corr}{HTML}{C00000}
+\definecolor{urlproto}{HTML}{D0312D}
+\definecolor{urldom}{HTML}{2E5FB8}
+\definecolor{urlchem}{HTML}{3A8A2E}
+\definecolor{urlparam}{HTML}{D9822B}
+\definecolor{dossier}{HTML}{F4B183}
+\definecolor{fichier}{HTML}{C5E0B4}
+\definecolor{fondpage}{HTML}{F5F5F5}\definecolor{cssnavy}{HTML}{000080}
+\definecolor{lienvert}{HTML}{008000}
+
+% ---------- Mise en page ---------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small SNT — Seconde — Thématique : Internet — livret 1\ifprof\ — \textcolor{corr}{\textbf{CORRIGÉ PROFESSEUR}}\fi}
+\fancyhead[R]{\small page \thepage/\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlist{itemsep=1pt,topsep=2pt}
+
+% ---------- Titres de section (numérotation manuelle, globale aux 4 livrets)
+\newcommand{\sect}[1]{%
+  \par\addvspace{10pt}%
+  {\color{navy}\Large\bfseries #1\par}\vspace{3pt}%
+  {\color{navy}\hrule height 0.6pt}\vspace{6pt}}
+\newcommand{\soussect}[1]{\par\addvspace{6pt}{\color{navy}\large\bfseries #1\par}\vspace{3pt}}
+
+% ---------- Trous et réponses ----------------------------------------
+\newcommand{\trou}[2][3cm]{\ifprof\textcolor{corr}{\underline{\textbf{\,#2\,}}}\else\underline{\hspace{#1}}\fi}
+\newcommand{\rep}[1]{\ifprof\textcolor{corr}{#1}\fi}
+\newcommand{\repcell}[2]{\ifprof\textcolor{corr}{#2}\else\rule{0pt}{#1}\fi}
+\newcommand{\lignes}[1]{\par\foreach \i in {1,...,#1}{\vspace{8.5mm}\hrule height 0.3pt}\vspace{2mm}}
+\newcommand{\reponse}[2]{\ifprof\par{\raggedright\textcolor{corr}{#2}\par}\else\lignes{#1}\fi}
+
+% ---------- Encadrés -------------------------------------------------
+\newtcolorbox{mots}{enhanced,colback=jaune,colframe=jauneb,boxrule=0.5pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newcommand{\motsproposes}[1]{\begin{mots}\small\textcolor{orangeT}{$\blacksquare$ \textbf{Mots proposés :}} \textit{#1}\end{mots}}
+
+\newtcolorbox{retenir}{enhanced,colback=gris,colframe=grisb,boxrule=0.5pt,arc=2pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt}
+\newcommand{\aretenir}[1]{\begin{retenir}\raggedright\textbf{À retenir :} #1\end{retenir}}
+
+\newcommand{\activite}[1]{%
+  \Needspace{6\baselineskip}%
+  \begin{tcolorbox}[enhanced,colback=bleuclair,colframe=navy!70,boxrule=0.5pt,arc=3pt,
+    left=6pt,top=3pt,bottom=3pt,before skip=10pt,after skip=6pt]
+  \textcolor{navy}{$\blacktriangleright$ \textbf{#1}}\end{tcolorbox}}
+
+\newcommand{\seance}[1]{%
+  \par\addvspace{6pt}\noindent\colorbox{navy}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}#1}}\par\vspace{4pt}}
+
+% Document (même aspect que les documents TikZ du livret 1 : cadre gris, ombre)
+\newtcolorbox{docbox}[2][]{enhanced,#1,colback=white,colframe=grisb,boxrule=0.4pt,sharp corners,
+  drop shadow={opacity=0.35},left=5pt,right=5pt,top=4pt,bottom=4pt,before skip=8pt,after skip=8pt,
+  fontupper=\small,before upper={\textbf{#2}\par\smallskip}}
+
+% Note enseignant (version professeur seulement)
+\newcommand{\ensei}[1]{\ifprof\begin{tcolorbox}[enhanced,colback=gris,colframe=corr!60,boxrule=0.5pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt,fontupper=\small]
+  \textcolor{corr}{\textbf{Note enseignant.}} #1\end{tcolorbox}\fi}
+
+% Repère « ce que tu dois voir » des étapes sur ordinateur
+\newcommand{\voir}[1]{\par{\small\textcolor{vert}{\ding{51}~\textbf{Ce que tu dois voir :}} #1}\par}
+
+% ---------- Tableaux -------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\entete}{\rowcolor{navy}}
+\newcommand{\hd}[1]{\textcolor{white}{\textbf{#1}}}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- Numéro cerclé, cases ---------------------------------------
+\newcommand{\numc}[1]{{\large\ding{\numexpr171+#1\relax}}}
+\newcommand{\numcs}[1]{{\ding{\numexpr171+#1\relax}}}
+\newcommand{\case}{$\square$}
+
+% ---------- Code : verbatim numéroté ------------------------------------
+\fvset{fontsize=\footnotesize,numbers=left,numbersep=4pt,xleftmargin=12pt}
+\renewcommand{\theFancyVerbLine}{\textcolor{grisb}{\tiny\arabic{FancyVerbLine}}}
+
+% ---------- Fenêtre de navigateur stylisée (TikZ) ------------------------
+% \navigateur{largeur}{adresse}{onglet}{contenu}
+\newcommand{\navigateur}[4]{%
+  \begin{tikzpicture}
+    \node[draw=grisb, fill=fondpage, text width=#1, inner sep=6pt, anchor=north west,
+          align=left, font=\footnotesize] (corps) at (0,0) {#4};
+    \fill[gris] ($(corps.north west)+(0,0.95)$) rectangle (corps.north east);
+    \draw[grisb] ($(corps.north west)+(0,0.95)$) rectangle (corps.south east);
+    \draw[grisb, fill=white] ($(corps.north west)+(0.12,0.12)$) rectangle ($(corps.north east)+(-0.12,0.45)$);
+    \node[font=\tiny\ttfamily, anchor=west, text=black!70] at ($(corps.north west)+(0.18,0.285)$) {#2};
+    \draw[grisb, fill=fondpage, rounded corners=1.5pt] ($(corps.north west)+(0.12,0.52)$) rectangle ++(3.2,0.36);
+    \node[font=\tiny, anchor=west] at ($(corps.north west)+(0.18,0.70)$) {#3};
+  \end{tikzpicture}}
+
+% =====================================================================
+% ---------- Cadre de dessin (version élève seulement) et frise -------------
+\newcommand{\cadre}[1]{\par\vspace{1mm}\noindent\framebox[\linewidth]{\rule{0pt}{#1}}\par\vspace{1mm}}
+\definecolor{frise}{HTML}{8A97B3}
+
+
+\begin{document}
+\begin{center}
+{\small SCIENCES NUMÉRIQUES ET TECHNOLOGIE — SECONDE}\\[2pt]
+{\color{navy}\LARGE\bfseries Thématique : INTERNET}\\[2pt]
+{\color{navy}\large Livret 1 — séance 1\ifprof\ — \textcolor{corr}{version professeur}\fi}
+\end{center}
+\noindent\begin{tabularx}{\linewidth}{|Y|Y|Y|Y|}\hline
+\textbf{Nom :} & \textbf{Prénom :} & \textbf{Classe :} & \textbf{Date :}\\\hline
+\end{tabularx}
+Ce document se remplit en classe, puis en autonomie pour les activités.
+Tu vas découvrir comment les données circulent et comment les machines se trouvent.
+\seance{\textbf{SÉANCE 1 (1 h 30)} — Des paquets et des adresses \hfill \textbf{En salle informatique}}
+\begin{tcolorbox}[enhanced,colback=white,colframe=navy!60,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=4pt,bottom=4pt,title={\textbf{Avant de commencer}},coltitle=navy,colbacktitle=bleuclair,fonttitle=\normalsize]
+Relis l'encadré « Web et Internet, ce n'est pas la même chose » du livret 1 du Web.
+\end{tcolorbox}
+\ensei{Minutage indicatif : section 1, 10 min ; section 2, 15 min ; section 3, 30 min ; section 4, 35 min. Prévoir un accès au simulateur et accompagner la construction du réseau.}
+\sect{1. Internet, un réseau de réseaux}
+Comment relier des machines différentes dans le monde entier sans chef central ?
+Par exemple, ton ordinateur peut joindre un serveur situé dans un autre pays.
+Des réseaux reliés entre eux rendent cet échange possible.
+\motsproposes{Internet • Web • réseaux • service}
+\trou[2.2cm]{Internet} relie des \trou[2.2cm]{réseaux} du monde entier. Le \trou[2.2cm]{Web} est un \trou[2.2cm]{service} qui utilise Internet, comme le courriel, les jeux en ligne ou la visioconférence.
+\begin{docbox}{Document 1 — Quelques repères historiques}
+\textbf{Fin 1969} : premiers échanges sur ArpaNet aux États-Unis.\quad
+\textbf{1971} : lancement en France de Cyclades, projet de Louis Pouzin ; les paquets y circulent indépendamment.\quad
+\textbf{1\textsuperscript{er} janvier 1983} : ArpaNet adopte TCP/IP ; cette date est retenue comme naissance d'Internet.
+\end{docbox}
+\activite{Activité 1.1 — Lire les repères}
+a) Où et quand ont lieu les premiers échanges sur ArpaNet ?\quad b) Que fait circuler Cyclades ?\quad c) Quel changement a lieu en 1983 ?
+\reponse{2}{a) Aux États-Unis, fin 1969. b) Des paquets indépendants. c) ArpaNet adopte TCP/IP.}
+\aretenir{Internet relie des réseaux sans chef central. Le Web est un service qui utilise Internet.}
+\newpage
+\sect{2. Découper en paquets}
+Une ligne est partagée par des milliers d'utilisateurs. Un gros fichier envoyé d'un bloc pourrait la monopoliser. En cas d'erreur, il faudrait tout renvoyer.
+Par exemple, un message peut être découpé en trois morceaux envoyés séparément.
+\motsproposes{paquets • contenu • adresses}
+Les données sont découpées en \trou[2cm]{paquets} de taille limitée. Chacun transporte un \trou[2cm]{contenu} et des \trou[2cm]{adresses}. Texte, image, son ou vidéo utilisent la même organisation.
+\begin{docbox}{Document 2 — Un paquet, représentation simplifiée}
+\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (15,1.3);
+\draw (3.4,0) -- (3.4,1.3) (7,0) -- (7,1.3) (9,0) -- (9,1.3);
+\node[align=center] at (1.7,.65) {Adresse\newline source};
+\node[align=center] at (5.2,.65) {Adresse\newline destination};
+\node[align=center] at (8,.65) {Numéro};
+\node[align=center] at (12,.65) {Contenu\newline (morceau du fichier)};
+\node[font=\footnotesize] at (4.5,-.35) {En-tête : informations de livraison et d'ordre};
+\end{tikzpicture}
+\end{docbox}
+Dans ce modèle simplifié, le numéro aide à remettre les morceaux dans l'ordre. En pratique, ce rôle dépend du protocole utilisé. Sur un réseau local Ethernet courant, un paquet IP ne dépasse généralement pas 1 500 octets, en-tête compris.
+\activite{Activité 1.2 — Découper et calculer (sans ordinateur)}
+a) Découpe « BONJOUR AMI » en trois morceaux. Pour chacun, écris un numéro, la source A, la destination B et le contenu.
+\reponse{2}{Par exemple : 1, A, B, BON ; 2, A, B, JOUR ; 3, A, B, AMI.}
+b) Une photo de 3 Mo contient 3 000 000 octets. Dans un modèle où chaque paquet transporte 1 500 octets de contenu, combien faut-il de paquets ? Pose ton calcul.
+\reponse{2}{3 000 000 ÷ 1 500 = 2 000 paquets. Ce modèle ignore la place de l'en-tête.}
+\ensei{Faire distinguer le modèle de calcul et la limite habituelle d'un paquet IP : les en-têtes occupent aussi de la place. Le numéro dessiné est une simplification, pas un champ présent dans tous les paquets IP.}
+\aretenir{Un paquet transporte un morceau de données et des informations pour sa livraison. Le découpage permet de partager la ligne et de limiter les renvois en cas d'erreur.}
+\newpage
+\sect{3. L'adresse IP}
+Pour livrer un paquet, il faut désigner la bonne machine, comme pour une adresse postale. Sur un réseau, deux machines ne doivent pas avoir la même adresse.
+Par exemple, \texttt{192.168.1.10} désigne un PC dans notre réseau local.
+Une adresse \textbf{IPv4} comporte quatre nombres de 0 à 255 séparés par des points. Elle comprend 32 bits : cela donne $2^{32} = 4\,294\,967\,296$ adresses, soit environ 4,3 milliards. IPv6 utilise des adresses plus longues car IPv4 ne suffit plus.
+Avec le masque \texttt{255.255.255.0}, les trois premiers nombres désignent le réseau ; le dernier désigne la machine.
+\begin{enumerate}[leftmargin=*,nosep]
+\item Repère les trois premiers nombres de chaque adresse.
+\item Compare-les : s'ils sont identiques, les machines sont dans le même réseau.
+\end{enumerate}
+Ainsi, \texttt{192.168.1.10} et \texttt{192.168.1.20} sont dans le réseau \texttt{192.168.1.0}. \texttt{192.168.2.30} est dans un autre réseau.
+\activite{Activité 1.3 — Construire un réseau dans le simulateur}
+Ouvre « Simulation réseaux » de l'académie de Bordeaux, version 4.1 :\par
+{\small\ttfamily https://app-techno-bordeaux.vercel.app/\allowbreak simulation\_reseaux\_academie\_bordeaux.html}\par
+Toutes les commandes ci-dessous se tapent dans le \textbf{terminal simulé de la page}.
+\begin{enumerate}[leftmargin=*,nosep]
+\item Dans « 1 Construire », ajoute deux PC et un switch. Choisis l'outil « Câble », puis clique sur les deux équipements à relier. Relie ainsi chaque PC au switch.
+\item Clique sur chaque PC, choisis son adresse IP et indique le masque \texttt{255.255.255.0}. Donne-leur respectivement \texttt{192.168.1.10} et \texttt{192.168.1.20}.
+\item Dans « 2 Tester », sélectionne le premier PC. Dans « Terminal », saisis \texttt{ipconfig}, puis \texttt{ping 192.168.1.20}.
+\end{enumerate}
+\voir{Le ping réussit. Dans « Échanges », repère une ligne ICMP.}
+\newpage
+a) Relève les adresses source et destination d'une ligne ICMP.
+\reponse{1}{Requête : source 192.168.1.10, destination 192.168.1.20 ; pour la réponse, c'est l'inverse.}
+\textbf{Suite de l'activité 1.3.} Dans « 1 Construire », ajoute un troisième PC relié au switch. Donne-lui l'adresse \texttt{192.168.2.30} et le masque \texttt{255.255.255.0}. Depuis le premier PC, teste \texttt{ping 192.168.2.30}.
+\voir{Le ping échoue.} b) Pourquoi ? Quel équipement faudra-t-il pour relier ces deux réseaux ?
+\reponse{2}{Le troisième PC est dans un autre réseau. Il faudra un routeur et une configuration adaptée, au livret 2.}
+\ensei{Vérifier que les équipements sont allumés et que les masques sont saisis. Une ligne ICMP peut être une requête ou une réponse : les adresses sont inversées.}
+\aretenir{Une adresse IPv4 identifie une machine sur un réseau. Avec le masque 255.255.255.0, les trois premiers nombres permettent de comparer les réseaux.}
+\sect{4. Le DNS : des noms pour les humains, des numéros pour les machines}
+On retient plus facilement \texttt{www.lasallesaintdenis.com} que \texttt{87.98.154.146}. Pourtant, les paquets ont besoin d'une adresse IP. Comment retrouver ce numéro ?
+Le \textbf{DNS} fonctionne comme un annuaire : il associe des noms à des adresses. Il est réparti sur de nombreux serveurs dans le monde et constamment mis à jour.
+\begin{docbox}{Document 3 — Relevés DNS réels du 2 décembre 2026}
+Ces adresses IPv4 peuvent changer. Un nom peut désigner plusieurs adresses.
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\textbf{Nom} & \textbf{Adresse(s) IPv4} \\
+\texttt{www.lasallesaintdenis.com} & \texttt{87.98.154.146} \\
+\texttt{fr.wikipedia.org} & alias de \texttt{dyna.wikimedia.org} : \texttt{185.15.58.224} \\
+\texttt{www.education.gouv.fr} & \texttt{141.101.90.104}, \texttt{141.101.90.105}, \texttt{141.101.90.106}, \texttt{141.101.90.107} \\
+\textbf{Adresse IPv4} & \textbf{Nom associé} \\
+\texttt{8.8.8.8} & \texttt{dns.google} \\
+\texttt{1.1.1.1} & \texttt{one.one.one.one} \\
+\end{tabularx}
+\end{docbox}
+\activite{Activité 1.4 — Lire l'annuaire}
+a) Quelle adresse correspond à \texttt{www.lasallesaintdenis.com} ? b) Quel nom correspond à \texttt{8.8.8.8} ? c) Pourquoi plusieurs adresses pour \texttt{www.education.gouv.fr} ? d) Pourquoi Wikipédia renvoie-t-il d'abord un autre nom ?
+\newpage
+\textbf{Réponses à l'activité 1.4 :}
+\reponse{3}{a) 87.98.154.146. b) dns.google. c) Plusieurs serveurs peuvent répondre et répartir la charge. d) fr.wikipedia.org est un alias, un autre nom pour dyna.wikimedia.org.}
+\activite{Activité 1.5 — Utiliser un DNS dans le simulateur}
+Reprends le réseau de l'activité 1.3.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item Dans « 1 Construire », ajoute un serveur et relie-le au switch. Donne-lui l'adresse \texttt{192.168.1.50} et le masque \texttt{255.255.255.0}.
+\item Dans « Services du serveur », coche « Serveur web (HTTP) ». Choisis un titre et un texte pour sa page. Coche « Serveur DNS ». Dans son annuaire, écris sur une ligne :\par \texttt{www.monlycee.fr 192.168.1.50}
+\item Sur les deux premiers PC, renseigne \texttt{192.168.1.50} dans « Serveur DNS ».
+\item Dans « 2 Tester », sélectionne le premier PC. Dans le terminal simulé, saisis \texttt{ipconfig /all}. Relève l'adresse de son serveur DNS.
+\reponse{1}{192.168.1.50.}
+\item Saisis \texttt{nslookup www.monlycee.fr}. Ouvre « Échanges » et relève la requête DNS et sa réponse.
+\reponse{2}{Requête : adresse de www.monlycee.fr ? Réponse : www.monlycee.fr = 192.168.1.50.}
+\item Dans « Navigateur », ouvre \texttt{www.monlycee.fr}.
+\end{enumerate}
+\voir{La page affiche le titre et le texte choisis sur le serveur.}
+\ensei{Le nom www.monlycee.fr est utilisé ici dans l'annuaire du réseau simulé. Vérifier les deux services, le masque, les câbles et le DNS renseigné sur le PC. Ne pas demander de recherche inverse dans le simulateur.}
+\aretenir{Le DNS associe un nom à une adresse IP. Un PC interroge un serveur DNS avant de contacter un serveur par son adresse.}
+\end{document}

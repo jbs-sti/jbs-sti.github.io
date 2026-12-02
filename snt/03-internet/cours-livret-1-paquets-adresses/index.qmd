@@ -1,0 +1,29 @@
+---
+title: "Livret 1 : des paquets et des adresses"
+description: "Comprendre pourquoi Internet découpe les données en paquets, comment une machine est désignée par son adresse IP et comment le DNS traduit un nom en adresse."
+type: cours
+domaine: snt
+chapitre: "03 — Internet"
+categories: [cours, snt]
+mots-cles: [Internet, paquet, adresse IP, IPv4, masque, DNS, nom de domaine, simulateur]
+objectifs:
+  - "Distinguer Internet du Web."
+  - "Expliquer pourquoi les données circulent en paquets et ce que contient un paquet."
+  - "Lire une adresse IPv4 et reconnaître si deux machines sont dans le même réseau."
+  - "Retrouver une adresse IP à partir d'un nom de domaine, et inversement, sur des exemples réels."
+prerequis:
+  - "Thématique Le Web : client, serveur et URL."
+duree: "1 h 30"
+order: 15
+date-modified: 2026-12-02
+draft: true
+lang: fr
+formation: "SNT"
+number-sections: false
+---
+
+## Document
+
+Le livret élève de la séance est à télécharger en PDF :
+
+**[Télécharger le document (PDF)](fichiers/livret-1-paquets-adresses.pdf)**
