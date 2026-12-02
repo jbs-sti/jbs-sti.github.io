@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" font-family="sans-serif" font-size="15" text-anchor="middle">
+  <rect x="10" y="10" width="140" height="40" rx="6" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="80" y="36" font-weight="bold">Navigateur</text>
+  <rect x="490" y="10" width="140" height="40" rx="6" fill="#ddd" stroke="#000" stroke-width="2"/>
+  <text x="560" y="36" font-weight="bold">Serveur</text>
+  <path d="M80 50V240M560 50V240" stroke="#000" stroke-width="1.5"/>
+  <path d="M80 100H545" stroke="#000" stroke-width="2"/>
+  <path d="M560 100l-16-7v14z"/>
+  <text x="320" y="90" font-weight="bold">1. Requête : GET /search?q=snt+seconde</text>
+  <text x="320" y="122">méthode, en-têtes, ligne vide</text>
+  <path d="M560 185H95" stroke="#000" stroke-width="2" stroke-dasharray="8 5"/>
+  <path d="M80 185l16-7v14z"/>
+  <text x="320" y="175" font-weight="bold">2. Réponse : HTTP/1.1 200 OK</text>
+  <text x="320" y="207">en-têtes, ligne vide, corps (la page HTML)</text>
+</svg>
