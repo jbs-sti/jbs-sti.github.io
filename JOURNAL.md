@@ -27,6 +27,12 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   `app-techno-bordeaux.vercel.app/simulation_reseaux_academie_bordeaux.html`),
   Filius n'étant pas installé. Codex écrit le livret LaTeX
   (`fichiers/*.tex` + PDF élève ; corrigé dans `.review/`), Claude Code
+  l'animation ; une branche et une PR par livret. Livret 1 : PR #141 ;
+  livret 2 : branche `cours/snt-internet-livret-2`, PR ouverte (créée depuis
+  `main` avant la fusion de #141 : conflit attendu dans ce journal, à
+  résoudre par fusion de `main` dans la branche). Tous en brouillon.
+  **À faire** : livret 3 (sections à partir de 9, documents à partir de 7,
+  activités 3.x). `fiche-adressage-ip` reste en brouillon, telle quelle.
   l'animation ; une branche et une PR par livret. Livret 1 : branche
   `cours/snt-internet-livret-1`, PR ouverte, brouillon. **À faire** : livrets
   2 et 3. Pour le livret 2 : dans le simulateur, un routeur ne connaît que ses
@@ -413,6 +419,22 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-12-02 — cours/snt-internet-livret-2
+
+- Demande de l'enseignant : « va y » (suite du plan Internet validé).
+- `snt/03-internet/cours-livret-2-routage-tcp` (brouillon, order 25) : livret
+  élève de 4 pages écrit par Codex (sections 5 à 8, documents 4 à 6,
+  activités 2.1 à 2.4) : routeur et passerelle dans le simulateur (TTL 128
+  puis 127), routage de proche en proche sur papier (R1 à R6, TTL 64 → 60,
+  panne R2–R4, boucle R3–R4 : paquet détruit par R4), TCP (« LE CONTRÔLE EST
+  DÉCALÉ À JEUDI », paquet 4 perdu), fiabilité sans garantie de délai.
+  9 constats signalés une fois, tous traités.
+- Animation `animation-routage-tcp.html` (20 étapes) jouée dans Chromium sans
+  écran : aucune erreur, pause et retour OK.
+- Pas de `traceroute` réel : bloqué depuis le poste de travail, et un relevé
+  personnel exposerait l'adresse de la box de l'enseignant.
+- Vérification : `verifier_sources.py` 0 erreur ; rendu Quarto avec
+  `-M draft:false` : page, PDF, livret et animation présents dans `_site`.
 ### 2026-12-02 — cours/snt-internet-livret-1
 
 - Demande de l'enseignant : préparer le cours Internet de SNT « sur le même

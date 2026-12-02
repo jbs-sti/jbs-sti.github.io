@@ -1,0 +1,279 @@
+% Élève : xelatex -jobname=livret-2-routage-tcp livret-2-routage-tcp.tex
+% Professeur : xelatex -jobname=livret-2-prof "\def\PROF{1}\input{livret-2-routage-tcp.tex}"
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=18mm,top=22mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\usepackage{amssymb,pifont}
+\usepackage[table]{xcolor}
+\usepackage{tabularx,array,colortbl,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,shadows,arrows.meta,fit,backgrounds,decorations.pathreplacing}
+\usepackage[edges]{forest}
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Version élève / professeur -------------------------------
+\newif\ifprof
+\ifdefined\PROF \proftrue \fi
+
+% ---------- Couleurs -------------------------------------------------
+\definecolor{navy}{HTML}{1F3864}
+\definecolor{bleuclair}{HTML}{DCE6F2}
+\definecolor{jaune}{HTML}{FFF6D5}
+\definecolor{jauneb}{HTML}{E3B31C}
+\definecolor{orangeT}{HTML}{C98A00}
+\definecolor{gris}{HTML}{EFEFEF}
+\definecolor{grisb}{HTML}{9A9A9A}
+\definecolor{vert}{HTML}{3A8A2E}
+\definecolor{corr}{HTML}{C00000}
+\definecolor{urlproto}{HTML}{D0312D}
+\definecolor{urldom}{HTML}{2E5FB8}
+\definecolor{urlchem}{HTML}{3A8A2E}
+\definecolor{urlparam}{HTML}{D9822B}
+\definecolor{dossier}{HTML}{F4B183}
+\definecolor{fichier}{HTML}{C5E0B4}
+\definecolor{fondpage}{HTML}{F5F5F5}\definecolor{cssnavy}{HTML}{000080}
+\definecolor{lienvert}{HTML}{008000}
+
+% ---------- Mise en page ---------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small SNT — Seconde — Thématique : Internet — livret 2\ifprof\ — \textcolor{corr}{\textbf{CORRIGÉ PROFESSEUR}}\fi}
+\fancyhead[R]{\small page \thepage/\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlist{itemsep=1pt,topsep=2pt}
+
+% ---------- Titres de section (numérotation manuelle, globale aux 4 livrets)
+\newcommand{\sect}[1]{%
+  \par\addvspace{10pt}%
+  {\color{navy}\Large\bfseries #1\par}\vspace{3pt}%
+  {\color{navy}\hrule height 0.6pt}\vspace{6pt}}
+\newcommand{\soussect}[1]{\par\addvspace{6pt}{\color{navy}\large\bfseries #1\par}\vspace{3pt}}
+
+% ---------- Trous et réponses ----------------------------------------
+\newcommand{\trou}[2][3cm]{\ifprof\textcolor{corr}{\underline{\textbf{\,#2\,}}}\else\underline{\hspace{#1}}\fi}
+\newcommand{\rep}[1]{\ifprof\textcolor{corr}{#1}\fi}
+\newcommand{\repcell}[2]{\ifprof\textcolor{corr}{#2}\else\rule{0pt}{#1}\fi}
+\newcommand{\lignes}[1]{\par\foreach \i in {1,...,#1}{\vspace{8.5mm}\hrule height 0.3pt}\vspace{2mm}}
+\newcommand{\reponse}[2]{\ifprof\par{\raggedright\textcolor{corr}{#2}\par}\else\lignes{#1}\fi}
+
+% ---------- Encadrés -------------------------------------------------
+\newtcolorbox{mots}{enhanced,colback=jaune,colframe=jauneb,boxrule=0.5pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newcommand{\motsproposes}[1]{\begin{mots}\small\textcolor{orangeT}{$\blacksquare$ \textbf{Mots proposés :}} \textit{#1}\end{mots}}
+
+\newtcolorbox{retenir}{enhanced,colback=gris,colframe=grisb,boxrule=0.5pt,arc=2pt,
+  left=5pt,right=5pt,top=4pt,bottom=4pt,before skip=6pt,after skip=6pt}
+\newcommand{\aretenir}[1]{\begin{retenir}\raggedright\textbf{À retenir :} #1\end{retenir}}
+
+\newcommand{\activite}[1]{%
+  \Needspace{6\baselineskip}%
+  \begin{tcolorbox}[enhanced,colback=bleuclair,colframe=navy!70,boxrule=0.5pt,arc=3pt,
+    left=6pt,top=3pt,bottom=3pt,before skip=10pt,after skip=6pt]
+  \textcolor{navy}{$\blacktriangleright$ \textbf{#1}}\end{tcolorbox}}
+
+\newcommand{\seance}[1]{%
+  \par\addvspace{6pt}\noindent\colorbox{navy}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}#1}}\par\vspace{4pt}}
+
+% Document (même aspect que les documents TikZ du livret 1 : cadre gris, ombre)
+\newtcolorbox{docbox}[2][]{enhanced,#1,colback=white,colframe=grisb,boxrule=0.4pt,sharp corners,
+  drop shadow={opacity=0.35},left=5pt,right=5pt,top=4pt,bottom=4pt,before skip=8pt,after skip=8pt,
+  fontupper=\small,before upper={\textbf{#2}\par\smallskip}}
+
+% Note enseignant (version professeur seulement)
+\newcommand{\ensei}[1]{\ifprof\begin{tcolorbox}[enhanced,colback=gris,colframe=corr!60,boxrule=0.5pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt,fontupper=\small]
+  \textcolor{corr}{\textbf{Note enseignant.}} #1\end{tcolorbox}\fi}
+
+% Repère « ce que tu dois voir » des étapes sur ordinateur
+\newcommand{\voir}[1]{\par{\small\textcolor{vert}{\ding{51}~\textbf{Ce que tu dois voir :}} #1}\par}
+
+% ---------- Tableaux -------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\entete}{\rowcolor{navy}}
+\newcommand{\hd}[1]{\textcolor{white}{\textbf{#1}}}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- Numéro cerclé, cases ---------------------------------------
+\newcommand{\numc}[1]{{\large\ding{\numexpr171+#1\relax}}}
+\newcommand{\numcs}[1]{{\ding{\numexpr171+#1\relax}}}
+\newcommand{\case}{$\square$}
+
+% ---------- Code : verbatim numéroté ------------------------------------
+\fvset{fontsize=\footnotesize,numbers=left,numbersep=4pt,xleftmargin=12pt}
+\renewcommand{\theFancyVerbLine}{\textcolor{grisb}{\tiny\arabic{FancyVerbLine}}}
+
+% ---------- Fenêtre de navigateur stylisée (TikZ) ------------------------
+% \navigateur{largeur}{adresse}{onglet}{contenu}
+\newcommand{\navigateur}[4]{%
+  \begin{tikzpicture}
+    \node[draw=grisb, fill=fondpage, text width=#1, inner sep=6pt, anchor=north west,
+          align=left, font=\footnotesize] (corps) at (0,0) {#4};
+    \fill[gris] ($(corps.north west)+(0,0.95)$) rectangle (corps.north east);
+    \draw[grisb] ($(corps.north west)+(0,0.95)$) rectangle (corps.south east);
+    \draw[grisb, fill=white] ($(corps.north west)+(0.12,0.12)$) rectangle ($(corps.north east)+(-0.12,0.45)$);
+    \node[font=\tiny\ttfamily, anchor=west, text=black!70] at ($(corps.north west)+(0.18,0.285)$) {#2};
+    \draw[grisb, fill=fondpage, rounded corners=1.5pt] ($(corps.north west)+(0.12,0.52)$) rectangle ++(3.2,0.36);
+    \node[font=\tiny, anchor=west] at ($(corps.north west)+(0.18,0.70)$) {#3};
+  \end{tikzpicture}}
+
+% =====================================================================
+% ---------- Cadre de dessin (version élève seulement) et frise -------------
+\newcommand{\cadre}[1]{\par\vspace{1mm}\noindent\framebox[\linewidth]{\rule{0pt}{#1}}\par\vspace{1mm}}
+\definecolor{frise}{HTML}{8A97B3}
+
+
+\begin{document}
+\begin{center}
+{\small SCIENCES NUMÉRIQUES ET TECHNOLOGIE — SECONDE}\\[2pt]
+{\color{navy}\LARGE\bfseries Thématique : INTERNET}\\[2pt]
+{\color{navy}\large Livret 2 — séance 2\ifprof\ — \textcolor{corr}{version professeur}\fi}
+\end{center}
+\noindent\begin{tabularx}{\linewidth}{|Y|Y|Y|Y|}\hline
+\textbf{Nom :} & \textbf{Prénom :} & \textbf{Classe :} & \textbf{Date :}\\\hline
+\end{tabularx}
+\seance{\textbf{SÉANCE 2 (1 h 30)} — Acheminer les paquets \hfill \textbf{En salle informatique}}
+\begin{tcolorbox}[enhanced,colback=white,colframe=navy!60,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=4pt,bottom=4pt,title={\textbf{Avant de commencer}},coltitle=navy,colbacktitle=bleuclair,fonttitle=\normalsize]
+Relis l'activité 1.3 du livret 1 : le ping vers \texttt{192.168.2.30} échoue. Ce PC est dans un autre réseau et aucune passerelle n'est réglée.
+\end{tcolorbox}
+\sect{5. Le routeur : relier deux réseaux}
+PC-01 (\texttt{192.168.1.10}) ne peut pas joindre PC-03 (\texttt{192.168.2.30}) sans intermédiaire. Un \textbf{routeur} relie les deux réseaux : il possède un port et une adresse IP dans chacun.
+La \textbf{passerelle} d'un PC est l'adresse du routeur dans son réseau. Le PC lui confie les paquets destinés à un autre réseau.
+\motsproposes{routeur • passerelle • port}
+Un \trou{routeur} possède un \trou{port} dans chaque réseau ; son adresse dans le réseau du PC est sa \trou{passerelle}.
+\Needspace{13\baselineskip}
+\begin{docbox}{Document 4 — Deux réseaux reliés par un routeur}
+\centering
+\begin{tikzpicture}[font=\footnotesize, x=0.94cm, every node/.style={align=center}]
+\node[draw] (s1) at (3.4,0) {Switch 1};
+\node[draw] (r) at (7.5,0) {Routeur};
+\node[draw] (s2) at (11.6,0) {Switch 2};
+\node (p1) at (0,0.65) {PC-01\\192.168.1.10};
+\node (p2) at (0,-0.65) {PC-02\\192.168.1.20};
+\node (p3) at (15,0.65) {PC-03\\192.168.2.30};
+\node (p4) at (15,-0.65) {PC-04\\192.168.2.40};
+\draw (p1) -- (s1); \draw (p2) -- (s1); \draw (s1) -- (r); \draw (r) -- (s2); \draw (s2) -- (p3); \draw (s2) -- (p4);
+\node[above] at (5.45,0) {192.168.1.1};
+\node[above] at (9.55,0) {192.168.2.1};
+\end{tikzpicture}
+\par\raggedright Masque partout : \texttt{255.255.255.0}. Passerelle des PC-01 et PC-02 : \texttt{192.168.1.1} ; des PC-03 et PC-04 : \texttt{192.168.2.1}.
+\end{docbox}
+\activite{Activité 2.1 — Construire et tester dans le simulateur}
+Ouvre « Simulation réseaux » de l'académie de Bordeaux, version 4.1 :\par
+{\small\ttfamily https://app-techno-bordeaux.vercel.app/\allowbreak simulation\_reseaux\_academie\_bordeaux.html}\par
+Toutes les commandes se tapent dans le \textbf{terminal simulé de la page}. La commande \texttt{tracert} affiche la liste des routeurs traversés jusqu'à la destination.
+\begin{enumerate}[leftmargin=*,nosep]
+\item Dans « 1 Construire », ajoute quatre PC, deux switches et un routeur. Avec l'outil « Câble », relie les équipements comme au Document 4.
+\item Clique sur chaque PC, coche « Je la choisis » et saisis son adresse, son masque et sa passerelle, comme dans le document.
+\item Clique sur le routeur : dans « Ports du routeur », règle l'adresse et le masque de chaque port selon le switch relié. Les câbles doivent être branchés avant ce réglage.
+\item Dans « 2 Tester », choisis PC-01. Dans le terminal, saisis \texttt{ping 192.168.2.30}, puis \texttt{tracert 192.168.2.30}.
+\end{enumerate}
+\voir{Le ping réussit ; l'itinéraire affiche le routeur puis PC-03.}
+a) Quelle adresse de routeur apparaît dans l'itinéraire ?
+\reponse{1}{192.168.1.1.}
+b) Compare le \texttt{TTL=} de \texttt{ping 192.168.1.20} avec celui du ping vers PC-03. Pourquoi diffèrent-ils ?
+\reponse{2}{128 vers PC-02 et 127 vers PC-03 : le routeur a retiré 1.}
+\Needspace{5\baselineskip}
+c) Facultatif : dans « Échanges », à qui PC-01 demande-t-il l'adresse MAC pour joindre PC-03 ?
+\reponse{1}{À sa passerelle, 192.168.1.1.}
+\aretenir{Le routeur relie des réseaux. Pour joindre un autre réseau, un PC envoie son paquet à sa passerelle.}
+\sect{6. Le routage de proche en proche}
+Internet relie des dizaines de milliers de réseaux qui changent. Un routeur n'a pas besoin d'une carte complète : il choisit un voisin pour transmettre le paquet. Les routeurs échangent avec leurs voisins et peuvent s'adapter à une panne.
+\Needspace{17\baselineskip}
+\begin{docbox}{Document 5 — Un trajet possible vers le serveur}
+\raggedright
+\begin{minipage}{0.57\linewidth}
+\centering
+\begin{tikzpicture}[font=\footnotesize,every node/.style={align=center}]
+\node (l) at (-1.1,0) {Réseau du\\lycée};
+\node[draw,circle] (r1) at (0.5,0) {R1};
+\node[draw,circle] (r2) at (2,1) {R2};
+\node[draw,circle] (r3) at (2,-1) {R3};
+\node[draw,circle] (r4) at (3.7,1) {R4};
+\node[draw,circle] (r5) at (3.7,-1) {R5};
+\node[draw,circle] (r6) at (5.3,0) {R6};
+\node (s) at (6.6,0) {Réseau du\\serveur};
+\draw (l)--(r1)--(r2)--(r4)--(r6)--(s);
+\draw (r1)--(r3)--(r4); \draw (r3)--(r5)--(r6);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.41\linewidth}
+\centering\footnotesize
+\begin{tabular}{|c|l|}\hline
+\entete\hd{Routeur} & \hd{Vers le serveur}\\\hline
+R1 & par R2 \\\hline R2 & par R4 \\\hline R3 & par R5 \\\hline R4 & par R6 \\\hline R5 & par R6 \\\hline R6 & livre directement \\\hline
+\end{tabular}
+\end{minipage}
+\end{docbox}
+\activite{Activité 2.2 — Suivre un paquet sur papier}
+Pour suivre un paquet :
+\begin{enumerate}[leftmargin=*,nosep]
+\item Lis la ligne du routeur actuel.
+\item Passe au voisin indiqué.
+\item Recommence jusqu'au serveur.
+\end{enumerate}
+a) Quel chemin suit un paquet de R1 au serveur ? Combien de routeurs traverse-t-il ?
+\reponse{2}{R1 → R2 → R4 → R6 : 4 routeurs.}
+Le paquet part avec un \textbf{TTL} de 64. Chaque routeur enlève 1 à ce compteur.\par
+b) Quel est le TTL après R6 ?
+\reponse{1}{64 − 4 = 60.}
+c) La liaison R2–R4 tombe en panne. R2 prévient ses voisins ; R1 apprend de R3 que celui-ci joint le serveur par R5. Par qui R1 passe-t-il désormais ? Quel est le nouveau chemin ?
+\reponse{2}{R1 passe par R3 : R1 → R3 → R5 → R6.}
+d) Une erreur fait envoyer R3 vers R4 et R4 vers R3. R1 envoie le paquet à R3. Son TTL initial est 5. Chaque routeur enlève 1 ; à 0, il détruit le paquet. Où est-il détruit ? Pourquoi cette règle est-elle utile ?
+\reponse{2}{R1 (4) → R3 (3) → R4 (2) → R3 (1) → R4 (0) : détruit par R4, au 5e routeur traversé. Sans TTL, il tournerait sans fin et encombrerait le réseau.}
+\ensei{Jouer la scène en classe : un élève représente un routeur, une fiche représente un paquet et porte son TTL.}
+\aretenir{Chaque routeur transmet le paquet de proche en proche. Le TTL limite son trajet : à 0, le paquet est détruit.}
+\sect{7. TCP : ne rien perdre}
+IP achemine les paquets « au mieux » : une panne ou un TTL à 0 peut en faire perdre. Des paquets peuvent aussi emprunter des chemins différents et arriver en désordre. Pour un fichier, il ne doit rien manquer.
+Dans les ordinateurs émetteur et destinataire, \textbf{TCP} numérote les données, confirme leur réception, les remet dans l'ordre et redemande les morceaux manquants. C'est à cela que sert le numéro vu au livret 1 (Document 2). Les routeurs, eux, ne s'en occupent pas.
+\motsproposes{ordre • redemande • numéros}
+TCP utilise les \trou[2cm]{numéros} pour remettre les données dans l'\trou[2cm]{ordre} et \trou[2cm]{redemande} les morceaux manquants.
+\Needspace{7\baselineskip}
+\begin{docbox}{Document 6 — Paquets reçus dans le désordre}
+\raggedright
+Message découpé en six paquets. Reçus :\par
+\begin{center}
+\fbox{3 EST} \quad \fbox{1 LE} \quad \fbox{6 JEUDI} \quad \fbox{2 CONTRÔLE} \quad \fbox{5 À}
+\end{center}
+Le paquet 4 manque.
+\end{docbox}
+\activite{Activité 2.3 — Retrouver le message}
+a) Remets les paquets reçus dans l'ordre de leurs numéros.
+\reponse{1}{1 LE, 2 CONTRÔLE, 3 EST, 5 À, 6 JEUDI.}
+b) Lis le message sans le paquet manquant. Que remarques-tu ?
+\reponse{2}{« LE CONTRÔLE EST À JEUDI » : le sens change.}
+c) Quel paquet TCP redemande-t-il ?
+\reponse{2}{Le n° 4 : DÉCALÉ. Le message complet est « LE CONTRÔLE EST DÉCALÉ À JEUDI ».}
+\aretenir{IP adresse et achemine chaque paquet sans garantie de livraison. TCP confirme, remet dans l'ordre et redemande les données manquantes. HTTP et HTTPS (Web), ainsi que NTP (mise à l'heure), s'appuient sur les protocoles d'Internet.}
+\Needspace{8\baselineskip}
+\sect{8. Fiable, mais pas forcément rapide}
+Redemander un paquet prend du temps. Ni Internet ni TCP ne garantissent le moment de son arrivée. Dans un appel vidéo, une image arrivée trop tard ne sert plus : mieux vaut la sauter que bloquer la suite.
+\activite{Activité 2.4 — Choisir selon l'usage}
+Pour chaque usage, coche la ou les cases importantes.\par
+\begin{tabularx}{\linewidth}{|Y|c|c|}\hline
+\entete\hd{Usage} & \hd{Tout doit arriver} & \hd{Il faut que ça arrive vite}\\\hline
+Télécharger une mise à jour & \case\ \rep{✓} & \case \\\hline
+Appel vidéo & \case & \case\ \rep{✓} \\\hline
+Jeu en ligne & \case & \case\ \rep{✓} \\\hline
+Courriel avec pièce jointe & \case\ \rep{✓} & \case \\\hline
+\end{tabularx}\par
+Pourquoi redemander une image perdue n'a-t-il pas de sens dans un appel vidéo ?
+\reponse{2}{Elle arriverait trop tard : il faut garder le fil du temps.}
+\ensei{Les choix indiquent la priorité de l'usage ; rapidité et intégrité peuvent aussi compter ensemble. Ne pas déduire le protocole employé par un appel vidéo.}
+\aretenir{Une transmission fiable peut prendre du temps. Pour une vidéo en direct, respecter le temps peut compter davantage qu'une image isolée.}
+\end{document}
