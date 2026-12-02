@@ -13,6 +13,40 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   exercices sont écrits par Claude (sous-agent `redacteur`). Claude Code lit
   lui-même la ressource, signale les erreurs **une seule fois**, et l'auteur
   rectifie. Plus de relecteur ni de vérificateur.
+- Rédaction d'un livret SNT (méthode du thème Internet, 2026-12-02, à
+  reprendre pour les thèmes suivants) :
+  - **Livrable** : un livret élève LaTeX (`fichiers/<livret>.tex` + PDF
+    élève, XeLaTeX en deux passes, sans fichiers auxiliaires), une page
+    `index.qmd` (sections « Document » et « Présentation animée » : iframe,
+    lien « Ouvrir en grand », équivalent PDF, `resources:`) et une
+    animation `/animation-cours` (plus de beamer). Le corrigé professeur
+    (`\def\PROF{1}`) se compile dans `.review/`, jamais dans le dépôt.
+  - **Modèle** : `snt/03-internet/cours-livret-2-routage-tcp/` (préambule
+    et macros `\trou`, `\rep`, `\reponse`, `\ensei`, `\voir`, `docbox`,
+    `\activite`, `\aretenir`, `\motsproposes`, `\seance`, `\sect`,
+    `\entete`, `\hd`, `\case`).
+  - **Format imposé par l'enseignant** : tutoiement ; ni « Vérifie que tu
+    as compris », ni bilan, ni test d'entrée, ni tableau des problèmes ; un
+    « À retenir » à la fin de chaque section ; des « Mots proposés » suivis
+    d'une phrase à trous ; le moins de livrets possible, 1 h 30 chacun,
+    4 pages (5 au plus) ; aucune commande à taper sur les postes Linux
+    (simulateur en ligne ou papier).
+  - **Mise en page** : `\Needspace` modéré (jamais de `\newpage`), lignes de
+    réponse de 7 mm (ne pas les resserrer pour gagner une page : passer
+    plutôt à 5 pages), espaces insécables dans les nombres, méthodes en
+    liste numérotée, tout terme expliqué avant d'être demandé.
+  - **Déroulé** : Claude Code écrit `.review/consigne.md` (numérotation des
+    sections, documents et activités à la suite du livret précédent ;
+    valeurs et exemples imposés, calculs déjà vérifiés ; extraits du
+    programme ; « aucun chiffre inventé ») → Codex rédige → commit du
+    premier jet → constats une fois → Codex corrige → Claude Code fait
+    l'animation avec les mêmes noms et valeurs (moteur commun, police
+    Nunito locale, test Playwright de toutes les étapes, de la pause et du
+    retour) → `verifier_sources.py`, rendu avec `-M draft:false` → PR.
+  - **Branches** : une par livret, créée depuis `main` **après** la fusion
+    du livret précédent (`git merge` est interdit : sinon conflit dans ce
+    journal, à résoudre par l'enseignant sur GitHub). Mise en ligne dans
+    une branche `…-publier` sur demande de l'enseignant.
 
 **En cours**
 
@@ -29,7 +63,7 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   (`fichiers/*.tex` + PDF élève ; corrigé dans `.review/`), Claude Code
   l'animation ; une branche et une PR par livret. Livrets 1 (#141), 2
   (#142) et 3 (#143) fusionnés ; mise en ligne des trois (`draft: false`)
-  dans `cours/snt-internet-publier`, PR ouverte. Le simulateur ne fait pas de reroutage
+  (PR #144) fusionnée. Le simulateur ne fait pas de reroutage
   automatique (un routeur = ses réseaux directs + une passerelle) : routage
   de proche en proche et pannes travaillés sur papier. `git merge` est
   interdit par `.claude/settings.json` : une branche créée avant la fusion
@@ -418,6 +452,14 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+### 2026-12-02 — infra/journal-redaction-livrets
+
+- Demande de l'enseignant : « mets la rédaction du livret dans le journal ».
+- « Décisions durables » : méthode de rédaction d'un livret SNT (livrable,
+  modèle, format imposé, mise en page, déroulé, branches), tirée du thème
+  Internet. « En cours » : mise en ligne des livrets (PR #144) fusionnée.
+- Aucune ressource modifiée.
+
 ### 2026-12-02 — cours/snt-internet-publier
 
 - Demande de l'enseignant : « mets en ligne », après la fusion des PR #141,
@@ -467,6 +509,7 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   personnel exposerait l'adresse de la box de l'enseignant.
 - Vérification : `verifier_sources.py` 0 erreur ; rendu Quarto avec
   `-M draft:false` : page, PDF, livret et animation présents dans `_site`.
+
 ### 2026-12-02 — cours/snt-internet-livret-1
 
 - Demande de l'enseignant : préparer le cours Internet de SNT « sur le même
