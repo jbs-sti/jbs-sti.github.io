@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330" role="img" aria-labelledby="t">
+<title id="t">Cinq notations de relations UML</title>
+<rect width="800" height="330" fill="white"/>
+<g font-family="sans-serif" font-size="20" fill="black"><text x="10" y="43">Association</text><text x="10" y="103">Agrégation</text><text x="10" y="163">Composition</text><text x="10" y="223">Héritage</text><text x="10" y="283">Dépendance</text><text x="225" y="92">tout</text><text x="225" y="152">tout</text><text x="650" y="212">mère</text><text x="440" y="265">«use»</text><text x="650" y="285">utilisée</text></g>
+<g stroke="black" stroke-width="2.5" fill="none"><path d="M270 36H630 M300 96H630 M300 156H630 M270 216H600 M270 276H630"/><path d="M270 96l15 -10 15 10 -15 10z" fill="white"/><path d="M270 156l15 -10 15 10 -15 10z" fill="black"/><path d="M630 216l-30 -15v30z" fill="white"/><path d="M270 276H630" stroke="white" stroke-width="4"/><path d="M270 276H630" stroke-dasharray="9 6"/><path d="M615 265l15 11 -15 11"/></g></svg>
