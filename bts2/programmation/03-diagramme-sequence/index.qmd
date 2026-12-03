@@ -1,0 +1,13 @@
+---
+title: "03 — Diagramme de séquence"
+description: "Ressources du chapitre « 03 — Diagramme de séquence »."
+format:
+  html: default
+listing:
+  # Seules les ressources, pas les index de domaine ni de chapitre.
+  contents: "*/index.qmd"
+  type: grid
+  categories: true
+  sort: "order"
+  fields: [title, description, categories]
+---

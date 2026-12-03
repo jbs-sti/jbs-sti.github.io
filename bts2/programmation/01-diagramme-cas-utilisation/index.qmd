@@ -1,0 +1,13 @@
+---
+title: "01 — Diagramme de cas d’utilisation"
+description: "Ressources du chapitre « 01 — Diagramme de cas d’utilisation »."
+format:
+  html: default
+listing:
+  # Seules les ressources, pas les index de domaine ni de chapitre.
+  contents: "*/index.qmd"
+  type: grid
+  categories: true
+  sort: "order"
+  fields: [title, description, categories]
+---

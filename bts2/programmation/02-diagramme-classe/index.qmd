@@ -1,0 +1,13 @@
+---
+title: "02 — Diagramme de classe"
+description: "Ressources du chapitre « 02 — Diagramme de classe »."
+format:
+  html: default
+listing:
+  # Seules les ressources, pas les index de domaine ni de chapitre.
+  contents: "*/index.qmd"
+  type: grid
+  categories: true
+  sort: "order"
+  fields: [title, description, categories]
+---

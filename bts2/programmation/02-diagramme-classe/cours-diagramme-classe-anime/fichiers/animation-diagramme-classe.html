@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le diagramme de classes animé</title>
+<style>
+@font-face{font-family:Nunito;src:url(Nunito-VF.ttf) format("truetype");font-weight:200 1000}
+:root{--paper:#F4F2EC;--paper2:#ECE9E0;--ink:#16150F;--ink2:#4A4840;--ink3:#6E6B62;--line:#8C8980;--yel:#F6D77A;--blue:#9CC3E6;--red:#C8372D;--green:#2F6B4F;--g1:#cfe6d6;--r1:#f3d2cd;--b1:#d3e5f4;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--paper);user-select:none}
+.instant,.instant *{transition:none!important}
+.mono,.uml .r,pre{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.eyebrow{position:absolute;left:40px;top:20px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--ink3)}
+h1{position:absolute;left:40px;top:40px;margin:0;font-weight:1000;font-size:44px;line-height:1;text-transform:uppercase}
+#topic{position:absolute;right:40px;top:44px;border:2px solid var(--ink);border-radius:99px;padding:6px 20px;font-weight:900;font-size:19px;background:var(--yel)}
+.scene{position:absolute;left:0;top:0;width:1600px;height:730px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.scene.on{opacity:1;visibility:visible}
+.scene>svg.links{position:absolute;left:0;top:0;width:1600px;height:730px;overflow:visible;pointer-events:none}
+.a{position:absolute}
+/* éléments qui apparaissent */
+.v{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.v.on{opacity:1;transform:none}
+.gone{opacity:.08!important;filter:grayscale(1);transform:translateY(30px) rotate(3deg)!important;transition:opacity .9s,transform .9s,filter .5s}
+/* classes UML */
+.uml{position:absolute;background:#fff;border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:opacity .6s,transform .6s,filter .4s,box-shadow .3s}
+.uml .nm{background:var(--yel);border-bottom:2.5px solid var(--ink);text-align:center;font-weight:1000;font-size:25px;padding:5px 8px;min-height:48px}
+.uml .nm small{display:block;font-size:15px;font-weight:800;color:var(--ink2)}
+.uml .at,.uml .op{padding:7px 12px;min-height:30px}
+.uml .at{border-bottom:2.5px solid var(--ink)}
+.uml .r{display:flex;gap:8px;font-size:18px;font-weight:700;line-height:1.35;min-height:29px;padding:2px 4px;border-radius:6px;opacity:0;transition:opacity .3s,background .3s}
+.uml .r.on{opacity:1}
+.uml .r.hl,.hl{background:var(--yel)}
+.uml .r i{font-style:normal;font-weight:900;width:14px;flex:none;text-align:center}
+.uml .r span{overflow-wrap:anywhere}
+.uml.sm .nm{font-size:22px;min-height:44px}
+.uml.plain .at,.uml.plain .op{display:none}.uml.plain .nm{border:0;padding:20px 8px}
+.uml.focus{box-shadow:0 0 0 7px var(--yel),6px 6px 0 7px var(--ink)}
+.obj{position:absolute;background:var(--b1);border:2.5px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink);font-size:18px;font-weight:800;transition:opacity .6s,transform .8s,filter .4s}
+.obj u{display:block;text-align:center;font-weight:1000;border-bottom:2px solid var(--ink);padding:4px 10px}
+.obj p{margin:0;padding:6px 12px;line-height:1.45;white-space:pre-line}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:900;font-size:19px;background:#fff;white-space:nowrap}
+.pill.y{background:var(--yel);box-shadow:3px 3px 0 var(--ink)}
+.card{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:16px 22px}
+.card h2{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);font-weight:900}
+.card p{margin:6px 0;font-size:21px;font-weight:800;line-height:1.35}
+.cap{position:absolute;font-weight:900;font-size:19px;color:var(--ink2);text-align:center;line-height:1.35}
+.stamp{position:absolute;border:5px solid var(--red);color:var(--red);background:#fff;border-radius:16px;padding:8px 22px;font-weight:1000;font-size:30px;transform:rotate(-6deg) scale(1.6);opacity:0;transition:opacity .25s,transform .35s;text-align:center;line-height:1.2;z-index:5}
+.stamp.on{opacity:1;transform:rotate(-6deg)}
+.stamp.ok{border-color:var(--green);color:var(--green)}
+/* multiplicités */
+.m{position:absolute;font:900 24px ui-monospace,Menlo,Consolas,monospace;background:var(--paper);border-radius:8px;padding:0 6px;white-space:nowrap}
+.role{position:absolute;font-weight:800;font-style:italic;font-size:19px;color:var(--ink2);white-space:nowrap}
+/* liens */
+.lk{opacity:0;transition:opacity .3s}
+.lk.on{opacity:1}
+.lk .ln{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .9s}
+.lk.on .ln{stroke-dashoffset:0}
+.lk .dash{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-dasharray:11 8}
+.lk .hd{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+/* voiture */
+#car{left:50px;top:300px;width:450px;height:220px}
+.tagc{position:absolute;white-space:nowrap}
+.act{position:absolute;width:210px;text-align:center}
+/* visibilité */
+.who{position:absolute;left:1205px;width:355px;height:96px;background:#fff;border:2px solid var(--ink);border-radius:16px;display:flex;align-items:center;gap:14px;padding:0 16px;font-weight:900;font-size:19px;line-height:1.25;transition:background .35s,box-shadow .35s,opacity .4s,transform .4s}
+.who b{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-size:27px;flex:none;background:#fff}
+.who small{display:block;font-size:15px;color:var(--ink2);font-weight:800}
+.who.yes{background:var(--g1);box-shadow:5px 5px 0 var(--green)}
+.who.no{background:var(--r1);box-shadow:none;border-style:dashed}
+#vsign{left:1205px;top:116px;width:355px;display:flex;gap:14px;align-items:center}
+#vsign b{width:76px;height:76px;border-radius:16px;background:var(--ink);color:var(--yel);display:grid;place-items:center;font:1000 52px ui-monospace,Menlo,Consolas,monospace;flex:none}
+#vsign span{font-weight:1000;font-size:25px;line-height:1.2}
+/* code */
+.code{position:absolute;background:var(--ink);color:var(--paper);border-radius:16px;padding:18px 22px;box-shadow:6px 6px 0 var(--line)}
+.code h2{margin:0 0 10px;font:900 15px Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--yel)}
+.code .c{font:600 19px/28px ui-monospace,Menlo,Consolas,monospace;white-space:pre;min-height:28px;opacity:0;transition:opacity .3s,background .3s;border-radius:5px}
+.code .c.on{opacity:1}
+.code .c.hl{background:#5a4c18}
+/* tableau et bilan */
+.mrow{display:grid;grid-template-columns:120px 330px 1fr;align-items:center;gap:20px;padding:15px 0;border-top:2px solid var(--paper2)}
+.mrow b{font:1000 34px ui-monospace,Menlo,Consolas,monospace;background:var(--yel);border-radius:12px;text-align:center}
+.mrow span{font-weight:1000;font-size:26px}.mrow em{font-style:normal;font-weight:700;font-size:22px;color:var(--ink2)}
+.brow{display:grid;grid-template-columns:200px 250px 1fr;align-items:center;gap:20px;padding:10px 0;border-top:2px solid var(--ink)}
+.brow span{font-weight:1000;font-size:27px}.brow em{font-style:normal;font-weight:800;font-size:22px}
+.brow svg{width:200px;height:44px;overflow:visible;background:#fff;border-radius:10px}
+.q{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:center;padding:20px 0;border-top:2px solid var(--paper2);font-weight:900;font-size:26px}
+.q b{justify-self:stretch;text-align:center;background:var(--g1);border:2px solid var(--ink);border-radius:99px;padding:6px;font-size:23px}
+/* éléments mobiles */
+#fx{position:absolute;inset:0;pointer-events:none;z-index:7}
+.fly{position:absolute;left:0;top:0;border:2.5px solid var(--ink);border-radius:99px;padding:4px 16px;font:900 19px ui-monospace,Menlo,Consolas,monospace;background:var(--yel);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+.fly.b{background:var(--b1)}.fly.g{background:var(--g1)}
+#parts{position:absolute;left:0;right:0;top:737px;display:flex;justify-content:center;gap:8px}
+#parts span{border:2px solid var(--line);border-radius:99px;padding:3px 13px;font-weight:900;font-size:14px;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase}
+#parts span.on{background:var(--ink);border-color:var(--ink);color:var(--yel)}
+#subbar{position:absolute;left:40px;right:40px;top:776px;height:100px;background:var(--ink);border-radius:18px;display:flex;align-items:center;padding:0 20px 0 32px;gap:22px;z-index:8}
+#sub{flex:1;color:var(--paper);font-size:29px;font-weight:700;line-height:1.3;margin:0}
+#sub .k{color:var(--yel);font-weight:1000}
+.ctl{display:flex;align-items:center;gap:10px;flex:none}
+.ctl button{height:52px;min-width:52px;border-radius:99px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:900 17px Nunito,system-ui,sans-serif;cursor:pointer;padding:0 16px}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl #next{background:var(--yel);color:var(--ink);border-color:var(--yel);box-shadow:4px 4px 0 var(--paper);padding:0 22px}
+.ctl button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.num{color:var(--line);font-weight:900;font-size:15px;min-width:64px;text-align:center}
+.hint{position:absolute;right:44px;top:880px;font-size:13px;color:var(--ink3);font-weight:700}
+#VH_n{min-height:70px}
+#nh{text-transform:none;letter-spacing:0;font-size:20px;font-family:ui-monospace,Menlo,Consolas,monospace}
+#pausebadge{position:absolute;right:40px;top:92px;background:var(--yel);border:2px solid var(--ink);border-radius:99px;padding:3px 16px;font-weight:1000;font-size:14px;z-index:9;opacity:0}
+#pausebadge.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="eyebrow">BTS CIEL 2 · UML · Modélisation objet</div>
+  <h1>Le diagramme de classes</h1>
+  <div id="topic"></div>
+  <div id="scenes"></div>
+  <div id="fx"></div>
+  <div id="parts"></div>
+  <div id="subbar">
+    <p id="sub" aria-live="polite"></p>
+    <div class="ctl">
+      <button id="restart" title="Recommencer (touche Début)" aria-label="Recommencer">↺</button>
+      <button id="prev" title="Étape précédente (←)" aria-label="Étape précédente">←</button>
+      <button id="pause" title="Pause (P)" aria-label="Pause (P)" disabled>❚❚</button>
+      <span class="num" id="num"></span>
+      <button id="next" title="Étape suivante (→, espace)">Suivant →</button>
+      <button id="fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+    </div>
+  </div>
+  <div class="hint">→ / espace : étape suivante · P : pause · ← : retour · F : plein écran</div>
+  <div id="pausebadge">❚❚ PAUSE · P ou → pour reprendre</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+let scale=1;
+function fit(){scale=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${scale})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- construction des scènes ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const at=(x,y,w,h)=>`left:${x}px;top:${y}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}`;
+/* ligne : [signe, texte, attributs html] */
+const rows=(id,k,list)=>list.map((r,i)=>`<div class="r ${r[3]||''}" id="${id}_${k}${i}" ${r[2]||''}><i>${r[0]}</i><span>${r[1]}</span></div>`).join('');
+const uml=(id,x,y,w,name,a=[],o=[],cls='',extra='')=>`<div class="uml ${cls}" id="${id}" style="${at(x,y,w)}${extra}"><div class="nm" id="${id}_n">${name}</div><div class="at">${rows(id,'a',a)}</div><div class="op">${rows(id,'o',o)}</div></div>`;
+const obj=(id,x,y,w,t,body,cls='v')=>`<div class="obj ${cls}" id="${id}" style="${at(x,y,w)}"><u>${t}</u><p>${body}</p></div>`;
+const div=(id,cls,x,y,w,html,h)=>`<div class="a ${cls}" id="${id}" style="${at(x,y,w,h)}">${html}</div>`;
+/* lien : points de départ → arrivée ; le symbole est dessiné à l'arrivée */
+function link(id,pts,end='',cls=''){
+ const d='M'+pts.map(p=>p.join(' ')).join('L');
+ const [x2,y2]=pts[pts.length-1],[x1,y1]=pts[pts.length-2],L=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/L,v=(y2-y1)/L;
+ const P=(a,b)=>`${x2-a*u-b*v},${y2-a*v+b*u}`;
+ let h='';
+ if(end==='agg'||end==='comp')h=`<polygon class="hd" fill="${end==='comp'?'#16150F':'#fff'}" points="${P(0,0)} ${P(19,12)} ${P(38,0)} ${P(19,-12)}"/>`;
+ if(end==='gen')h=`<polygon class="hd" fill="#fff" points="${P(0,0)} ${P(26,17)} ${P(26,-17)}"/>`;
+ if(end==='dep')h=`<polyline class="hd" fill="none" points="${P(20,12)} ${P(0,0)} ${P(20,-12)}"/>`;
+ return `<g class="lk ${cls}" id="${id}"><path class="${end==='dep'?'dash':'ln'}" ${end==='dep'?'':'pathLength="1"'} d="${d}"/>${h}</g>`;
+}
+const scene=(id,html,links='')=>`<section class="scene" id="${id}"><svg class="links" viewBox="0 0 1600 730" aria-hidden="true">${links}</svg>${html}</section>`;
+const code=(id,x,y,w,title,lines)=>`<div class="code" id="${id}" style="${at(x,y,w)}"><h2>${title}</h2>${lines.map((l,i)=>`<div class="c" id="${id}_${i}">${esc(l)||' '}</div>`).join('')}</div>`;
+
+const CAR=`<svg viewBox="0 0 450 220" width="450" height="220" aria-label="Une voiture"><path d="M14 158v-38q4-22 40-28l50-8 52-48q12-10 32-10h110q22 0 38 16l42 44 42 10q18 6 18 26v36q0 10-12 10H26q-12 0-12-10z" fill="#fff" stroke="#16150F" stroke-width="4"/><path d="M122 86l44-40q7-6 18-6h46v46zM246 40h50q13 0 23 10l34 36H246z" fill="#d3e5f4" stroke="#16150F" stroke-width="3"/><path d="M238 94v70" stroke="#16150F" stroke-width="2.5"/><rect x="200" y="106" width="24" height="7" rx="3" fill="#16150F"/><rect x="404" y="110" width="30" height="14" rx="6" fill="#F6D77A" stroke="#16150F" stroke-width="2.5"/><g stroke="#16150F" stroke-width="5"><circle cx="106" cy="168" r="40" fill="#4A4840"/><circle cx="346" cy="168" r="40" fill="#4A4840"/><circle cx="106" cy="168" r="15" fill="#ECE9E0"/><circle cx="346" cy="168" r="15" fill="#ECE9E0"/></g></svg>`;
+
+const ATT=[['−','<span class="s">marque : String</span>'],['−','<span class="s">modele : String</span>'],['+','<span class="s">annee : int</span>'],['−','<span class="s">couleur : String</span>'],['−','<span class="s">kilometrage : double</span>'],['#','<span class="s">prix : int</span>']];
+const OPS=[['+','demarrer() : void'],['+','arreter() : void'],['+','accelerer() : void'],['+','calculerConsommation() : double']];
+const ATT2=[['−','marque : String = "Tesla"'],['−','modele : String'],['+','annee : int'],['−','couleur : String'],['−','kilometrage : double = 0'],['#','prix : int']];
+const OPS2=[['+','demarrer() : void'],['+','arreter() : void'],['+','accelerer() : void'],['+','calculerConsommation(litres : double,<br>km : double) : double']];
+const full=a=>a.map(r=>[r[0],r[1],r[2],'on']);
+
+/* 1 · la voiture et sa classe */
+const TAGS=[['Tesla',60,170],['Model 3',230,140],['2024',420,180],['blanche',50,242],['12 500 km',215,226],['38 000 €',385,258]];
+const ACTS=[['▶ Démarrer',50,555],['■ Arrêter',285,555],['⏫ Accélérer',50,622],['⛽ Consommation',285,622]];
+const S1=scene('s1',
+ div('car','',50,300,450,CAR)+
+ div('plate','',160,525,230,'<div style="text-align:center"></div>')+
+ TAGS.map((t,i)=>div('tag'+i,'tagc v',t[1],t[2],0,`<span class="pill">${t[0]}</span>`)).join('')+
+ ACTS.map((t,i)=>div('act'+i,'act v',t[1],t[2],210,`<span class="pill y">${t[0]}</span>`)).join('')+
+ uml('V',580,125,580,'<span class="v" id="vname">Voiture</span>',ATT.map(r=>['',r[1]]),OPS.map(r=>['',r[1]]),'v')+
+ div('c1','cap v',580,650,580,'')+
+ obj('o1',1210,190,340,'maVoiture : Voiture','marque = "Tesla"\nannee = 2024\nkilometrage = 12500')+
+ obj('o2',1210,430,340,'saVoiture : Voiture','marque = "Tesla"\nannee = 2022\nkilometrage = 48200')+
+ div('vsign','v',1205,116,355,'<b id="vs">+</b><span id="vt">public</span>')+
+ ['La classe Voiture elle-même|ses propres méthodes','Une sous-classe|VoitureSport, autre paquetage','Une voisine de paquetage|Garage, même paquetage','Toute autre classe|Assurance, autre paquetage'].map((t,i)=>{const [a,b]=t.split('|');return `<div class="who v" id="w${i}" style="top:${230+i*112}px"><b>?</b><span>${a}<small>${b}</small></span></div>`}).join('')+
+ ['type de l’attribut','valeur par défaut','paramètres : nom : type','type de retour'].map((t,i)=>div('an'+i,'v',[1210,1210,1210,1210][i],[200,285,510,600][i],0,`<span class="pill y">◀ ${t}</span>`)).join('')
+);
+
+/* 2 · du diagramme au code */
+const PY=['class Voiture:','    def __init__(self, modele: str, annee: int,','                 couleur: str, prix: int):','        self.__marque = "Tesla"','        self.__modele = modele','        self.annee = annee','        self.__couleur = couleur','        self.__kilometrage = 0.0','        self._prix = prix','','    def demarrer(self) -> None:','        print("La voiture démarre.")','    def arreter(self) -> None:','        print("La voiture s\'arrête.")','    def accelerer(self) -> None:','        print("La voiture accélère.")','    def calculerConsommation(self, litres: float,','                             km: float) -> float:','        return litres * 100 / km   # L/100 km'];
+const S2=scene('s2',uml('K',40,150,580,'Voiture',full(ATT2),full(OPS2))+code('py',690,108,870,'Python 3',PY));
+
+/* 3 · associations */
+const S3=scene('s3',
+ uml('CL',150,150,330,'Client',[['−','nom : String','','on'],['−','prenom : String','','on'],['−','id : int','','on']],[['+','getNom() : String','','on']])+
+ uml('CB',1100,150,350,'CompteBancaire',[['−','numero : String','','on'],['−','solde : double','','on']],[['+','getSolde() : double','','on']])+
+ div('rl1','role v',495,248,0,'propriétaire')+div('rl2','role v',1000,248,0,'comptes')+
+ div('m1','m v',500,182,0,'1')+div('m2','m v',1015,182,0,'1..*')+
+ obj('alice',170,460,290,'alice : Client','nom = "Martin"')+
+ [0,1,2].map(i=>obj('cpt'+i,1130,420+i*98,300,'c'+(i+1)+' : CompteBancaire',['solde = 1 250 €','solde = 80 €','solde = 5 600 €'][i])).join('')+
+ div('c3','cap v',480,590,600,''),
+ link('as1',[[480,222],[1100,222]])+[0,1,2].map(i=>link('lo'+i,[[462,508],[800,508],[800,455+i*98],[1128,455+i*98]])).join('')
+);
+const MU=[['1','exactement un','une voiture a 1 propriétaire'],['0..1','zéro ou un','une personne a 0..1 permis de conduire'],['0..*','zéro, un ou plusieurs','une personne possède 0..* voitures'],['1..*','au moins un','un client a 1..* comptes']];
+const S4=scene('s4',`<div class="card" style="${at(160,125,1280)}"><h2>La multiplicité : combien d’objets à ce bout du trait ?</h2>${MU.map((r,i)=>`<div class="mrow v" id="mu${i}"><b>${r[0]}</b><span>${r[1]}</span><em>${r[2]}</em></div>`).join('')}</div>`+
+ uml('PE',370,545,260,'Personne',[],[],'plain sm v')+uml('VO',970,545,260,'Voiture',[],[],'plain sm v')+
+ div('p1','m v',645,550,0,'1')+div('p2','m v',890,550,0,'0..*')+div('p3','role v',755,545,0,'possède ▶'),
+ link('as2',[[630,590],[970,590]]));
+const S5=scene('s5',
+ uml('RE',520,270,360,'Personne',[['−','nom : String','','on'],['−','prenom : String','','on']],[],'')+
+ div('f1','role v',905,215,0,'étudiant')+div('f2','m v',895,285,0,'*')+div('f3','role v',555,505,0,'professeur')+div('f4','m v',718,434,0,'*')+div('f5','role v',1070,420,0,'enseigne à ▶')+
+ obj('pr',160,170,270,'mme : Personne','rôle : professeur')+[0,1,2].map(i=>obj('et'+i,1250,150+i*170,270,'e'+(i+1)+' : Personne','rôle : étudiant')).join(''),
+ link('ref',[[880,330],[1050,330],[1050,560],[700,560],[700,426]]));
+
+/* 4 · agrégation et composition */
+const S6=scene('s6',
+ uml('EQ',230,200,290,'Équipe',[['−','nom : String','','on']],[],'sm')+uml('JO',1000,200,290,'Joueur',[['−','nom : String','','on']],[],'sm')+
+ div('a1','m v',570,205,0,'0..1')+div('a2','m v',920,205,0,'0..*')+
+ uml('EQ2',230,490,290,'Équipe B',[['−','nom : String','','on']],[],'sm v')+
+ obj('team',270,360,220,'a : Équipe','nom = "Les Aigles"')+
+ [0,1,2].map(i=>obj('jr'+i,640+i*250,450,220,'j'+(i+1)+' : Joueur','nom = "'+['Inès','Hugo','Sami'][i]+'"')).join('')+
+ div('s6s','stamp ok',830,645,0,'Les joueurs survivent')+
+ div('s6x','stamp',270,380,0,'DISSOUTE'),
+ link('ag',[[1000,245],[520,245]],'agg'));
+const S7=scene('s7',
+ uml('IM',230,170,320,'Immeuble',[['−','adresse : String','','on']],[],'sm')+uml('AP',1000,170,320,'Appartement',[['−','numero : int','','on']],[],'sm')+
+ div('b1','m v',600,175,0,'1')+div('b2','m v',920,175,0,'1..*')+
+ `<div class="a v" id="bat" style="${at(250,350,280,330)}"><svg width="280" height="330" viewBox="0 0 280 330" aria-label="Un immeuble"><path d="M20 60L140 8l120 52v262H20z" fill="#fff" stroke="#16150F" stroke-width="4"/><rect x="110" y="250" width="60" height="72" fill="#4A4840"/></svg></div>`+
+ [0,1,2].map(i=>obj('ap'+i,280,430+i*0,220,'','','v')).join('')+
+ div('s7x','stamp',245,470,0,'DÉMOLI')+
+ div('s7s','stamp',800,590,0,'Les appartements disparaissent avec lui'),
+ link('co',[[1000,215],[550,215]],'comp'));
+
+/* 5 · héritage */
+const S8=scene('s8',
+ uml('VH',560,112,430,'<span id="vhn">Vehicule</span>',[['−','marque : String'],['#','prix : int']],[['+','demarrer() : void'],['+','<em>nombreRoues() : int</em>']],'sm v')+
+ uml('VT',180,455,400,'Voiture',[['−','marque : String','','on'],['#','prix : int','','on'],['−','coffre : int','','on']],[['+','demarrer() : void','','on'],['+','nombreRoues() : int','','on'],['+','ouvrirCoffre() : void','','on']],'sm v')+
+ uml('MO',970,455,400,'Moto',[['−','marque : String','','on'],['#','prix : int','','on'],['−','bequille : bool','','on']],[['+','demarrer() : void','','on'],['+','nombreRoues() : int','','on'],['+','leverBequille() : void','','on']],'sm v')+
+ div('h1','stamp',620,520,0,'Écrit deux fois !')+
+ div('h2','stamp',1060,150,0,'new Vehicule()<br>IMPOSSIBLE')+
+ code('hp',40,108,490,'Python 3',[]),
+ link('g1',[[380,455],[380,385],[775,385],[775,335]],'gen')+link('g2',[[1170,455],[1170,385],[775,385],[775,335]],'gen'));
+const HP=['from abc import ABC, abstractmethod','','class Vehicule(ABC):          # abstraite','    @abstractmethod','    def nombreRoues(self) -> int: ...','','class Voiture(Vehicule):      # hérite','    def nombreRoues(self) -> int:','        return 4','','v = Voiture()     # autorisé','x = Vehicule()    # TypeError'];
+const S9=scene('s9',
+ code('hq',90,150,720,'Python 3 · l’héritage dans le code',HP)+
+ `<div class="card v" id="hc" style="${at(870,150,640)}"><h2>Ce que la fille reçoit</h2><p>✓ Les méthodes publiques <b>+</b> de Vehicule</p><p>✓ L’attribut protégé <b># prix</b> : directement utilisable</p><p>✕ L’attribut privé <b>− marque</b> : présent dans l’objet, mais pas accessible directement</p><p style="margin-top:18px">On lit la flèche : <b>« une Voiture est un Vehicule »</b>.</p></div>`);
+
+/* 6 · dépendance */
+const S10=scene('s10',
+ uml('CO',200,200,520,'Commande',[['−','numero : int','','on'],['−','date : String','','on']],[['+','calculerTVA(p : Produit) : double','','on']],'')+
+ uml('PD',1070,200,340,'Produit',[['−','nom : String','','on'],['−','prix : double','','on']],[['+','getPrix() : double','','on']],'')+
+ div('use','role v',835,222,0,'«use»')+
+ obj('clou',1110,500,270,'clavier : Produit','prix = 30,0')+
+ `<div class="card v" id="dc" style="${at(200,450,640)}"><h2>Pendant l’appel de calculerTVA(clavier)</h2><p id="dt"></p></div>`,
+ link('dep',[[720,260],[1070,260]],'dep'));
+
+/* 7 · contraintes et membres de classe */
+const S11=scene('s11',
+ uml('GA',380,150,640,'Gasoil',[['−','quantite : double {quantite &lt; 100}'],['−','<u>prixParLitre : double = 1.23</u>']],[['+','setQuantite(q : double) : void'],['+','getQuantite() : double {query}'],['+','<u>fixePrix(prix : double) : void</u>']],'')+
+ `<div class="card v" id="note" style="${at(1100,165,400)}"><h2 id="nh"></h2><p id="np"></p></div>`+
+ div('call','v',150,545,0,'<span class="pill y mono" id="callt">setQuantite(150)</span>')+
+ div('s11s','stamp',560,560,0,'REFUSÉ : 150 n’est pas &lt; 100'));
+
+/* 8 · bilan */
+const ic=(end)=>`<svg viewBox="0 0 200 44">${link('',[[14,22],[186,22]],end,'on')}</svg>`;
+const BIL=[['','Association','« connaît » : relation durable'],['agg','Agrégation','« contient » : la partie survit au tout'],['comp','Composition','« est fait de » : la partie meurt avec le tout'],['gen','Héritage','« est un » : la fille reprend la mère'],['dep','Dépendance','« utilise » : le temps d’une méthode']];
+const S12=scene('s12',`<div class="card" style="${at(150,115,1300)};background:var(--yel)"><h2 style="color:var(--ink)">À retenir · le symbole est du côté du tout (losange) ou de la mère (triangle)</h2>${BIL.map((r,i)=>`<div class="brow v" id="bi${i}">${ic(r[0])}<span>${r[1]}</span><em>${r[2]}</em></div>`).join('')}</div>`);
+const QU=[['Un livre et ses pages : on jette le livre.','Composition ◆ côté Livre'],['Une playlist et ses chansons : on supprime la playlist.','Agrégation ◇ côté Playlist'],['Un chien et un animal.','Héritage : Chien est un Animal'],['Imprimante.imprimer(d : Document), sans garder d.','Dépendance «use»']];
+const S13=scene('s13',`<div class="card" style="${at(150,130,1300)}"><h2>À vous : quelle relation ?</h2>${QU.map((r,i)=>`<div class="q"><span>${r[0]}</span><b class="v" id="qa${i}">${r[1]}</b></div>`).join('')}</div>`);
+
+const TEMPLATE=S1+S2+S3+S4+S5+S6+S7+S8+S9+S10+S11+S12+S13;
+const PARTS=['La classe','Visibilité','Détails & code','Associations','Tout / partie','Héritage','Dépendance','Contraintes','Bilan'];
+$('#parts').innerHTML=PARTS.map(p=>`<span>${p}</span>`).join('');
+
+/* ---------- moteur d'étapes (repris de « Les VLAN ») ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fast=RM,running=false,step=0,nav=false,paused=false,frozen=[];
+const pend=new Set();
+const D=ms=>fast?1:ms;
+function startT(o){o.t0=performance.now();o.t=setTimeout(()=>{pend.delete(o);o.r()},o.rem)}
+const wait=ms=>fast?Promise.resolve():new Promise(r=>{const o={r,rem:ms,t:null};pend.add(o);if(!paused)startT(o)});
+function pause(){if(paused||!running)return;paused=true;pend.forEach(o=>{if(o.t!=null){clearTimeout(o.t);o.t=null;o.rem=Math.max(0,o.rem-(performance.now()-o.t0))}});
+ frozen=document.getAnimations().filter(a=>a.playState==='running');frozen.forEach(a=>a.pause());pui()}
+function resume(){if(!paused)return;paused=false;frozen.forEach(a=>a.play());frozen=[];pend.forEach(o=>{if(o.t==null)startT(o)});pui()}
+function pui(){const b=$('#pause');b.textContent=paused?'▶':'❚❚';b.disabled=!running&&!paused;$('#pausebadge').classList.toggle('show',paused)}
+const isCss=a=>(window.CSSAnimation&&a instanceof CSSAnimation)||(window.CSSTransition&&a instanceof CSSTransition);
+function skip(){resume();fast=true;pend.forEach(o=>{clearTimeout(o.t);o.r()});pend.clear();document.getAnimations().forEach(a=>{if(!isCss(a))a.finish()})}
+
+/* ---------- outils ---------- */
+const E=x=>typeof x==='string'?document.getElementById(x):x;
+const on=(...ids)=>ids.forEach(i=>E(i).classList.add('on'));
+const off=(...ids)=>ids.forEach(i=>E(i).classList.remove('on'));
+const cls=(i,c,v=true)=>E(i).classList.toggle(c,v);
+const html=(i,h)=>E(i).innerHTML=h;
+const show=id=>{$$('.scene').forEach(s=>s.classList.toggle('on',s.id===id))};
+function pos(el){const r=E(el).getBoundingClientRect(),s=stage.getBoundingClientRect();return [(r.left+r.width/2-s.left)/scale,(r.top+r.height/2-s.top)/scale]}
+/* un morceau vole de sa source visible jusqu'à sa place */
+async function fly(text,from,to,ms=900,c='',reveal=true){
+ if(!fast){
+  const a=pos(from),b=pos(to),f=document.createElement('div');f.className='fly '+c;f.textContent=text;$('#fx').append(f);
+  const T=p=>`translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`;
+  const an=f.animate([{transform:T(a)},{transform:T([(a[0]+b[0])/2,Math.min(a[1],b[1])-45])},{transform:T(b)}],{duration:ms,easing:'ease-in-out',fill:'forwards'});
+  try{await an.finished}catch(e){}f.remove();
+ }
+ if(reveal)on(to);
+}
+async function seq(ids,ms=260){for(const i of ids){on(i);await wait(ms)}}
+const lines=(id,a,b)=>Array.from({length:b-a+1},(_,i)=>`${id}_${a+i}`);
+async function vis(sign,name,flags,list){
+ html('vs',sign);html('vt',name);on('vsign');
+ for(let i=0;i<4;i++){const w=E('w'+i);w.classList.remove('yes','no');w.querySelector('b').textContent='?'}
+ $$('#V .r').forEach(r=>r.classList.remove('hl'));
+ for(const r of list){await fly(sign,'vs',r,550,'',false);E(r).querySelector('i').textContent=sign;cls(r,'hl')}
+ for(let i=0;i<4;i++){const w=E('w'+i);w.classList.add(flags[i]?'yes':'no');w.querySelector('b').textContent=flags[i]?'✓':'✕';await wait(420)}
+}
+const mark=(...ids)=>{$$('.uml .r').forEach(r=>r.classList.remove('hl'));ids.forEach(i=>cls(i,'hl'))};
+
+function reset(){
+ document.getAnimations().forEach(a=>{if(!isCss(a))a.cancel()});
+ pend.forEach(o=>clearTimeout(o.t));pend.clear();paused=false;frozen=[];
+ $('#fx').innerHTML='';$('#scenes').innerHTML=TEMPLATE;
+ [0,1,2].forEach(i=>{const e=E('ap'+i);e.style.cssText=at(270,[395,480,565][i],240);e.innerHTML=`<u>appt ${i+1} : Appartement</u><p>numero = ${[101,201,301][i]}</p>`});
+ html('hp','');E('hp').style.display='none';
+ show('s1');
+}
+
+/* ---------- étapes ---------- */
+const STEPS=[
+{p:0,t:'Une voiture réelle',sub:"Voici une voiture. Comment la [décrire à un programme] ? Avec un diagramme de classes.",run:async()=>{}},
+{p:0,t:'La classe',sub:"Une [classe] est un moule. On la dessine en [trois compartiments] ; en haut, son nom, avec une majuscule.",run:async()=>{
+ on('V');await wait(600);await fly('Voiture','car','vname',1000)}},
+{p:0,t:'Les attributs',sub:"Au milieu, les [attributs] : les informations que [chaque voiture] retient, avec un nom et un type.",run:async()=>{
+ on('V','vname');await seq(TAGS.map((_,i)=>'tag'+i),200);await wait(500);
+ const n=['marque : String','modele : String','annee : int','couleur : String','kilometrage : double','prix : int'];
+ for(let i=0;i<6;i++){await fly(n[i],'tag'+i,'V_a'+i,750)}}},
+{p:0,t:'Les méthodes',sub:"En bas, les [méthodes] : ce qu'une voiture [sait faire]. Les parenthèses les signalent.",run:async()=>{
+ await seq(ACTS.map((_,i)=>'act'+i),200);await wait(400);
+ for(let i=0;i<4;i++)await fly(OPS[i][1].split(' ')[0],'act'+i,'V_o'+i,750,'b')}},
+{p:0,t:'Classe et objets',sub:"La classe n'est pas une voiture. Chaque voiture fabriquée avec ce moule est un [objet] (une instance).",run:async()=>{
+ await fly('moule Voiture','V_n','o1',1100,'b');await wait(300);await fly('moule Voiture','V_n','o2',1100,'b')}},
+{p:1,t:'Qui peut toucher ?',sub:"Qui a le droit d'utiliser un membre ? C'est la [visibilité] (encapsulation), notée par un signe devant la ligne.",run:async()=>{
+ off('o1','o2',...TAGS.map((_,i)=>'tag'+i),...ACTS.map((_,i)=>'act'+i));await wait(400);await seq(['w0','w1','w2','w3'])}},
+{p:1,t:'+ public',sub:"[+ public] : visible par tout le monde. C'est le cas des méthodes de Voiture et de l'attribut annee.",run:async()=>{
+ off('o1','o2');await vis('+','public',[1,1,1,1],['V_a2','V_o0','V_o1','V_o2','V_o3'])}},
+{p:1,t:'− privé',sub:"[− privé] : visible [seulement dans la classe]. marque, modele, couleur et kilometrage sont protégés des autres.",run:async()=>{
+ await vis('−','privé (private)',[1,0,0,0],['V_a0','V_a1','V_a3','V_a4'])}},
+{p:1,t:'# protégé',sub:"[# protégé] : la classe [et ses sous-classes]. Le prix sera utilisable par une VoitureSport.",run:async()=>{
+ await vis('#','protégé (protected)',[1,1,0,0],['V_a5'])}},
+{p:1,t:'~ paquetage',sub:"[~ paquetage] : toutes les classes du [même paquetage] (un dossier de classes). Ici, aucun membre ne l'utilise.",run:async()=>{
+ await vis('~','paquetage (package)',[1,0,1,0],[])}},
+{p:2,t:'Types',sub:"Après les deux-points : [le type] d'un attribut. Après les parenthèses : le [type de retour] ; void = rien.",run:async()=>{
+ off('vsign','w0','w1','w2','w3');mark('V_a0','V_o3');await wait(400);E('an0').style.top='188px';E('an3').style.top=(pos('V_o3')[1]-20)+'px';on('an0');await wait(700);on('an3')}},
+{p:2,t:'Valeurs par défaut',sub:"Après le signe =, la [valeur par défaut] : toute nouvelle voiture démarre avec elle.",run:async()=>{
+ off('an0','an3');mark();E('an1').style.top='188px';on('an1');
+ await fly('= "Tesla"','an1','V_a0',900,'',false);E('V_a0').querySelector('span').innerHTML=ATT2[0][1];mark('V_a0');await wait(500);
+ await fly('= 0','an1','V_a4',900,'',false);E('V_a4').querySelector('span').innerHTML=ATT2[4][1];mark('V_a0','V_a4')}},
+{p:2,t:'Paramètres',sub:"Entre les parenthèses, les [paramètres] : ce qu'il faut fournir à la méthode, écrit [nom : type].",run:async()=>{
+ off('an1');mark();E('an2').style.top=(pos('V_o3')[1]-20)+'px';on('an2');
+ await fly('litres : double, km : double','an2','V_o3',1100,'',false);E('V_o3').querySelector('span').innerHTML=OPS2[3][1];mark('V_o3')}},
+{p:2,t:'Le nom devient une classe',sub:"Le diagramme se [traduit en code]. Le nom de la classe donne la ligne [class Voiture].",run:async()=>{
+ show('s2');await wait(700);mark('K_n');await fly('Voiture','K_n','py_0',1100)}},
+{p:2,t:'Les attributs',sub:"Les attributs naissent dans [__init__]. En Python, [__] marque le privé et [_] le protégé.",run:async()=>{
+ mark();await seq(lines('py',1,2),200);
+ for(let i=0;i<6;i++){mark('K_a'+i);await fly(ATT2[i][0]+' '+ATT2[i][1].split(' ')[0],'K_a'+i,'py_'+(3+i),700)}mark()}},
+{p:2,t:'Les méthodes',sub:"Chaque méthode devient une [fonction de la classe]. 30 litres pour 500 km donnent [6 L/100 km].",run:async()=>{
+ const at_=[10,12,14,16];for(let i=0;i<4;i++){mark('K_o'+i);await fly(OPS[i][1].split('(')[0]+'()','K_o'+i,'py_'+at_[i],700,'b');on('py_'+(at_[i]+1));if(i===3){await wait(200);on('py_18')}}mark()}},
+{p:3,t:'Association',sub:"Une [association] est une relation [durable] entre deux classes : un simple trait continu.",run:async()=>{
+ show('s3');await wait(800);on('as1');await wait(1000);on('rl1','rl2');html('c3','Le client connaît ses comptes,<br>chaque compte connaît son propriétaire.');on('c3')}},
+{p:3,t:'Multiplicité',sub:"Combien ? Un client a [un ou plusieurs] comptes ; un compte a [exactement un] propriétaire.",run:async()=>{
+ off('c3');on('alice');await wait(500);for(let i=0;i<3;i++){on('cpt'+i,'lo'+i);await wait(600)}
+ await fly('3 comptes : 1..*','cpt1','m2',1000);await wait(300);await fly('1 seul : 1','alice','m1',1000)}},
+{p:3,t:'Lire les bouts',sub:"La multiplicité s'écrit au [bout du trait] : elle compte les objets de la classe [située de ce côté].",run:async()=>{
+ show('s4');await wait(600);await seq(['mu0','mu1','mu2','mu3'],550);on('PE','VO','as2');await wait(700);await fly('1','mu0','p1',800);await fly('0..*','mu2','p2',800);on('p3')}},
+{p:3,t:'Association réflexive',sub:"Une association [réflexive] relie une classe [à elle-même]. Les [rôles] disent qui est qui.",run:async()=>{
+ show('s5');await wait(800);on('pr');await wait(400);await seq(['et0','et1','et2'],300);await wait(500);on('ref');await wait(1000);
+ await fly('professeur','pr','f3',900);await fly('étudiant','et0','f1',900);on('f2','f4','f5')}},
+{p:4,t:'Agrégation',sub:"[Agrégation] : une classe en [contient] d'autres. On la note par un [losange vide], du côté du tout.",run:async()=>{
+ show('s6');await wait(800);on('ag');await wait(1000);on('a1','a2','team');await wait(400);await seq(['jr0','jr1','jr2'],300)}},
+{p:4,t:'Le test de la suppression',sub:"On dissout l'équipe : les joueurs [continuent d'exister] et peuvent rejoindre une autre équipe.",run:async()=>{
+ on('s6x');await wait(900);cls('team','gone');off('s6x');await wait(900);on('EQ2');await wait(400);
+ for(let i=0;i<3;i++){const e=E('jr'+i);e.style.transform=`translateY(${95}px)`;await wait(350)}await wait(500);on('s6s')}},
+{p:4,t:'Composition',sub:"[Composition] : une agrégation [forte]. Le [losange plein] est du côté du composite, ici l'immeuble.",run:async()=>{
+ show('s7');await wait(800);on('co');await wait(1000);on('b1','b2','bat');await wait(500);await seq(['ap0','ap1','ap2'],350)}},
+{p:4,t:'Le test de la suppression',sub:"On démolit l'immeuble : ses appartements [disparaissent avec lui]. Ils ne vivent pas sans le tout.",run:async()=>{
+ on('s7x');await wait(1000);off('s7x');for(const i of ['bat','ap2','ap1','ap0']){cls(i,'gone');await wait(250)}await wait(900);on('s7s')}},
+{p:5,t:'Le problème',sub:"Une voiture et une moto : marque, prix, demarrer()… Les [mêmes lignes] sont écrites [deux fois].",run:async()=>{
+ show('s8');await wait(600);on('VT','MO');await wait(900);mark('VT_a0','VT_a1','VT_o0','VT_o1','MO_a0','MO_a1','MO_o0','MO_o1');await wait(700);on('h1')}},
+{p:5,t:'La classe mère',sub:"On remonte ce qui est commun dans une [classe mère] : Vehicule.",run:async()=>{
+ off('h1');on('VH');await wait(600);
+ const m=[['a0','− marque'],['a1','# prix'],['o0','demarrer()'],['o1','nombreRoues()']];
+ for(const [k,t] of m){fly(t,'MO_'+k,'MO_'+k,1,'',false);await fly(t,'VT_'+k,'VH_'+k,800)}
+ for(const k of ['VT_a0','VT_a1','VT_o0','MO_a0','MO_a1','MO_o0']){E(k).style.display='none'}mark()}},
+{p:5,t:'Généralisation',sub:"[Héritage] : un trait plein et un [triangle vide] vers la mère. « Une Voiture [est un] Vehicule. »",run:async()=>{
+ on('g1');await wait(900);on('g2')}},
+{p:5,t:'Classe abstraite',sub:"nombreRoues() n'a pas de réponse pour un véhicule « en général » : classe [abstraite], nom en [italique].",run:async()=>{
+ const n=E('VH_n');await fly('abstraite','VH_o1','VH_n',900,'b');n.innerHTML='<em>Vehicule</em><small>{abstract}</small>';mark('VH_o1','VT_o1','MO_o1');await wait(800);on('h2')}},
+{p:5,t:'Dans le code',sub:"Une classe abstraite [ne crée aucun objet] ; chaque fille doit [écrire] la méthode manquante.",run:async()=>{
+ show('s9');await wait(600);await seq(lines('hq',0,11),230);on('hc')}},
+{p:6,t:'Dépendance',sub:"[Dépendance] : une classe en [utilise] une autre, par exemple reçue en [paramètre] d'une méthode.",run:async()=>{
+ show('s10');await wait(800);mark('CO_o0');await wait(700);on('dep','use')}},
+{p:6,t:'Un lien temporaire',sub:"La commande reçoit le produit, calcule, puis [l'oublie]. Le produit, lui, continue d'exister.",run:async()=>{
+ on('dep','use','clou','dc');html('dt','1. La méthode reçoit l’objet <b>clavier</b>.');await fly('p = clavier','clou','CO_o0',1400,'b',false);mark('CO_o0');
+ html('dt','2. Elle appelle <b>p.getPrix()</b> : 30,0.');await wait(1400);await fly('6,0 (TVA 20 %)','CO_o0','dt',1200,'g',false);
+ html('dt','3. Elle renvoie <b>6,0</b>. Fin de l’appel : <b>aucun attribut ne garde p</b>.');mark()}},
+{p:7,t:'Contrainte',sub:"Une [contrainte] est une condition écrite entre [accolades], en français ou dans un langage formel (OCL).",run:async()=>{
+ show('s11');await wait(600);await seq(['GA_a0','GA_o0'],300);mark('GA_a0');html('nh','{quantite < 100}');html('np','La pompe doit fournir moins de 100 litres.');on('note');await wait(1000);on('call');await wait(600);await fly('150','callt','GA_a0',1100,'',false);on('s11s')}},
+{p:7,t:'{query}',sub:"[{query}] : la méthode [lit] l'objet sans jamais le modifier.",run:async()=>{
+ off('call','s11s','note');await wait(400);on('GA_o1');mark('GA_o1');html('nh','{query}');html('np','getQuantite() consulte la quantité : aucun attribut ne change.');on('note');await fly('42.0','GA_a0','GA_o1',1200,'g',false)}},
+{p:7,t:'Membre de classe',sub:"[Souligné] = membre [de classe] (static) : une seule valeur, partagée par tous les objets Gasoil.",run:async()=>{
+ off('note');await wait(400);on('GA_a1','GA_o2');mark('GA_a1','GA_o2');html('nh','souligné');html('np','Un seul prix au litre : fixePrix(1.30) le change pour tous les objets à la fois.');on('note')}},
+{p:8,t:'À retenir',sub:"Cinq relations, cinq dessins. Le [trait] et son [extrémité] disent tout.",run:async()=>{
+ show('s12');await wait(600);await seq(['bi0','bi1','bi2','bi3','bi4'],450)}},
+{p:8,t:'Quiz',sub:"À vous : [quelle relation] pour chacun de ces quatre cas ?",run:async()=>{show('s13')}},
+{p:8,t:'Corrigé',sub:"Posez-vous trois questions : [« est un » ?] [« fait partie de » ?] [« survit-il au tout » ?]",run:async()=>{
+ for(let i=0;i<4;i++){on('qa'+i);await wait(700)}}}
+];
+const N=STEPS.length;
+const K=s=>s.replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>');
+function ui(){$('#num').textContent=`${step} / ${N-1}`;$('#prev').disabled=step===0;$('#next').disabled=step===N-1;$('#next').textContent=step===0?'Commencer →':'Suivant →';
+ $$('#parts span').forEach((s,i)=>s.classList.toggle('on',i===STEPS[step].p))}
+function setSub(i){$('#sub').innerHTML=K(STEPS[i].sub);$('#topic').textContent=STEPS[i].t}
+async function play(i){running=true;fast=RM;setSub(i);ui();pui();try{await STEPS[i].run()}catch(e){console.error(e)}running=false;fast=RM;pui()}
+async function next(){if(paused){resume();return}if(nav)return;if(running){skip();return}if(step>=N-1)return;step++;await play(step)}
+async function goto(n){
+ if(nav)return;nav=true;
+ resume();if(running){skip();while(running)await new Promise(r=>setTimeout(r,20))}
+ stage.classList.add('instant');fast=true;reset();running=true;
+ for(let i=1;i<=n;i++){try{await STEPS[i].run()}catch(e){console.error(e)}}
+ running=false;step=n;setSub(n);fast=RM;ui();pui();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('instant')));nav=false;
+}
+const prev=()=>{if(step>0)goto(step-1)};
+const btn=(id,f)=>$(id).addEventListener('click',e=>{e.stopPropagation();f()});
+btn('#next',next);btn('#prev',prev);btn('#pause',()=>paused?resume():pause());btn('#restart',()=>goto(0));
+function fullscreen(){const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen?.().catch(()=>{})}
+btn('#fs',fullscreen);
+stage.addEventListener('click',e=>{if(!e.target.closest('button'))next()});
+addEventListener('keydown',e=>{
+ const k=e.key;
+ if(e.target.closest?.('button')&&(k===' '||k==='Enter'))return;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home'){e.preventDefault();goto(0)}
+ else if(k==='f'||k==='F')fullscreen();
+ else if(k==='p'||k==='P'||k==='MediaPlayPause'){e.preventDefault();paused?resume():pause()}
+});
+reset();setSub(0);ui();
+window.__goto=goto;window.__state=()=>({step,running,N});
+}
+</script>
+</body>
+</html>
