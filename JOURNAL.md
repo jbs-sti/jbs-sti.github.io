@@ -55,7 +55,8 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   domaine `uml` dans le schéma). Chapitres `01-diagramme-cas-utilisation`,
   `02-diagramme-classe`, `03-diagramme-sequence` ; seul le 02 a une
   ressource : `cours-diagramme-classe-anime` (animation 37 étapes + page
-  Codex), branche `cours/bts2-uml-diagramme-classe`, PR ouverte, brouillon.
+  Codex), PR #146 fusionnée ; mise en ligne (`draft: false`) en cours
+  (branche `cours/bts2-uml-diagramme-classe-publier`, PR ouverte).
   **À faire** : cours des chapitres 01 et 03 ; dans le PDF, pas de
   caractères `─ ◇ ▶` en code (absents de la police à chasse fixe).
 
@@ -1621,3 +1622,13 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 - Contrôles : `verifier_sources.py` 0 erreur ; rendu `-M draft:false` de la
   ressource et des index sans erreur ; HTML, PDF (5 pages) et animation
   présents dans `_site/`. `verifier_site.py` ignore la ressource (brouillon).
+
+### 2026-12-03 — cours/bts2-uml-diagramme-classe-publier
+
+- Autorisation de l'enseignant, après fusion de la PR #146 : « mets en
+  ligne ».
+- `cours-diagramme-classe-anime` : `draft: false` ; aucune autre ressource
+  modifiée.
+- Contrôles : `quarto render` de la ressource et des index sans erreur ;
+  `verifier_site.py` OK pour sa page HTML et son PDF (5 pages). Les autres
+  erreurs du contrôle viennent du rendu local partiel.
