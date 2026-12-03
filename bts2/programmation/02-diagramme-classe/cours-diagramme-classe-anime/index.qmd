@@ -80,7 +80,7 @@ L'**encapsulation** limite l'accès aux membres. Le signe précède chaque ligne
 Une association représente une relation durable : un client possède des comptes. Un trait continu relie `Client` et `CompteBancaire`.
 
 ```text
-Client  1  propriétaire ───────── comptes  1..*  CompteBancaire
+Client  1  proprietaire --------- comptes  1..*  CompteBancaire
 ```
 
 `Client` possède les attributs privés `nom : String`, `prenom : String`, `id : int` et la méthode publique `getNom() : String`. `CompteBancaire` possède `numero : String`, `solde : double`, privés, et `getSolde() : double`, publique.
@@ -100,9 +100,9 @@ Pour lire une multiplicité :
 | `0..*` | zéro, un ou plusieurs | Une personne possède 0..* voitures |
 | `1..*` | au moins un | Un client a 1..* comptes |
 
-Dans `Personne  1 ── possède ▶ ── 0..*  Voiture`, chaque voiture a une personne propriétaire. Une personne peut posséder plusieurs voitures ou aucune.
+Dans `Personne  1 --- possede --- 0..*  Voiture` (sens de lecture : une personne possède des voitures), chaque voiture a une personne propriétaire. Une personne peut posséder plusieurs voitures ou aucune.
 
-Une association peut relier une classe à elle-même : `Personne` « enseigne à ▶ » `Personne`. Les rôles sont « professeur » et « étudiant », avec `*` à chaque extrémité. Cela signifie zéro, une ou plusieurs personnes de chaque côté.
+Une association peut relier une classe à elle-même : `Personne` « enseigne à » `Personne` (sens de lecture : du professeur vers l'étudiant). Les rôles sont « professeur » et « étudiant », avec `*` à chaque extrémité. Cela signifie zéro, une ou plusieurs personnes de chaque côté.
 
 ### Tout et partie
 
@@ -199,7 +199,7 @@ Pour chaque cas, nommez la relation et indiquez le sens du symbole :
 2. Une playlist contient des chansons. On supprime la playlist, les chansons restent.
 3. Un chien est un animal.
 4. `Imprimante.imprimer(d : Document)` utilise `d` sans le garder.
-5. Dans `Équipe 0..1 ◇── 0..* Joueur`, combien d'équipes un joueur peut-il avoir ? Combien de joueurs une équipe peut-elle avoir ?
+5. Dans `Equipe 0..1 <>-- 0..* Joueur` (losange vide côté Équipe), combien d'équipes un joueur peut-il avoir ? Combien de joueurs une équipe peut-elle avoir ?
 
 **Corrigé :**
 
