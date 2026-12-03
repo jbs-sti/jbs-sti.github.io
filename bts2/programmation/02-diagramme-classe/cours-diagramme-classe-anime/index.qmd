@@ -1,0 +1,228 @@
+---
+title: "Cours animé — Le diagramme de classes"
+description: "Lire et dessiner un diagramme de classes UML : classe, visibilité, associations, agrégation, composition, héritage et dépendance, un clic par étape."
+type: cours
+domaine: programmation
+chapitre: "02 — Diagramme de classe"
+categories: [cours, programmation]
+mots-cles: [UML, diagramme de classes, classe, objet, visibilité, multiplicité, agrégation, composition, héritage, dépendance, animation]
+objectifs:
+  - "Lire une classe UML : nom, attributs, méthodes, visibilité, types."
+  - "Traduire une classe UML en classe Python."
+  - "Choisir et dessiner la bonne relation entre deux classes : association, agrégation, composition, héritage, dépendance."
+prerequis:
+  - "Bases de Python : variables, types, fonctions"
+duree: "45 min"
+order: 10
+date-modified: 2026-12-03
+draft: true
+lang: fr
+resources:
+  - fichiers/
+---
+
+## Objectifs et prérequis
+
+Vous allez lire une classe UML, la traduire en Python et choisir les relations entre classes. Vous connaissez les variables, les types et les fonctions Python.
+
+## Situation de départ
+
+Comment décrire plusieurs voitures sans répéter leur structure ? Une **classe** est un moule : elle décrit leurs données et leurs actions. Chaque voiture fabriquée avec ce moule est un **objet**, ou une instance.
+
+Ainsi, `maVoiture : Voiture` a pour marque « Tesla », année 2024 et kilométrage 12 500. `saVoiture : Voiture` a pour marque « Tesla », année 2022 et kilométrage 48 200. Ce sont deux objets distincts de la même classe.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/animation-diagramme-classe.html" title="Animation : le diagramme de classes, étape par étape" style="width:100%;aspect-ratio:16/9;border:2px solid #16150F;border-radius:12px" allow="fullscreen" allowfullscreen></iframe>
+```
+
+[Ouvrir l’animation seule](fichiers/animation-diagramme-classe.html){target="_blank"}. Cliquez dans l’image pour avancer. Au clavier : flèche droite (suite), flèche gauche (retour), `P` (pause), `F` (plein écran).
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+**Animation en ligne :** <https://jbs-sti.github.io/bts2/programmation/02-diagramme-classe/cours-diagramme-classe-anime/fichiers/animation-diagramme-classe.html>. La suite de ce document en reprend toutes les étapes.
+
+:::
+
+## Comprendre le mécanisme
+
+### Classe et visibilité
+
+La classe `Voiture` rassemble ce que les voitures possèdent et ce qu'elles font. Elle ne représente pas une voiture particulière.
+
+![Classe Voiture complète en notation UML.](img/voiture.svg){fig-alt="Trois compartiments : nom Voiture ; attributs privés marque, modele, couleur, kilometrage, public annee et protégé prix ; méthodes publiques demarrer, arreter, accelerer et calculerConsommation avec leurs types et paramètres." width=95%}
+
+Pour lire une classe :
+
+1. Lisez son nom, qui commence par une majuscule.
+2. Repérez les **attributs** dans le compartiment central : `nom : type`.
+3. Repérez les **méthodes** en bas : leurs parenthèses contiennent les paramètres `nom : type`.
+4. Après les parenthèses, lisez le type de retour : `void` signifie aucun retour. Après `=`, lisez la valeur par défaut.
+
+Les types UML présentés ici ne sont pas ceux d'un langage précis. Par exemple, `String` et `double` deviennent `str` et `float` en Python.
+
+L'**encapsulation** limite l'accès aux membres. Le signe précède chaque ligne :
+
+| Signe | Visibilité | Accès dans l'exemple |
+|:---|:---|:---|
+| `+` | public | Tous : `annee` et les méthodes |
+| `−` | privé | La classe `Voiture` seule : `marque`, `modele`, `couleur`, `kilometrage` |
+| `#` | protégé | La classe et ses sous-classes : `prix`, utilisable par `VoitureSport` |
+| `~` | paquetage | Les classes du même paquetage, un dossier de classes ; aucun membre ici |
+
+`Voiture` accède à ses membres privés. `VoitureSport`, sous-classe dans un autre paquetage, accède à `prix`, mais pas directement aux membres privés. `Garage`, voisine du même paquetage, peut accéder aux membres publics et de paquetage. Aucun membre n’étant de paquetage ici, elle accède seulement à `annee` et aux méthodes publiques. `Assurance`, dans un autre paquetage, accède aussi aux membres publics.
+
+### Associations et multiplicités
+
+Une association représente une relation durable : un client possède des comptes. Un trait continu relie `Client` et `CompteBancaire`.
+
+```text
+Client  1  proprietaire --------- comptes  1..*  CompteBancaire
+```
+
+`Client` possède les attributs privés `nom : String`, `prenom : String`, `id : int` et la méthode publique `getNom() : String`. `CompteBancaire` possède `numero : String`, `solde : double`, privés, et `getSolde() : double`, publique.
+
+L'objet `alice : Client`, de nom « Martin », possède `c1`, `c2` et `c3 : CompteBancaire`, de soldes respectifs 1 250 €, 80 € et 5 600 €.
+
+Pour lire une multiplicité :
+
+1. Choisissez un objet à une extrémité.
+2. Lisez la multiplicité à l'autre bout du trait : elle compte les objets de la classe de ce côté.
+3. Ici, un client possède `1..*` comptes ; chaque compte a `1` propriétaire.
+
+| Multiplicité | Sens | Exemple |
+|:---|:---|:---|
+| `1` | exactement un | Une voiture a 1 propriétaire |
+| `0..1` | zéro ou un | Une personne a 0..1 permis de conduire |
+| `0..*` | zéro, un ou plusieurs | Une personne possède 0..* voitures |
+| `1..*` | au moins un | Un client a 1..* comptes |
+
+Dans `Personne  1 --- possede --- 0..*  Voiture` (sens de lecture : une personne possède des voitures), chaque voiture a une personne propriétaire. Une personne peut posséder plusieurs voitures ou aucune.
+
+Une association peut relier une classe à elle-même : `Personne` « enseigne à » `Personne` (sens de lecture : du professeur vers l'étudiant). Les rôles sont « professeur » et « étudiant », avec `*` à chaque extrémité. Cela signifie zéro, une ou plusieurs personnes de chaque côté.
+
+### Tout et partie
+
+Une équipe contient des joueurs. Si l'équipe « Les Aigles » est dissoute, Inès, Hugo et Sami continuent d'exister : c'est une **agrégation**. Le losange vide est du côté du tout : `Équipe` porte `0..1`, `Joueur` porte `0..*`.
+
+Un immeuble est fait d'appartements. Si l'immeuble est démoli, les appartements 101, 201 et 301 disparaissent avec lui : c'est une **composition**. Le losange plein est du côté du composite `Immeuble` (`− adresse : String`). La multiplicité de ce côté est `1` ; du côté `Appartement` (`− numero : int`), elle est `1..*`.
+
+Pour choisir :
+
+1. Identifiez le tout et la partie.
+2. La partie survit-elle au tout ? Si oui, utilisez l'agrégation ; sinon, la composition.
+3. Placez le losange du côté du tout : vide pour l'équipe, plein pour l'immeuble.
+
+### Héritage
+
+`Voiture` et `Moto` répètent `marque`, `prix` et `demarrer()`. On place ces membres communs dans la classe mère `Vehicule`. Une voiture **est un** véhicule.
+
+`Vehicule` contient `− marque : String`, `# prix : int`, `+ demarrer() : void` et `+ nombreRoues() : int`, cette dernière en italique. `Voiture` ajoute `− coffre : int` et `+ ouvrirCoffre() : void` ; `Moto` ajoute `− bequille : bool` et `+ leverBequille() : void`.
+
+Tracez un trait plein de chaque classe fille vers la mère, avec un triangle vide pointant vers `Vehicule`. La fille reçoit les méthodes publiques et utilise directement `# prix`. L'attribut privé `− marque` existe dans l'objet, mais la fille n'y accède pas directement.
+
+Une **méthode abstraite** s’écrit en italique et n’a pas de corps. Combien de roues possède un véhicule en général ? Il n’y a pas de réponse unique. La méthode abstraite `nombreRoues()` rend `Vehicule` abstraite. Une classe **abstraite** porte un nom en italique et ne permet pas de créer directement un objet. Chaque fille concrète écrit la méthode abstraite manquante.
+
+### Dépendance
+
+Une commande peut calculer à partir d'un produit sans le conserver. `Commande` contient `− numero : int`, `− date : String` et `+ calculerTVA(p : Produit) : double`. `Produit` contient `− nom : String`, `− prix : double` et `+ getPrix() : double`.
+
+La commande reçoit `clavier : Produit`, de prix 30,0, le temps de la méthode, puis l'oublie. C'est une **dépendance** : une flèche ouverte en pointillés, marquée `«use»`, va de `Commande` vers `Produit`.
+
+### Contraintes et membres de classe
+
+Une contrainte précise une règle à respecter. Dans `Gasoil`, `− quantite : double {quantite < 100}` refuse `setQuantite(150)` : 150 n'est pas inférieur à 100. Une contrainte entre accolades peut être écrite en français ou en OCL (*Object Constraint Language*, le langage de contraintes d’UML).
+
+La classe comprend aussi `− prixParLitre : double = 1.23`, `+ setQuantite(q : double) : void`, `+ getQuantite() : double {query}` et `+ fixePrix(prix : double) : void`. `{query}` indique que la méthode lit l'objet sans le modifier. `prixParLitre` et `fixePrix` sont soulignés : ce sont des membres de **classe** (`static`). `prixParLitre` a une seule valeur, 1.23, partagée par tous les objets `Gasoil` ; `fixePrix` la change pour tous. `quantite`, non soulignée, a une valeur propre à chaque objet.
+
+## Observer et appliquer
+
+**Python 3 — annotations de type.** Voici comment traduire `Voiture` :
+
+1. Le nom de la classe donne `class Voiture:`.
+2. Chaque attribut devient `self.<nom>` dans `__init__` : ajoutez `__` pour `−` et `_` pour `#`. Les attributs `marque` et `kilometrage` reçoivent leur valeur par défaut et ne sont pas des paramètres de `__init__`.
+3. Chaque méthode devient un `def` avec `self` en premier paramètre. Le type `void` devient `None` et `double` devient `float`.
+
+La traduction donne :
+
+```python
+class Voiture:
+    def __init__(self, modele: str, annee: int,
+                 couleur: str, prix: int):
+        self.__marque = "Tesla"
+        self.__modele = modele
+        self.annee = annee
+        self.__couleur = couleur
+        self.__kilometrage = 0.0
+        self._prix = prix
+
+    def demarrer(self) -> None:
+        print("La voiture démarre.")
+    def arreter(self) -> None:
+        print("La voiture s'arrête.")
+    def accelerer(self) -> None:
+        print("La voiture accélère.")
+    def calculerConsommation(self, litres: float,
+                             km: float) -> float:
+        return litres * 100 / km   # L/100 km
+```
+
+En Python, `__` marque le privé par renommage de l'attribut ; `_` avertit que le membre est protégé. Ce sont des conventions : Python n'interdit pas vraiment l'accès. `None` indique ici l'absence de valeur de retour. Pour 30 L sur 500 km, la méthode calcule 30 × 100 / 500 = 6 L/100 km.
+
+**Python 3 — héritage et classe abstraite :**
+
+```python
+from abc import ABC, abstractmethod
+
+class Vehicule(ABC):          # abstraite
+    @abstractmethod
+    def nombreRoues(self) -> int: ...
+
+class Voiture(Vehicule):      # hérite
+    def nombreRoues(self) -> int:
+        return 4
+
+v = Voiture()     # autorisé
+x = Vehicule()    # TypeError
+```
+
+`Voiture` fournit `nombreRoues` : son objet peut être créé. `Vehicule` reste abstraite : sa création provoque une erreur.
+
+## Exercices de vérification
+
+Pour chaque cas, nommez la relation et indiquez le sens du symbole :
+
+1. Un livre contient des pages. On jette le livre et ses pages disparaissent.
+2. Une playlist contient des chansons. On supprime la playlist, les chansons restent.
+3. Un chien est un animal.
+4. `Imprimante.imprimer(d : Document)` utilise `d` sans le garder.
+5. Dans `Equipe 0..1 <>-- 0..* Joueur` (losange vide côté Équipe), combien d'équipes un joueur peut-il avoir ? Combien de joueurs une équipe peut-elle avoir ?
+
+**Corrigé :**
+
+1. Composition : losange plein côté `Livre`.
+2. Agrégation : losange vide côté `Playlist`.
+3. Héritage : triangle vide vers `Animal`, la classe mère.
+4. Dépendance `«use»` : flèche en pointillés de `Imprimante` vers `Document`.
+5. Un joueur a zéro ou une équipe ; une équipe a zéro, un ou plusieurs joueurs.
+
+## Synthèse
+
+![Les cinq relations UML et leurs symboles.](img/relations.svg){fig-alt="Association : trait continu. Agrégation : losange vide côté tout, trait vers la partie. Composition : losange plein côté tout, trait vers la partie. Héritage : trait continu de la fille et triangle vide vers la mère. Dépendance : pointillés de la classe utilisatrice et flèche ouverte vers la classe utilisée, étiquetés use." width=95%}
+
+| Relation | Lecture | Sens |
+|:---|:---|:---|
+| Association | connaît | relation durable |
+| Agrégation | contient | la partie survit au tout |
+| Composition | est fait de | la partie disparaît avec le tout |
+| Héritage | est un | la fille reprend la mère |
+| Dépendance | utilise | le temps d'une méthode |
+
+Pour choisir, demandez-vous : « est un ? », puis « fait partie de ? », puis « la partie survit-elle au tout ? ». Placez le losange côté tout et le triangle côté mère.
+
+## Pour aller plus loin
+
+La [spécification UML 2.5.1 de l'OMG](https://www.omg.org/spec/UML/2.5.1/) détaille les classes et leurs relations. La [documentation Python sur les classes abstraites](https://docs.python.org/3/library/abc.html) explique le module `abc`.
