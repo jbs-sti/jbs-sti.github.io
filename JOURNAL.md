@@ -50,6 +50,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
+  2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
+  domaine `uml` dans le schéma). Chapitres `01-diagramme-cas-utilisation`,
+  `02-diagramme-classe`, `03-diagramme-sequence` ; seul le 02 a une
+  ressource : `cours-diagramme-classe-anime` (animation 37 étapes + page
+  Codex), branche `cours/bts2-uml-diagramme-classe`, PR ouverte, brouillon.
+  **À faire** : cours des chapitres 01 et 03 ; dans le PDF, pas de
+  caractères `─ ◇ ▶` en code (absents de la police à chasse fixe).
+
 - SNT, thème Internet (`snt/03-internet/`, demande du 2026-12-02, plan validé
   pas à pas avec l'enseignant) : **3 livrets** de 1 h 30 — (1) paquets,
   adresses IP, DNS ; (2) routage, TTL, TCP ; (3) supports physiques,
@@ -1589,3 +1598,26 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   Texte non réécrit, Codex non lancé.
 - Contrôles : `verifier_sources.py` et `verifier_site.py` 0 erreur, rendu
   HTML et PDF (2 pages), première étape de l'animation jouée sans erreur.
+
+### 2026-12-03 — cours/bts2-uml-diagramme-classe
+
+- Demande de l'enseignant (2026-12-02) : section UML en BTS2, animation du
+  diagramme de classes d'après `4-Diagramme de classeVF.odp`. Le domaine
+  `uml` manquant au schéma, l'enseignant a choisi le 2026-12-03 de ranger
+  l'UML dans `bts2/programmation/` ; plan validé.
+- `scripts/nouveau.py` a créé `cours-cours-diagramme-classe-anime` (préfixe
+  de type doublé) : dossier renommé à la main. Index du domaine et des
+  chapitres 01 à 03 créés et titres corrigés (chapitres 01 et 03 vides :
+  avertissement de liste vide au rendu, attendu).
+- Animation recopiée de `.review/uml-diagramme-classe/` (37 étapes, police
+  Nunito et licence OFL). Page rédigée par Codex (`draft: true`), deux SVG
+  (`voiture.svg`, `relations.svg`).
+- Signalement unique (10 constats) : accès de Garage, signatures
+  incomplètes, méthode abstraite, membre de classe, méthode de traduction
+  UML → Python, OCL, question 5 redondante, espaces insécables, étiquettes
+  et hauteur des SVG ; tous traités. Contrôle du PDF en échec ensuite
+  (`─ ◇ ▶` imprimés en blanc dans le code) : renvoyé à Codex, traité en
+  ASCII.
+- Contrôles : `verifier_sources.py` 0 erreur ; rendu `-M draft:false` de la
+  ressource et des index sans erreur ; HTML, PDF (5 pages) et animation
+  présents dans `_site/`. `verifier_site.py` ignore la ressource (brouillon).
