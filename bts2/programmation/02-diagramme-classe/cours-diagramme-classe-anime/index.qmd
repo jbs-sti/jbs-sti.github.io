@@ -29,7 +29,7 @@ Vous allez lire une classe UML, la traduire en Python et choisir les relations e
 
 Comment décrire plusieurs voitures sans répéter leur structure ? Une **classe** est un moule : elle décrit leurs données et leurs actions. Chaque voiture fabriquée avec ce moule est un **objet**, ou une instance.
 
-Ainsi, `maVoiture : Voiture` a pour marque « Tesla », année 2024 et kilométrage 12500. `saVoiture : Voiture` a pour marque « Tesla », année 2022 et kilométrage 48200. Ce sont deux objets distincts de la même classe.
+Ainsi, `maVoiture : Voiture` a pour marque « Tesla », année 2024 et kilométrage 12 500. `saVoiture : Voiture` a pour marque « Tesla », année 2022 et kilométrage 48 200. Ce sont deux objets distincts de la même classe.
 
 ::: {.content-visible when-format="html"}
 
@@ -73,7 +73,7 @@ L'**encapsulation** limite l'accès aux membres. Le signe précède chaque ligne
 | `#` | protégé | La classe et ses sous-classes : `prix`, utilisable par `VoitureSport` |
 | `~` | paquetage | Les classes du même paquetage, un dossier de classes ; aucun membre ici |
 
-`Voiture` accède à ses membres privés. `VoitureSport`, sous-classe dans un autre paquetage, accède à `prix`, mais pas directement aux membres privés. `Garage`, voisine du même paquetage, accède aux membres publics et à ceux de paquetage. `Assurance`, dans un autre paquetage, accède aux membres publics.
+`Voiture` accède à ses membres privés. `VoitureSport`, sous-classe dans un autre paquetage, accède à `prix`, mais pas directement aux membres privés. `Garage`, voisine du même paquetage, peut accéder aux membres publics et de paquetage. Aucun membre n’étant de paquetage ici, elle accède seulement à `annee` et aux méthodes publiques. `Assurance`, dans un autre paquetage, accède aussi aux membres publics.
 
 ### Associations et multiplicités
 
@@ -120,11 +120,11 @@ Pour choisir :
 
 `Voiture` et `Moto` répètent `marque`, `prix` et `demarrer()`. On place ces membres communs dans la classe mère `Vehicule`. Une voiture **est un** véhicule.
 
-`Vehicule` contient `− marque : String`, `# prix : int`, `+ demarrer() : void` et `+ nombreRoues() : int`, cette dernière en italique. `Voiture` ajoute `− coffre : int` et `+ ouvrirCoffre()` ; `Moto` ajoute `− bequille : bool` et `+ leverBequille()`.
+`Vehicule` contient `− marque : String`, `# prix : int`, `+ demarrer() : void` et `+ nombreRoues() : int`, cette dernière en italique. `Voiture` ajoute `− coffre : int` et `+ ouvrirCoffre() : void` ; `Moto` ajoute `− bequille : bool` et `+ leverBequille() : void`.
 
 Tracez un trait plein de chaque classe fille vers la mère, avec un triangle vide pointant vers `Vehicule`. La fille reçoit les méthodes publiques et utilise directement `# prix`. L'attribut privé `− marque` existe dans l'objet, mais la fille n'y accède pas directement.
 
-Une classe **abstraite** porte un nom en italique et ne permet pas de créer directement un objet. Chaque fille concrète écrit la méthode abstraite manquante.
+Une **méthode abstraite** s’écrit en italique et n’a pas de corps. Combien de roues possède un véhicule en général ? Il n’y a pas de réponse unique. La méthode abstraite `nombreRoues()` rend `Vehicule` abstraite. Une classe **abstraite** porte un nom en italique et ne permet pas de créer directement un objet. Chaque fille concrète écrit la méthode abstraite manquante.
 
 ### Dépendance
 
@@ -134,13 +134,19 @@ La commande reçoit `clavier : Produit`, de prix 30,0, le temps de la méthode, 
 
 ### Contraintes et membres de classe
 
-Une contrainte précise une règle à respecter. Dans `Gasoil`, `− quantite : double {quantite < 100}` refuse `setQuantite(150)` : 150 n'est pas inférieur à 100. Une contrainte entre accolades peut être écrite en français ou en OCL.
+Une contrainte précise une règle à respecter. Dans `Gasoil`, `− quantite : double {quantite < 100}` refuse `setQuantite(150)` : 150 n'est pas inférieur à 100. Une contrainte entre accolades peut être écrite en français ou en OCL (*Object Constraint Language*, le langage de contraintes d’UML).
 
-La classe comprend aussi `− prixParLitre : double = 1.23`, `+ setQuantite(q : double) : void`, `+ getQuantite() : double {query}` et `+ fixePrix(prix : double) : void`. `{query}` indique que la méthode lit l'objet sans le modifier. `prixParLitre` et `fixePrix` sont soulignés : ce sont des membres de **classe** (`static`). La valeur du prix est partagée par tous les objets.
+La classe comprend aussi `− prixParLitre : double = 1.23`, `+ setQuantite(q : double) : void`, `+ getQuantite() : double {query}` et `+ fixePrix(prix : double) : void`. `{query}` indique que la méthode lit l'objet sans le modifier. `prixParLitre` et `fixePrix` sont soulignés : ce sont des membres de **classe** (`static`). `prixParLitre` a une seule valeur, 1.23, partagée par tous les objets `Gasoil` ; `fixePrix` la change pour tous. `quantite`, non soulignée, a une valeur propre à chaque objet.
 
 ## Observer et appliquer
 
-**Python 3 — annotations de type.** Traduisez les attributs et méthodes de `Voiture` :
+**Python 3 — annotations de type.** Voici comment traduire `Voiture` :
+
+1. Le nom de la classe donne `class Voiture:`.
+2. Chaque attribut devient `self.<nom>` dans `__init__` : ajoutez `__` pour `−` et `_` pour `#`. Les attributs `marque` et `kilometrage` reçoivent leur valeur par défaut et ne sont pas des paramètres de `__init__`.
+3. Chaque méthode devient un `def` avec `self` en premier paramètre. Le type `void` devient `None` et `double` devient `float`.
+
+La traduction donne :
 
 ```python
 class Voiture:
@@ -193,7 +199,7 @@ Pour chaque cas, nommez la relation et indiquez le sens du symbole :
 2. Une playlist contient des chansons. On supprime la playlist, les chansons restent.
 3. Un chien est un animal.
 4. `Imprimante.imprimer(d : Document)` utilise `d` sans le garder.
-5. Combien de comptes un client possède-t-il dans l'exemple ? Combien de propriétaires a un compte ?
+5. Dans `Équipe 0..1 ◇── 0..* Joueur`, combien d'équipes un joueur peut-il avoir ? Combien de joueurs une équipe peut-elle avoir ?
 
 **Corrigé :**
 
@@ -201,11 +207,11 @@ Pour chaque cas, nommez la relation et indiquez le sens du symbole :
 2. Agrégation : losange vide côté `Playlist`.
 3. Héritage : triangle vide vers `Animal`, la classe mère.
 4. Dépendance `«use»` : flèche en pointillés de `Imprimante` vers `Document`.
-5. Un client possède `1..*` comptes ; un compte a `1` propriétaire.
+5. Un joueur a zéro ou une équipe ; une équipe a zéro, un ou plusieurs joueurs.
 
 ## Synthèse
 
-![Les cinq relations UML et leurs symboles.](img/relations.svg){fig-alt="Association : trait continu. Agrégation : losange vide côté tout. Composition : losange plein côté tout. Héritage : trait continu et triangle vide vers la mère. Dépendance : pointillés et flèche ouverte vers la classe utilisée, étiquetés use." width=95%}
+![Les cinq relations UML et leurs symboles.](img/relations.svg){fig-alt="Association : trait continu. Agrégation : losange vide côté tout, trait vers la partie. Composition : losange plein côté tout, trait vers la partie. Héritage : trait continu de la fille et triangle vide vers la mère. Dépendance : pointillés de la classe utilisatrice et flèche ouverte vers la classe utilisée, étiquetés use." width=95%}
 
 | Relation | Lecture | Sens |
 |:---|:---|:---|
