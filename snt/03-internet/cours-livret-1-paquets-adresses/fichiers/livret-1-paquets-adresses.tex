@@ -181,7 +181,7 @@ c) Quel changement a lieu en 1983 ?
 \end{minipage}
 \aretenir{Internet relie des réseaux sans chef central. Le Web est un service qui utilise Internet.}
 \sect{2. L'adresse IP}
-Pour livrer un paquet, il faut désigner la bonne machine, comme pour une adresse postale.
+Pour envoyer des données à une machine, il faut la désigner, comme pour une adresse postale.
 Deux machines d'un même réseau ne doivent pas avoir la même adresse.
 Dans nos exemples, les trois premiers nombres désignent le réseau (la rue), le dernier la machine (le numéro).
 
@@ -231,6 +231,8 @@ Toutes les commandes ci-dessous se tapent dans le \textbf{terminal simulé de la
 \item Dans « 2 Tester », choisis PC-01 dans la liste « Poste ». Dans « Terminal », saisis \texttt{ipconfig}, puis \texttt{ping 192.168.1.20}.
 \end{enumerate}
 \voir{Le ping réussit. Dans « Échanges », repère une ligne ICMP.}
+La source est la machine qui envoie ; la destination est celle qui reçoit. ICMP est le protocole (ensemble de règles) des messages envoyés par la commande \texttt{ping} : la requête et la réponse.
+
 a) Relève les adresses source et destination d'une ligne ICMP.
 \reponse{1}{Requête : source 192.168.1.10, destination 192.168.1.20 ; pour la réponse, c'est l'inverse.}
 \end{minipage}
@@ -238,7 +240,7 @@ a) Relève les adresses source et destination d'une ligne ICMP.
 \textbf{Suite de l'activité 1.2.} Dans « 1 Construire », ajoute un troisième PC relié au switch. Donne-lui l'adresse \texttt{192.168.2.30}. Depuis le premier PC, teste \texttt{ping 192.168.2.30}.
 \voir{La transmission a échoué. Défaillance générale. Cherche du côté de la passerelle.}
 b) Pourquoi ? Quel équipement faudra-t-il pour relier ces deux réseaux ?
-\reponse{1}{Le PC ne sait pas à qui confier un paquet destiné à un autre réseau : il faut une passerelle, c’est-à-dire un routeur (livret 2).}
+\reponse{2}{Le PC ne sait pas à qui confier un paquet destiné à un autre réseau : il faut une passerelle, c’est-à-dire un routeur (livret 2).}
 \ensei{Vérifier que les équipements sont allumés. Une ligne ICMP peut être une requête ou une réponse : les adresses sont inversées.}
 \end{minipage}
 \aretenir{Une adresse IPv4 identifie une machine sur un réseau. Dans nos exemples, les trois premiers nombres désignent le réseau.}
@@ -246,7 +248,7 @@ b) Pourquoi ? Quel équipement faudra-t-il pour relier ces deux réseaux ?
 Une ligne est partagée par des milliers d'utilisateurs. Une vidéo de 300 Mo envoyée d'un bloc occuperait la ligne pendant tout son transfert ; si un seul octet est abîmé, il faudrait tout renvoyer.
 \par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}
 \motsproposes{paquets • contenu • adresses}
-Les données sont découpées en \trou[2cm]{paquets} de taille limitée. Chacun transporte un \trou[2cm]{contenu} et des \trou[2cm]{adresses}. Texte, image, son ou vidéo utilisent la même organisation.
+Les données sont découpées en \trou[2cm]{paquets} de taille limitée. Chacun transporte un \trou[2cm]{contenu} et des \trou[2cm]{adresses}. Ce sont les adresses IP source et destination. Texte, image, son ou vidéo utilisent la même organisation.
 \end{minipage}
 \Needspace{11\baselineskip}
 \begin{docbox}{Document 2 — Un paquet, représentation simplifiée}
@@ -286,7 +288,7 @@ C & \rule{0pt}{9mm}\rep{192.168.1.10} & \rep{192.168.1.20} & \rep{3} & \rep{AMI}
 b) Les paquets arrivent dans l'ordre 3, 1, 2. Comment Bilal retrouve-t-il le message ?
 \reponse{1}{Il les remet dans l'ordre grâce au numéro : BONJOUR AMI.}
 c) Une photo de 3 Mo contient 3~000~000 octets. Dans un modèle où chaque paquet transporte 1~500 octets de contenu, combien faut-il de paquets ? Pose ton calcul.
-\reponse{1}{3~000~000 ÷ 1~500 = 2~000 paquets. Ce modèle ignore la place de l'en-tête.}
+\reponse{2}{3~000~000 ÷ 1~500 = 2~000 paquets. Ce modèle ignore la place de l'en-tête.}
 \ensei{Faire distinguer le modèle de calcul et la limite habituelle d'un paquet IP : les en-têtes occupent aussi de la place. Le numéro dessiné est une simplification, pas un champ présent dans tous les paquets IP.}
 \end{minipage}
 \aretenir{Un paquet transporte un morceau de données et des informations pour sa livraison. Le découpage permet de partager la ligne et de limiter les renvois en cas d'erreur.}
@@ -318,9 +320,9 @@ a) Quelle adresse correspond à \texttt{www.lasallesaintdenis.com} ?
 b) Quel nom correspond à \texttt{8.8.8.8} ?
 \reponse{1}{dns.google.}
 c) Pourquoi plusieurs adresses pour \texttt{www.education.gouv.fr} ?
-\reponse{1}{Plusieurs serveurs peuvent répondre et répartir la charge.}
+\reponse{2}{Plusieurs serveurs peuvent répondre et répartir la charge.}
 d) Pourquoi Wikipédia renvoie-t-il d'abord un autre nom ?
-\reponse{1}{fr.wikipedia.org est un alias, un autre nom pour dyna.wikimedia.org.}
+\reponse{2}{fr.wikipedia.org est un alias, un autre nom pour dyna.wikimedia.org.}
 \end{minipage}
 \par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}
 \activite{Activité 1.5 — Utiliser un DNS dans le simulateur}
@@ -332,7 +334,7 @@ Reprends le réseau de l'activité 1.2.
 \item Dans « 2 Tester », sélectionne le premier PC. Dans le terminal simulé, saisis \texttt{ipconfig /all}. Relève l'adresse de son serveur DNS.
 \reponse{1}{192.168.1.50.}
 \item Saisis \texttt{nslookup www.monlycee.fr}. Ouvre « Échanges » et relève la requête DNS et sa réponse.
-\reponse{1}{Requête : adresse de www.monlycee.fr ? Réponse : www.monlycee.fr = 192.168.1.50.}
+\reponse{2}{Requête : adresse de www.monlycee.fr ? Réponse : www.monlycee.fr = 192.168.1.50.}
 \item Dans « Navigateur », ouvre \texttt{www.monlycee.fr}.
 \end{enumerate}
 \voir{La page affiche le titre et le texte choisis sur le serveur.}
