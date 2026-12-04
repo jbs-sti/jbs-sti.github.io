@@ -60,6 +60,12 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   **À faire** : cours des chapitres 01 et 03 ; dans le PDF, pas de
   caractères `─ ◇ ▶` en code (absents de la police à chasse fixe).
 
+- SNT Internet, livret 1 (demande du 2026-12-04, branche
+  `cours/snt-internet-livret1-ip`, PR ouverte) : marges de 10 mm, blocs non
+  coupés (5 pages), section « L'adresse IP » en schémas, activité 1.2
+  déplacée après l'IP (Alice et Bilal, trois paquets à compléter) ;
+  animation alignée. Le livret est en ligne : visible dès la fusion.
+
 - SNT, thème Internet (`snt/03-internet/`, demande du 2026-12-02, plan validé
   pas à pas avec l'enseignant) : **3 livrets** de 1 h 30 — (1) paquets,
   adresses IP, DNS ; (2) routage, TTL, TCP ; (3) supports physiques,
@@ -459,6 +465,19 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   graphique ; un thème compte pour un sujet si une question demande ce
   savoir, pas s'il est seulement cité. Les corrigés des annales ne sont pas
   lus (consigne de l'enseignant).
+
+## 2026-12-04 — SNT Internet livret 1 : mise en page et adresse IP
+
+Demande de l'enseignant (plan validé, « oui, lance ») : réduire les marges
+pour éviter les blocs coupés, placer l'activité 1.2 après l'adresse IP avec
+un scénario à paquets à compléter, rendre l'explication de l'IP plus
+visuelle. Codex a modifié le livret (premier jet puis un tour de constats) ;
+Claude Code a mis l'animation en accord (23 écrans, test Playwright sans
+erreur, pause et retour). `verifier_sources.py` : 0 erreur ; rendu HTML et
+PDF présents. Reste visible : 5 pages avec du blanc en bas des pages 2, 4
+et 5 ; le « À retenir » de la section 3 tombe en haut de la page 4. Le
+premier lancement de Codex est resté bloqué sur l'entrée standard :
+ajouter `< /dev/null` à la commande.
 
 ## Historique
 
