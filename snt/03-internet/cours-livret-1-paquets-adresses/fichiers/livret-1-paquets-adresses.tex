@@ -2,7 +2,7 @@
 % Professeur : xelatex -jobname=livret-1-prof "\def\PROF{1}\input{livret-1-paquets-adresses.tex}"
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[a4paper,margin=18mm,top=22mm,headheight=14pt]{geometry}
+\usepackage[a4paper,left=10mm,right=10mm,top=16mm,bottom=11mm,headheight=14pt]{geometry}
 \usepackage{fontspec}
 \setmainfont{Latin Modern Roman}
 \setmonofont{Latin Modern Mono}
@@ -57,7 +57,7 @@
 
 % ---------- Titres de section (numérotation manuelle, globale aux 4 livrets)
 \newcommand{\sect}[1]{%
-  \par\addvspace{10pt}%
+  \par\Needspace{5\baselineskip}\addvspace{10pt}%
   {\color{navy}\Large\bfseries #1\par}\vspace{3pt}%
   {\color{navy}\hrule height 0.6pt}\vspace{6pt}}
 \newcommand{\soussect}[1]{\par\addvspace{6pt}{\color{navy}\large\bfseries #1\par}\vspace{3pt}}
@@ -155,19 +155,22 @@ Tu vas découvrir comment les données circulent et comment les machines se trou
 \begin{tcolorbox}[enhanced,colback=white,colframe=navy!60,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=4pt,bottom=4pt,title={\textbf{Avant de commencer}},coltitle=navy,colbacktitle=bleuclair,fonttitle=\normalsize]
 Relis le § 2 du livret 1 du Web (Web et Internet) et son encadré À retenir.
 \end{tcolorbox}
-\ensei{Minutage indicatif : section 1, 10 min ; section 2, 15 min ; section 3, 30 min ; section 4, 35 min. Prévoir un accès au simulateur et accompagner la construction du réseau.}
+\ensei{Minutage indicatif : section 1, 10 min ; section 2, 10 min ; section 3, 35 min ; section 4, 35 min. Prévoir un accès au simulateur et accompagner la construction du réseau.}
 \sect{1. Internet, un réseau de réseaux}
 Comment relier des machines différentes dans le monde entier sans chef central ?
 Par exemple, ton ordinateur peut joindre un serveur situé dans un autre pays.
 Des réseaux reliés entre eux rendent cet échange possible.
+\noindent\begin{minipage}{\linewidth}
 \motsproposes{Internet • Web • réseaux • service}
 \trou[2.2cm]{Internet} relie des \trou[2.2cm]{réseaux} du monde entier. Le \trou[2.2cm]{Web} est un \trou[2.2cm]{service} qui utilise Internet, comme le courriel, les jeux en ligne ou la visioconférence.
+\end{minipage}
 \Needspace{8\baselineskip}
 \begin{docbox}{Document 1 — Quelques repères historiques}
 \textbf{Fin 1969} : premiers échanges sur ArpaNet aux États-Unis.\\
 \textbf{1971} : lancement en France de Cyclades, projet de Louis Pouzin ; les paquets y circulent indépendamment.\\
 \textbf{1\textsuperscript{er} janvier 1983} : ArpaNet adopte TCP/IP ; cette date est retenue comme naissance d'Internet.
 \end{docbox}
+\noindent\begin{minipage}{\linewidth}
 \activite{Activité 1.1 — Lire les repères}
 a) Où et quand ont lieu les premiers échanges sur ArpaNet ?
 \reponse{1}{Aux États-Unis, fin 1969.}
@@ -175,43 +178,101 @@ b) Que fait circuler Cyclades ?
 \reponse{1}{Des paquets indépendants.}
 c) Quel changement a lieu en 1983 ?
 \reponse{1}{ArpaNet adopte TCP/IP.}
+\end{minipage}
 \aretenir{Internet relie des réseaux sans chef central. Le Web est un service qui utilise Internet.}
 \sect{2. Découper en paquets}
 Une ligne est partagée par des milliers d'utilisateurs. Une vidéo de 300 Mo envoyée d'un bloc occuperait la ligne pendant tout son transfert ; si un seul octet est abîmé, il faudrait tout renvoyer.
+\noindent\begin{minipage}{\linewidth}
 \motsproposes{paquets • contenu • adresses}
 Les données sont découpées en \trou[2cm]{paquets} de taille limitée. Chacun transporte un \trou[2cm]{contenu} et des \trou[2cm]{adresses}. Texte, image, son ou vidéo utilisent la même organisation.
+\end{minipage}
 \Needspace{11\baselineskip}
 \begin{docbox}{Document 2 — Un paquet, représentation simplifiée}
 \centering
 \begin{tikzpicture}[font=\small]
-\draw (0,0) rectangle (15,1.3);
-\draw (3.4,0) -- (3.4,1.3) (7,0) -- (7,1.3) (9,0) -- (9,1.3);
-\node[align=center] at (1.7,.65) {Adresse\\ source};
-\node[align=center] at (5.2,.65) {Adresse\\ destination};
-\node[align=center] at (8,.65) {Numéro};
-\node[align=center] at (12,.65) {Contenu\\ (morceau du fichier)};
-\node[font=\footnotesize] at (4.5,-.35) {En-tête : informations de livraison et d'ordre};
+\path (0,0) -- (\linewidth,0);
+\draw (0,0) rectangle (\linewidth,1.3);
+\draw (.23\linewidth,0) -- (.23\linewidth,1.3) (.47\linewidth,0) -- (.47\linewidth,1.3) (.60\linewidth,0) -- (.60\linewidth,1.3);
+\node[align=center] at (.115\linewidth,.65) {Adresse\\ source};
+\node[align=center] at (.35\linewidth,.65) {Adresse\\ destination};
+\node[align=center] at (.535\linewidth,.65) {Numéro};
+\node[align=center] at (.80\linewidth,.65) {Contenu\\ (morceau du fichier)};
+\node[font=\footnotesize] at (.30\linewidth,-.35) {En-tête : informations de livraison et d'ordre};
 \end{tikzpicture}
 \end{docbox}
 Le numéro permet de remettre les morceaux dans l'ordre à l'arrivée (tu verras au livret 2 qui s'en charge). Sur un réseau local, un paquet fait en général 1 500 octets au plus.
-\activite{Activité 1.2 — Découper et calculer (sans ordinateur)}
-a) Découpe « BONJOUR AMI » en trois morceaux. Pour chacun, écris un numéro, la source A, la destination B et le contenu.
-\reponse{2}{Par exemple : 1, A, B, BON ; 2, A, B, JOUR ; 3, A, B, AMI.}
-b) Une photo de 3 Mo contient 3 000 000 octets. Dans un modèle où chaque paquet transporte 1 500 octets de contenu, combien faut-il de paquets ? Pose ton calcul.
-\reponse{2}{3 000 000 ÷ 1 500 = 2 000 paquets. Ce modèle ignore la place de l'en-tête.}
-\ensei{Faire distinguer le modèle de calcul et la limite habituelle d'un paquet IP : les en-têtes occupent aussi de la place. Le numéro dessiné est une simplification, pas un champ présent dans tous les paquets IP.}
 \aretenir{Un paquet transporte un morceau de données et des informations pour sa livraison. Le découpage permet de partager la ligne et de limiter les renvois en cas d'erreur.}
 \sect{3. L'adresse IP}
-Pour livrer un paquet, il faut désigner la bonne machine, comme pour une adresse postale. Sur un réseau, deux machines ne doivent pas avoir la même adresse.
-Par exemple, \texttt{192.168.1.10} désigne un PC dans notre réseau local.
-Une adresse \textbf{IPv4} comporte quatre nombres de 0 à 255 séparés par des points. Elle comprend 32 bits : cela donne $2^{32} = 4\,294\,967\,296$ adresses, soit environ 4,3 milliards. IPv6 utilise des adresses plus longues car IPv4 ne suffit plus.
-Avec le masque \texttt{255.255.255.0}, les trois premiers nombres désignent le réseau ; le dernier désigne la machine.
+Pour livrer un paquet, il faut désigner la bonne machine, comme pour une adresse postale.
+Deux machines d'un même réseau ne doivent pas avoir la même adresse.
+Avec le masque ci-dessous, la partie réseau est comme une rue ; la partie machine est comme un numéro.
+
+\begin{center}
+\begin{tikzpicture}[x=0.22\linewidth,y=1cm,font=\small]
+\foreach \n/\ip/\masque in {0/192/255,1/168/255,2/1/255,3/10/0} {
+  \draw (\n,0) rectangle ++(1,.65);
+  \node at (\n+.5,.325) {\texttt{\ip}};
+  \draw (\n,-.8) rectangle ++(1,.65);
+  \node at (\n+.5,-.475) {\texttt{\masque}};
+}
+\draw[decorate,decoration={brace,amplitude=4pt}] (0,.72) -- (3,.72) node[midway,above=5pt] {réseau : la rue};
+\draw[decorate,decoration={brace,amplitude=4pt}] (3,.72) -- (4,.72) node[midway,above=5pt] {machine : le numéro};
+\node[anchor=east] at (0,.325) {IP};
+\node[anchor=east] at (0,-.475) {Masque};
+\end{tikzpicture}
+\end{center}
+Avec le masque \texttt{255.255.255.0}, compare deux adresses ainsi :
 \begin{enumerate}[leftmargin=*,nosep]
 \item Repère les trois premiers nombres de chaque adresse.
 \item Compare-les : s'ils sont identiques, les machines sont dans le même réseau.
 \end{enumerate}
-Ainsi, \texttt{192.168.1.10} et \texttt{192.168.1.20} sont dans le réseau \texttt{192.168.1.0}. \texttt{192.168.2.30} est dans un autre réseau.
-\Needspace{29\baselineskip}
+Ici, les deux PC du réseau \texttt{192.168.1.0} ont les mêmes trois premiers nombres.
+Le PC \texttt{192.168.2.30} appartient à un autre réseau.
+\begin{center}
+\begin{tikzpicture}[x=\linewidth,y=1cm,font=\small]
+\draw[rounded corners] (.01,0) rectangle (.48,1.25);
+\node at (.245,.98) {Réseau \texttt{192.168.1.0}};
+\node[draw,fill=white] at (.13,.35) {PC \texttt{192.168.1.10}};
+\node[draw,fill=white] at (.36,.35) {PC \texttt{192.168.1.20}};
+\draw[dashed,rounded corners] (.52,0) rectangle (.99,1.25);
+\node at (.755,.98) {Réseau \texttt{192.168.2.0}};
+\node[draw,fill=white] at (.755,.35) {PC \texttt{192.168.2.30}};
+\end{tikzpicture}
+\end{center}
+\begin{retenir}
+Une adresse \textbf{IPv4} contient quatre nombres de 0 à 255 : $4 \times 8$ bits = 32 bits.
+Cela donne $2^{32} = 4\,294\,967\,296$ adresses, environ 4,3 milliards.
+IPv6 utilise des adresses plus longues car IPv4 ne suffit plus.
+\end{retenir}
+\noindent\begin{minipage}{\linewidth}
+\activite{Activité 1.2 — Envoyer un message en paquets (sans ordinateur)}
+Alice (\texttt{192.168.1.10}) envoie « BONJOUR AMI » à Bilal (\texttt{192.168.1.20}). Leur masque est \texttt{255.255.255.0}.
+\begin{center}
+\begin{tikzpicture}[x=\linewidth,font=\small]
+\node[draw,align=center] (a) at (.2,0) {Alice\\\texttt{192.168.1.10}};
+\node[draw,align=center] (b) at (.8,0) {Bilal\\\texttt{192.168.1.20}};
+\draw[-{Stealth}] (a) -- (b) node[midway,above] {paquets};
+\end{tikzpicture}
+\end{center}
+a) Découpe le message en trois morceaux : BON / JOUR / AMI. Complète les trois paquets.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{|X|X|c|X|}\hline
+\textbf{IP source} & \textbf{IP destination} & \textbf{Numéro} & \textbf{Contenu} \\\hline
+\rule{0pt}{9mm}\rep{192.168.1.10} & \rep{192.168.1.20} & \rep{1} & \rep{BON} \\\hline
+\rule{0pt}{9mm}\rep{192.168.1.10} & \rep{192.168.1.20} & \rep{2} & \rep{JOUR} \\\hline
+\rule{0pt}{9mm}\rep{192.168.1.10} & \rep{192.168.1.20} & \rep{3} & \rep{AMI} \\\hline
+\end{tabularx}
+\end{center}
+b) Les paquets arrivent dans l'ordre 3, 1, 2. Comment Bilal retrouve-t-il le message ?
+\reponse{1}{Il les remet dans l'ordre grâce au numéro : BONJOUR AMI.}
+c) Alice et Bilal sont-ils dans le même réseau ? Justifie.
+\reponse{1}{Oui : leurs trois premiers nombres, 192.168.1, sont identiques.}
+d) Une photo de 3 Mo contient 3 000 000 octets. Dans un modèle où chaque paquet transporte 1 500 octets de contenu, combien faut-il de paquets ? Pose ton calcul.
+\reponse{2}{3 000 000 ÷ 1 500 = 2 000 paquets. Ce modèle ignore la place de l'en-tête.}
+\ensei{Faire distinguer le modèle de calcul et la limite habituelle d'un paquet IP : les en-têtes occupent aussi de la place. Le numéro dessiné est une simplification, pas un champ présent dans tous les paquets IP.}
+\end{minipage}
+\noindent\begin{minipage}{\linewidth}
 \activite{Activité 1.3 — Construire un réseau dans le simulateur}
 Ouvre « Simulation réseaux » de l'académie de Bordeaux, version 4.1 :\par
 {\small\ttfamily https://app-techno-bordeaux.vercel.app/\allowbreak simulation\_reseaux\_academie\_bordeaux.html}\par
@@ -224,11 +285,14 @@ Toutes les commandes ci-dessous se tapent dans le \textbf{terminal simulé de la
 \voir{Le ping réussit. Dans « Échanges », repère une ligne ICMP.}
 a) Relève les adresses source et destination d'une ligne ICMP.
 \reponse{1}{Requête : source 192.168.1.10, destination 192.168.1.20 ; pour la réponse, c'est l'inverse.}
+\end{minipage}
+\noindent\begin{minipage}{\linewidth}
 \textbf{Suite de l'activité 1.3.} Dans « 1 Construire », ajoute un troisième PC relié au switch. Donne-lui l'adresse \texttt{192.168.2.30} et le masque \texttt{255.255.255.0}. Depuis le premier PC, teste \texttt{ping 192.168.2.30}.
 \voir{La transmission a échoué. Défaillance générale. Cherche du côté de la passerelle.}
 b) Pourquoi ? Quel équipement faudra-t-il pour relier ces deux réseaux ?
 \reponse{2}{Le PC ne sait pas à qui confier un paquet destiné à un autre réseau : il faut une passerelle, c’est-à-dire un routeur (livret 2).}
 \ensei{Vérifier que les équipements sont allumés et que les masques sont saisis. Une ligne ICMP peut être une requête ou une réponse : les adresses sont inversées.}
+\end{minipage}
 \aretenir{Une adresse IPv4 identifie une machine sur un réseau. Avec le masque 255.255.255.0, les trois premiers nombres permettent de comparer les réseaux.}
 \sect{4. Le DNS : des noms pour les humains, des numéros pour les machines}
 On retient plus facilement \texttt{www.lasallesaintdenis.com} que \texttt{87.98.154.146}. Pourtant, les paquets ont besoin d'une adresse IP. Comment retrouver ce numéro ?
@@ -251,7 +315,7 @@ Ces adresses IPv4 peuvent changer. Un nom peut désigner plusieurs adresses.
 \texttt{1.1.1.1} & \texttt{one.one.one.one} \\\hline
 \end{tabularx}
 \end{docbox}
-\Needspace{22\baselineskip}
+\noindent\begin{minipage}{\linewidth}
 \activite{Activité 1.4 — Lire l'annuaire}
 a) Quelle adresse correspond à \texttt{www.lasallesaintdenis.com} ?
 \reponse{1}{87.98.154.146.}
@@ -261,7 +325,8 @@ c) Pourquoi plusieurs adresses pour \texttt{www.education.gouv.fr} ?
 \reponse{2}{Plusieurs serveurs peuvent répondre et répartir la charge.}
 d) Pourquoi Wikipédia renvoie-t-il d'abord un autre nom ?
 \reponse{2}{fr.wikipedia.org est un alias, un autre nom pour dyna.wikimedia.org.}
-\Needspace{23\baselineskip}
+\end{minipage}
+\noindent\begin{minipage}{\linewidth}
 \activite{Activité 1.5 — Utiliser un DNS dans le simulateur}
 Reprends le réseau de l'activité 1.3.
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
@@ -276,5 +341,6 @@ Reprends le réseau de l'activité 1.3.
 \end{enumerate}
 \voir{La page affiche le titre et le texte choisis sur le serveur.}
 \ensei{Le nom www.monlycee.fr est utilisé ici dans l'annuaire du réseau simulé. Vérifier les deux services, le masque, les câbles et le DNS renseigné sur le PC. Ne pas demander de recherche inverse dans le simulateur.}
+\end{minipage}
 \aretenir{Le DNS associe un nom à une adresse IP. Un PC interroge un serveur DNS avant de contacter un serveur par son adresse.}
 \end{document}
