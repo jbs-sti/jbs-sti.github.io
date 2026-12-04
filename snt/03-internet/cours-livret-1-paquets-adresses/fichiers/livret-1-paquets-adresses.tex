@@ -247,13 +247,13 @@ IPv6 utilise des adresses plus longues car IPv4 ne suffit plus.
 \par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}
 \activite{Activité 1.2 — Envoyer un message en paquets (sans ordinateur)}
 Alice (\texttt{192.168.1.10}) envoie « BONJOUR AMI » à Bilal (\texttt{192.168.1.20}). Leur masque est \texttt{255.255.255.0}.
-\begin{center}
+\par\smallskip{\centering
 \begin{tikzpicture}[x=\linewidth,font=\small]
-\node[draw,align=center] (a) at (.2,0) {Alice\\\texttt{192.168.1.10}};
-\node[draw,align=center] (b) at (.8,0) {Bilal\\\texttt{192.168.1.20}};
+\node[draw,align=center] (a) at (.2,0) {Alice \texttt{192.168.1.10}};
+\node[draw,align=center] (b) at (.8,0) {Bilal \texttt{192.168.1.20}};
 \draw[-{Stealth}] (a) -- (b) node[midway,above] {paquets};
 \end{tikzpicture}
-\end{center}
+\par}\smallskip
 a) Découpe le message en trois morceaux : BON / JOUR / AMI. Complète les trois paquets.
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
