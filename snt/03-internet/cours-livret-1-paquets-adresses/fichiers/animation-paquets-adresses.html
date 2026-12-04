@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Des paquets et des adresses — animation</title>
+<title>Des adresses et des paquets — animation</title>
 <style>
 @font-face{font-family:Nunito;src:url(Nunito-VF.ttf) format("truetype");font-weight:200 1000}
 :root{--paper:#F4F2EC;--paper2:#ECE9E0;--ink:#16150F;--ink2:#4A4840;--ink3:#6E6B62;--line:#8C8980;--yel:#F6D77A;--gold:#D9A21B;--blue:#9CC3E6;--red:#C8372D;--green:#2F6B4F;--g1:#cfe6d6;--r1:#f3d2cd;--b1:#d3e5f4;color-scheme:light}
@@ -113,12 +113,11 @@ svg.wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visi
 .iprow .v{margin-left:16px;font-weight:1000;font-size:20px;opacity:0;transition:opacity .4s}
 .iprow .v.show{opacity:1}
 .iprow .v.ok{color:var(--green)}.iprow .v.ko{color:var(--red)}
-#ipc.mask .o.n{background:var(--g1)}
-#ipc.mask .o.m{background:var(--yel)}
-#ipc.mask .iprow .o.n.diff{background:var(--r1);border-color:var(--red);border-style:dashed}
-#maskrow .o{background:var(--paper2);font-size:20px}
-#maskrow .o.n,#maskrow .o.m{background:var(--paper2)!important}
-#ipcap{margin-left:16px;font-weight:900;font-size:18px;color:var(--ink2)}
+#ipc.split .o.n{background:var(--g1)}
+#ipc.split .o.m{background:var(--yel)}
+#ipc.split .iprow .o.n.diff{background:var(--r1);border-color:var(--red);border-style:dashed}
+.key{border:2.5px solid var(--ink);border-radius:8px;padding:2px 14px;font-weight:900;font-size:18px;white-space:nowrap}
+.key.n{background:var(--g1)}.key.m{background:var(--yel);border-style:dashed}
 #act{left:230px;top:104px;width:1140px;height:470px;padding:18px 34px}
 #act .who{margin:10px 0 0;font-size:23px;font-weight:900;text-align:center}
 #act table{border-collapse:collapse;width:100%;margin-top:14px;table-layout:fixed}
@@ -168,7 +167,7 @@ svg.wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visi
 <body>
 <div id="stage">
   <div class="eyebrow">SNT · Seconde · Internet · Livret 1</div>
-  <h1>Des paquets et des adresses</h1>
+  <h1>Des adresses et des paquets</h1>
   <div class="legend"><span class="pill rq">Envoi de PC-01</span><span class="pill rp">Réponse</span><span class="pill ot">Autre poste</span></div>
 
   <!-- ===== Scène A : un réseau de réseaux ===== -->
@@ -230,12 +229,12 @@ svg.wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visi
   <div class="card" id="order"><h2>Arrivés au serveur</h2>
     <div class="chips" id="ochips"></div><p id="ores"></p></div>
   <div class="card" id="ipc"><h2>Adresse IPv4 : 4 nombres de 0 à 255 (32 bits)</h2>
-    <div class="iprow show" id="maskrow" style="opacity:0"><span class="who">Masque</span><span class="o n">255</span><span class="dot">.</span><span class="o n">255</span><span class="dot">.</span><span class="o n">255</span><span class="dot">.</span><span class="o m">0</span><span id="ipcap">vert : le réseau (la rue)<br>jaune : la machine (le numéro)</span></div>
+    <div class="iprow show" id="caprow" style="opacity:0"><span class="who"></span><span class="key n">3 premiers nombres : le réseau (la rue)</span><span class="key m">le dernier : la machine (le numéro)</span></div>
     <div class="iprow" id="r1"><span class="who">PC-01</span><span class="o n">192</span><span class="dot">.</span><span class="o n">168</span><span class="dot">.</span><span class="o n">1</span><span class="dot">.</span><span class="o m">10</span></div>
     <div class="iprow" id="r2"><span class="who">PC-02</span><span class="o n">192</span><span class="dot">.</span><span class="o n">168</span><span class="dot">.</span><span class="o n">1</span><span class="dot">.</span><span class="o m">20</span><span class="v ok">même réseau ✓</span></div>
     <div class="iprow" id="r3"><span class="who">PC-03</span><span class="o n">192</span><span class="dot">.</span><span class="o n">168</span><span class="dot">.</span><span class="o n diff">2</span><span class="dot">.</span><span class="o m">30</span><span class="v ko">autre réseau ✕</span></div>
   </div>
-  <div class="card" id="act"><h2>Activité 1.2 · Envoyer un message en paquets</h2>
+  <div class="card" id="act"><h2>Activité 1.3 · Envoyer un message en paquets</h2>
     <p class="who">Alice <span class="mono">192.168.1.10</span> envoie « BONJOUR AMI » à Bilal <span class="mono">192.168.1.20</span></p>
     <table><tr><th>Paquet</th><th>IP source</th><th>IP destination</th><th>Numéro</th><th>Contenu</th></tr>
       <tr><td>A</td><td><span class="f f1">192.168.1.10</span></td><td><span class="f f1">192.168.1.20</span></td><td><span class="f f1">1</span></td><td><span class="f f1">BON</span></td></tr>
@@ -243,7 +242,6 @@ svg.wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visi
       <tr><td>C</td><td><span class="f f3">192.168.1.10</span></td><td><span class="f f3">192.168.1.20</span></td><td><span class="f f3">3</span></td><td><span class="f f3">AMI</span></td></tr>
     </table>
     <p class="av" id="a_ord">Arrivés dans l'ordre 3, 1, 2 : AMI · BON · JOUR → rangés par numéro : <b>BONJOUR AMI</b></p>
-    <p class="av" id="a_net">Même réseau ? Oui : les 3 premiers nombres, 192.168.1, sont identiques.</p>
     <p class="av" id="a_pho">Photo : 3 000 000 octets ÷ 1 500 = <b>2 000 paquets</b></p>
   </div>
   <div class="card" id="need"><h2>Le paquet que PC-01 doit envoyer</h2>
@@ -265,14 +263,14 @@ svg.wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visi
   </div>
   <div class="card" id="recap"><h3>À retenir</h3>
     <p class="rl"><b>Internet</b> est un réseau de réseaux. Le <b>Web</b> est un service qui l'utilise.</p>
+    <p class="rl">Une <b>adresse IPv4</b> : 4 nombres de 0 à 255. Dans nos exemples, les 3 premiers désignent le réseau.</p>
     <p class="rl">Les données voyagent en <b>paquets</b> : des adresses, un numéro, un morceau de contenu.</p>
-    <p class="rl">Une <b>adresse IPv4</b> : 4 nombres de 0 à 255. Masque 255.255.255.0 : les 3 premiers désignent le réseau.</p>
     <p class="rl">Le <b>DNS</b> est un annuaire : il traduit un nom en adresse IP.</p>
     <p class="rl">Livret 2 : comment un paquet trouve son <b>chemin</b> d'un réseau à l'autre.</p>
   </div>
 
   <div id="packets"></div>
-  <div id="parts"><span>1 · Réseau de réseaux</span><span>2 · Paquets</span><span>3 · Adresse IP</span><span>4 · DNS</span><span>5 · À retenir</span></div>
+  <div id="parts"><span>1 · Réseau de réseaux</span><span>2 · Adresse IP</span><span>3 · Paquets</span><span>4 · DNS</span><span>5 · À retenir</span></div>
   <div id="subbar">
     <p id="sub" aria-live="polite"></p>
     <div class="ctl">
@@ -348,7 +346,7 @@ function reset(){
  pend.forEach(o=>clearTimeout(o.t));pend.clear();paused=false;frozen=[];
  $('#packets').innerHTML='';stage.classList.remove('B','pc3');
  $$('.net,.lnk,#inetbox,#svc .t,#svc .pill,.chip,.iprow,.v,.rl,#real tr.r,#act .f,#act .av').forEach(e=>e.classList.remove('show'));
- $$('.card').forEach(c=>c.classList.remove('open'));$('#ipc').classList.remove('mask');$('#maskrow').style.opacity=0;
+ $$('.card').forEach(c=>c.classList.remove('open'));$('#ipc').classList.remove('split');$('#caprow').style.opacity=0;
  $$('.hot').forEach(e=>e.classList.remove('hot'));$('#srv').classList.remove('busy');
  scr('pca','Saint-Denis');scr('pc1');scr('pc2');scr('pc3');bub('');
  ['f_src','f_dst','f_num','f_con'].forEach(id=>$('#'+id).textContent='');
@@ -369,27 +367,44 @@ const STEPS=[
 {p:0,sub:"Le Web n'est qu'[un service] parmi d'autres qui utilisent Internet.",run:async()=>{
  showAll('.net');showAll('.lnk');$('#inetbox').classList.add('show');scr('pca','Saint-Denis');
  $('#svc .t').classList.add('show');for(const p of $$('#svc .pill')){p.classList.add('show');await wait(300)}}},
-{p:1,sub:"Au lycée, PC-01 veut envoyer [photo.jpg (3 Mo)] au serveur. Le câble est partagé avec PC-02.",run:async()=>{
- sceneB();await wait(500);scr('pc1','photo.jpg\n3 Mo','ask');scr('pc2','Je veux aussi\nenvoyer','no')}},
-{p:1,sub:"D'un seul bloc ? Le câble serait [occupé] pendant tout l'envoi : PC-02 devrait attendre.",run:async()=>{
+{p:1,sub:"Au lycée, pour envoyer des données, il faut [désigner la bonne machine] : c'est son adresse IP, 4 nombres de 0 à 255 (4 × 8 = 32 bits).",run:async()=>{
+ sceneB();await wait(500);open('ipc');$('#r1').classList.add('show');hot('#ip1')}},
+{p:1,sub:"Comme une adresse postale : ici, les [3 premiers nombres = la rue] (réseau), le dernier = le numéro (machine).",run:async()=>{
+ sceneB();open('ipc');$('#r1').classList.add('show');hot('#ip1',false);
+ $('#caprow').style.opacity=1;await wait(500);$('#ipc').classList.add('split')}},
+{p:1,sub:"PC-02 a les mêmes 3 premiers nombres : [même réseau]. PC-01 peut le joindre directement.",run:async()=>{
+ sceneB();open('ipc');$('#caprow').style.opacity=1;$('#ipc').classList.add('split');$('#r1').classList.add('show');
+ hot('#ip2');$('#r2').classList.add('show');await wait(500);$('#r2 .v').classList.add('show');
+ scr('pc1','ping\n192.168.1.20','ask');
+ await move('ping','vers 192.168.1.20','',[PATH.P1S[0],...PATH.P1S.slice(1,5),...rev(PATH.P2S).slice(2)],2400);
+ scr('pc2','Reçu ✓','ans');hot('#ip2',false)}},
+{p:1,sub:"PC-03 arrive avec 192.168.2.30 : [autre réseau]. Seul, PC-01 ne sait pas l'atteindre.",run:async()=>{
+ sceneB();open('ipc');$('#caprow').style.opacity=1;$('#ipc').classList.add('split');showAll('#r1,#r2,#r2 .v');scr('pc2');
+ stage.classList.add('pc3');await wait(500);hot('#ip3');$('#r3').classList.add('show');await wait(500);$('#r3 .v').classList.add('show');hot('#ip3',false);
+ scr('pc1','ping\n192.168.2.30','ask');await wait(900);
+ const p=packet('ping','vers 192.168.2.30','');await travel(p,PATH.P1X,900);p.remove();
+ scr('pc1','Échec ✕\nautre réseau','bad');scr('pc3','Rien reçu','no')}},
+{p:2,sub:"Au lycée, PC-01 veut envoyer [photo.jpg (3 Mo)] au serveur. Le câble est partagé avec PC-02.",run:async()=>{
+ sceneB();close('ipc');stage.classList.remove('pc3');scr('pc3');await wait(500);scr('pc1','photo.jpg\n3 Mo','ask');scr('pc2','Je veux aussi\nenvoyer','no')}},
+{p:2,sub:"D'un seul bloc ? Le câble serait [occupé] pendant tout l'envoi : PC-02 devrait attendre.",run:async()=>{
  sceneB();scr('pc1','photo.jpg\n3 Mo','ask');
  const w=packet('PC-02','attend…','oth');put(w,[625,455]);scr('pc2','J\'attends…','no');
  await move('photo.jpg','3 Mo d\'un seul bloc','big',PATH.P1S,5200);$('#srv').classList.add('busy');await wait(600);$('#srv').classList.remove('busy');
  w.remove();scr('pc2','Enfin mon tour…','no')}},
-{p:1,sub:"Et si [un seul octet] est abîmé en route ? Il faut [tout renvoyer] : 3 Mo de plus.",run:async()=>{
+{p:2,sub:"Et si [un seul octet] est abîmé en route ? Il faut [tout renvoyer] : 3 Mo de plus.",run:async()=>{
  sceneB();scr('pc1','photo.jpg\n3 Mo','ask');scr('pc2');
  await move('photo.jpg','1 octet abîmé ✕','big bad',PATH.P1S,3000);
  bub('Fichier abîmé :\ntout renvoyer (3 Mo) !','bad');scr('pc1','Tout\nrecommencer ?','bad')}},
-{p:1,sub:"Solution : [découper en paquets]. Une seule photo en donne [un très grand nombre].",run:async()=>{
+{p:2,sub:"Solution : [découper en paquets]. Une seule photo en donne [un très grand nombre].",run:async()=>{
  sceneB();bub('');scr('pc1','photo.jpg\n→ paquets','ask');open('calc');await wait(500);
  for(const c of $$('#calc .chip')){c.classList.add('show');await wait(260)}}},
-{p:1,sub:"Chaque paquet porte [des adresses] et [un numéro], en plus d'un morceau de contenu.",run:async()=>{
+{p:2,sub:"Chaque paquet porte [des adresses] et [un numéro], en plus d'un morceau de contenu.",run:async()=>{
  sceneB();close('calc');scr('pc1','photo.jpg\n→ paquets','ask');open('pkt');await wait(500);
  hot('#ip1');await fly('192.168.1.10',$('#ip1'),$('#f_src'),1200,'var(--b1)');$('#f_src').textContent='192.168.1.10';hot('#ip1',false);
  hot('#ips');await fly('192.168.1.50',$('#ips'),$('#f_dst'),1200,'var(--b1)');$('#f_dst').textContent='192.168.1.50';hot('#ips',false);
  await fly('n° 1',$('#pc1 .scr'),$('#f_num'),1000,'var(--b1)');$('#f_num').textContent='1';
  await fly('morceau 1 de photo.jpg',$('#pc1 .scr'),$('#f_con'),1100,'var(--g1)');$('#f_con').textContent='morceau 1 de photo.jpg'}},
-{p:1,sub:"PC-01 et PC-02 [se partagent le câble] : leurs paquets passent chacun à leur tour.",run:async()=>{
+{p:2,sub:"PC-01 et PC-02 [se partagent le câble] : leurs paquets passent chacun à leur tour.",run:async()=>{
  sceneB();close('calc','pkt');scr('pc1','J\'envoie…','ask');scr('pc2','J\'envoie…','no');
  const go=(t,ms)=>wait(t).then(()=>ms());
  await Promise.all([
@@ -399,38 +414,21 @@ const STEPS=[
   go(1950,()=>move('PC-02','→ serveur','oth',PATH.P2S,2600)),
   go(2600,()=>move('Paquet 3','PC-01 → serveur','',PATH.P1S,2600))]);
  scr('pc2','Envoyé ✓','no')}},
-{p:1,sub:"Grâce au [numéro], le serveur range chaque morceau à sa place et reconstitue la photo.",run:async()=>{
+{p:2,sub:"Grâce au [numéro], le serveur range chaque morceau à sa place et reconstitue la photo.",run:async()=>{
  sceneB();close('calc','pkt');scr('pc1','J\'envoie…','ask');scr('pc2','Envoyé ✓','no');open('order');
  const oc=$('#ochips');oc.innerHTML=['1','2','3','4','…'].map(t=>`<span class="chip${t==='…'?' dots':''}">${t}</span>`).join('');
  for(const c of $$('#ochips .chip')){c.classList.add('show');await wait(300)}
  $('#ores').textContent='photo.jpg reconstituée ✓';scr('pc1','photo.jpg\nenvoyée ✓','ans')}},
-{p:2,sub:"Pour livrer un paquet, il faut [désigner la bonne machine] : c'est son adresse IP, 4 nombres de 0 à 255 (4 × 8 = 32 bits).",run:async()=>{
- sceneB();close('order');scr('pc1');scr('pc2');open('ipc');$('#r1').classList.add('show');hot('#ip1')}},
-{p:2,sub:"Comme une adresse postale : [3 premiers nombres = la rue] (réseau), le dernier = le numéro (machine).",run:async()=>{
- sceneB();close('order');open('ipc');$('#r1').classList.add('show');hot('#ip1',false);
- $('#maskrow').style.opacity=1;await wait(500);$('#ipc').classList.add('mask')}},
-{p:2,sub:"PC-02 a les mêmes 3 premiers nombres : [même réseau]. PC-01 peut le joindre directement.",run:async()=>{
- sceneB();open('ipc');$('#maskrow').style.opacity=1;$('#ipc').classList.add('mask');$('#r1').classList.add('show');
- hot('#ip2');$('#r2').classList.add('show');await wait(500);$('#r2 .v').classList.add('show');
- scr('pc1','ping\n192.168.1.20','ask');
- await move('ping','vers 192.168.1.20','',[PATH.P1S[0],...PATH.P1S.slice(1,5),...rev(PATH.P2S).slice(2)],2400);
- scr('pc2','Reçu ✓','ans');hot('#ip2',false)}},
-{p:2,sub:"PC-03 arrive avec 192.168.2.30 : [autre réseau]. Seul, PC-01 ne sait pas l'atteindre.",run:async()=>{
- sceneB();open('ipc');$('#maskrow').style.opacity=1;$('#ipc').classList.add('mask');showAll('#r1,#r2,#r2 .v');scr('pc2');
- stage.classList.add('pc3');await wait(500);hot('#ip3');$('#r3').classList.add('show');await wait(500);$('#r3 .v').classList.add('show');hot('#ip3',false);
- scr('pc1','ping\n192.168.2.30','ask');await wait(900);
- const p=packet('ping','vers 192.168.2.30','');await travel(p,PATH.P1X,900);p.remove();
- scr('pc1','Échec ✕\nautre réseau','bad');scr('pc3','Rien reçu','no')}},
 {p:2,sub:"À toi : [Alice] envoie « BONJOUR AMI » à [Bilal]. Complète les trois paquets sur ton livret.",run:async()=>{
- sceneB();stage.classList.add('pc3');close('ipc');scr('pc1','Alice','ask');scr('pc2','Bilal','ans');scr('pc3');open('act')}},
+ sceneB();stage.classList.add('pc3');close('order');scr('pc1','Alice','ask');scr('pc2','Bilal','ans');scr('pc3');open('act')}},
 {p:2,sub:"Correction : chaque paquet porte [l'adresse d'Alice], [celle de Bilal], un numéro et un morceau.",run:async()=>{
- sceneB();stage.classList.add('pc3');close('ipc');scr('pc1','Alice','ask');scr('pc2','Bilal','ans');scr('pc3');open('act');await wait(300);
+ sceneB();stage.classList.add('pc3');close('order');scr('pc1','Alice','ask');scr('pc2','Bilal','ans');scr('pc3');open('act');await wait(300);
  for(const n of [1,2,3]){showAll('#act .f'+n);await wait(700)}}},
-{p:2,sub:"Bilal [remet les paquets dans l'ordre] grâce au numéro. Alice et lui sont dans le même réseau.",run:async()=>{
- sceneB();stage.classList.add('pc3');close('ipc');scr('pc1','Alice','ask');scr('pc2','Bilal','ans');scr('pc3');open('act');showAll('#act .f');
- for(const id of ['a_ord','a_net','a_pho']){$('#'+id).classList.add('show');await wait(900)}}},
+{p:2,sub:"Bilal [remet les paquets dans l'ordre] grâce au numéro, et retrouve le message.",run:async()=>{
+ sceneB();stage.classList.add('pc3');close('order');scr('pc1','Alice','ask');scr('pc2','Bilal','ans');scr('pc3');open('act');showAll('#act .f');
+ for(const id of ['a_ord','a_pho']){$('#'+id).classList.add('show');await wait(900)}}},
 {p:3,sub:"On tape [www.monlycee.fr]… mais un paquet a besoin d'une [adresse IP] de destination.",run:async()=>{
- sceneB();stage.classList.add('pc3');close('ipc','act');scr('pc2');scr('pc3');
+ sceneB();stage.classList.add('pc3');close('act');scr('pc2');scr('pc3');
  const s=$('#pc1 .scr');s.className='scr url';await typeIn(s,'www.monlycee.fr');open('need')}},
 {p:3,sub:"PC-01 demande à son [serveur DNS] : « Quelle est l'adresse de www.monlycee.fr ? »",run:async()=>{
  sceneB();stage.classList.add('pc3');scr('pc1','www.monlycee.fr','url');open('need');

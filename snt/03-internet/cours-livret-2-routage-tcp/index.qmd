@@ -12,10 +12,10 @@ objectifs:
   - "Distinguer le rôle d'IP et celui de TCP."
   - "Distinguer la fiabilité de la transmission et l'absence de garantie de délai."
 prerequis:
-  - "Livret 1 : paquets, adresse IPv4, masque 255.255.255.0, DNS."
+  - "Livret 1 : adresse IPv4, paquets, DNS."
 duree: "1 h 30"
 order: 25
-date-modified: 2026-12-02
+date-modified: 2026-12-04
 draft: false
 lang: fr
 formation: "SNT"
