@@ -61,10 +61,12 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   caractères `─ ◇ ▶` en code (absents de la police à chasse fixe).
 
 - SNT Internet, livret 1 (demande du 2026-12-04, branche
-  `cours/snt-internet-livret1-ip`, PR ouverte) : marges de 10 mm, blocs non
+  `cours/snt-internet-livret1-ip`, PR #148 fusionnée) : marges de 10 mm, blocs non
   coupés (5 pages), section « L'adresse IP » en schémas, activité 1.2
   déplacée après l'IP (Alice et Bilal, trois paquets à compléter) ;
-  animation alignée. Le livret est en ligne : visible dès la fusion.
+  animation alignée. Retouche du « À retenir » de la section 3, ramené en
+  bas de la page 3 (branche `cours/snt-internet-livret1-retenir`, PR
+  ouverte).
 
 - SNT, thème Internet (`snt/03-internet/`, demande du 2026-12-02, plan validé
   pas à pas avec l'enseignant) : **3 livrets** de 1 h 30 — (1) paquets,
@@ -467,6 +469,13 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-04 — SNT Internet livret 1 : « À retenir » rattaché à l'activité 1.3
+
+Demande de l'enseignant : « oui, rattache le « À retenir » à l'activité
+1.3 ». Codex a réduit la hauteur du dessin Alice/Bilal : le « À retenir »
+tient en bas de la page 3. Texte, police et lignes de réponse inchangés ;
+5 pages. `verifier_sources.py` : 0 erreur ; HTML et PDF présents.
 
 ## 2026-12-04 — SNT Internet livret 1 : mise en page et adresse IP
 
