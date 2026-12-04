@@ -15,7 +15,7 @@ prerequis:
   - "Thématique Le Web : client, serveur et URL."
 duree: "1 h 30"
 order: 15
-date-modified: 2026-12-02
+date-modified: 2026-12-04
 draft: false
 lang: fr
 formation: "SNT"
