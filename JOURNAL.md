@@ -466,6 +466,8 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   savoir, pas s'il est seulement cité. Les corrigés des annales ne sont pas
   lus (consigne de l'enseignant).
 
+## Historique
+
 ## 2026-12-04 — SNT Internet livret 1 : mise en page et adresse IP
 
 Demande de l'enseignant (plan validé, « oui, lance ») : réduire les marges
@@ -478,8 +480,6 @@ PDF présents. Reste visible : 5 pages avec du blanc en bas des pages 2, 4
 et 5 ; le « À retenir » de la section 3 tombe en haut de la page 4. Le
 premier lancement de Codex est resté bloqué sur l'entrée standard :
 ajouter `< /dev/null` à la commande.
-
-## Historique
 
 ### 2026-12-02 — infra/journal-redaction-livrets
 
