@@ -29,12 +29,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
     as compris », ni bilan, ni test d'entrée, ni tableau des problèmes ; un
     « À retenir » à la fin de chaque section ; des « Mots proposés » suivis
     d'une phrase à trous ; le moins de livrets possible, 1 h 30 chacun,
-    4 pages (5 au plus) ; aucune commande à taper sur les postes Linux
+    4 pages (5 au plus ; livret 1 : 4) ; pas de masque de sous-réseau comme
+    notion (absent du programme) ; aucune commande à taper sur les postes Linux
     (simulateur en ligne ou papier).
   - **Mise en page** : `\Needspace` modéré (jamais de `\newpage`), lignes de
     réponse de 7 mm (ne pas les resserrer pour gagner une page : passer
     plutôt à 5 pages), espaces insécables dans les nombres, méthodes en
     liste numérotée, tout terme expliqué avant d'être demandé.
+  - **Codex** : le lancer depuis Claude Code avec `< /dev/null`, sinon il
+    attend sur « Reading additional input from stdin... ».
   - **Déroulé** : Claude Code écrit `.review/consigne.md` (numérotation des
     sections, documents et activités à la suite du livret précédent ;
     valeurs et exemples imposés, calculs déjà vérifiés ; extraits du
@@ -55,18 +58,17 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   domaine `uml` dans le schéma). Chapitres `01-diagramme-cas-utilisation`,
   `02-diagramme-classe`, `03-diagramme-sequence` ; seul le 02 a une
   ressource : `cours-diagramme-classe-anime` (animation 37 étapes + page
-  Codex), PR #146 fusionnée ; mise en ligne (`draft: false`) en cours
-  (branche `cours/bts2-uml-diagramme-classe-publier`, PR ouverte).
+  Codex), PR #146 fusionnée ; mise en ligne (`draft: false`) faite
+  (PR #147 fusionnée).
   **À faire** : cours des chapitres 01 et 03 ; dans le PDF, pas de
   caractères `─ ◇ ▶` en code (absents de la police à chasse fixe).
 
 - SNT Internet, livret 1 (demande du 2026-12-04, branche
-  `cours/snt-internet-livret1-ip`, PR #148 fusionnée) : marges de 10 mm, blocs non
-  coupés (5 pages), section « L'adresse IP » en schémas, activité 1.2
-  déplacée après l'IP (Alice et Bilal, trois paquets à compléter) ;
-  animation alignée. Retouche du « À retenir » de la section 3, ramené en
-  bas de la page 3 (branche `cours/snt-internet-livret1-retenir`, PR
-  ouverte).
+  `cours/snt-internet-livret1-4pages`, PR ouverte) : **4 pages**, « L'adresse
+  IP » (section 2, activité 1.2 au simulateur) avant « Découper en paquets »
+  (section 3, activité 1.3), masque retiré ; titre « des adresses et des
+  paquets » ; animation alignée ; renvoi du livret 2 corrigé. Les PR #148 et
+  #149 sont fusionnées. Déjà publié : en ligne dès la fusion.
 
 - SNT, thème Internet (`snt/03-internet/`, demande du 2026-12-02, plan validé
   pas à pas avec l'enseignant) : **3 livrets** de 1 h 30 — (1) paquets,
@@ -469,6 +471,25 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-04 — SNT Internet livret 1 : 4 pages, adresse IP avant les paquets
+
+- Demande de l'enseignant : tout sur 4 pages, vérifier si le masque de
+  sous-réseau est au programme, placer les paquets après les adresses IP ;
+  plan et retrait du masque approuvés (« oui »).
+- Programme (annexe de seconde, copie hébergée par le SNES) : ni « masque »,
+  ni « sous-réseau », ni « IPv4 » ; « adresses numériques et hiérarchiques ».
+- Branche `cours/snt-internet-livret1-4pages` : livret et page (Codex),
+  animation (Claude Code), renvoi « activité 1.2 » et prérequis du livret 2.
+- Le champ masque du simulateur vaut `255.255.255.0` par défaut (lu dans
+  son script `reseaux.js`).
+- Signalement unique (4 constats : « paquet » avant sa définition, source,
+  destination et ICMP non expliqués, lignes de réponse trop courtes, adresses
+  du paquet) : tous traités. PDF élève recompilé par Claude Code (Codex ne
+  l'avait pas remplacé).
+- Contrôles : `verifier_sources.py` 0 erreur ; rendu des deux ressources
+  sans erreur ; PDF élève 4 pages ; animation testée (23 étapes, pause,
+  retour) sans erreur.
 
 ## 2026-12-04 — SNT Internet livret 1 : « À retenir » rattaché à l'activité 1.3
 
