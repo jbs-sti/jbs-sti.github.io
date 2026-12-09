@@ -57,10 +57,10 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   du TP BTS2 « TP Wireshark : analyse de trames » dans
   `bts1/reseaux/09-wireshark/tp-analyse-de-trames/`, en `draft: true`
   (branche `cours/bts1-wireshark`, PR #151). Le TP3 « Découvrir
-  Wireshark » y est déplacé depuis `01-introduction` (publié, `order: 10`,
-  alias de l'ancienne adresse) ; la copie passe en `order: 20`.
-  **À faire** : mise en ligne de la copie après fusion, sur demande ;
-  titre « TP3 — » à garder ou non dans ce chapitre (enseignant).
+  Wireshark », presque identique, est **supprimé** (accord de
+  l'enseignant) ; son ancienne adresse a un alias vers la copie.
+  **À faire** : mise en ligne de la copie (`…-publier`) dès la fusion :
+  d'ici là, l'ancienne adresse du TP3 ne mène à rien (brouillon non rendu).
 
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
@@ -496,9 +496,13 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   `date-modified` ; `draft: false` inchangé), avec un alias vers l'ancienne
   adresse (comme pour le TP DHCP) ; la copie BTS2 passe en `order: 20` ;
   « Wireshark » retiré de la description du chapitre 01.
-- Contrôles : `verifier_sources.py` 0 erreur ; rendu des deux TP et des
-  index des chapitres 01 et 09 sans erreur ; `verifier_site.py` OK pour le
-  TP3 (HTML, PDF 6 pages) ; l'ancienne adresse redirige vers la nouvelle.
+- Deux TP presque identiques dans le chapitre ; demande de l'enseignant :
+  « oui, supprime le TP3 et garde celui de BTS2 ». TP3 supprimé
+  (`git rm`) ; la copie reprend `order: 10` et un alias vers
+  `/bts1/reseaux/01-introduction/tp-wireshark/index.html`.
+- Contrôles : `verifier_sources.py` 71 ressources, 0 erreur ; rendu de la
+  copie (`-M draft:false`) et des index des chapitres 01 et 09 sans erreur,
+  HTML et PDF présents ; l'ancienne adresse du TP3 redirige vers la copie.
 
 ## 2026-12-04 — SNT Internet livret 1 : 4 pages, adresse IP avant les paquets
 

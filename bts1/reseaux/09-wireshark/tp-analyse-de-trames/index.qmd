@@ -15,10 +15,13 @@ prerequis:
   - "Adressage IPv4"
   - "Modèle OSI et TCP/IP"
 duree: "2 h"
-order: 20
+order: 10
 date-modified: 2026-12-09
 draft: true
 lang: fr
+# Ancienne adresse du TP3 « Découvrir Wireshark », remplacé par ce TP (2026-12-09).
+aliases:
+  - /bts1/reseaux/01-introduction/tp-wireshark/index.html
 ---
 
 ## Objectifs et prérequis
