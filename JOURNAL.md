@@ -500,6 +500,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   « oui, supprime le TP3 et garde celui de BTS2 ». TP3 supprimé
   (`git rm`) ; la copie reprend `order: 10` et un alias vers
   `/bts1/reseaux/01-introduction/tp-wireshark/index.html`.
+- Demande de l'enseignant : « ne supprime rien ; simplifie au maximum la
+  Q7 » (filtres d'affichage). Sous-agent `redacteur` : un seul tableau de
+  9 lignes sur 2 colonnes (« Pour afficher… », « Filtre à taper »), placé
+  avant la question, sans doublon ni colonne vide ; les 4 filtres a) à d)
+  gardés, l'étudiant note le filtre tapé ; pas de `!=`. Relu par Claude
+  Code (périmètre et syntaxe des filtres), validé par l'enseignant
+  (« oui, ajoute-la à la PR »). Non traités, signalés : l'exemple
+  `tcp.dstport == 22` est un indice fort pour a) ; dans le PDF, la figure
+  « hexadécimal et ASCII » flotte entre le tableau et la Q7.
 - Contrôles : `verifier_sources.py` 71 ressources, 0 erreur ; rendu de la
   copie (`-M draft:false`) et des index des chapitres 01 et 09 sans erreur,
   HTML et PDF présents ; l'ancienne adresse du TP3 redirige vers la copie.
