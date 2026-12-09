@@ -294,9 +294,27 @@ c) Une photo de 3 Mo contient 3~000~000 octets. Dans un modèle où chaque paque
 \aretenir{Un paquet transporte un morceau de données et des informations pour sa livraison. Le découpage permet de partager la ligne et de limiter les renvois en cas d'erreur.}
 \sect{4. Le DNS : des noms pour les humains, des numéros pour les machines}
 On retient plus facilement \texttt{www.lasallesaintdenis.com} que \texttt{87.98.154.146}. Pourtant, les paquets ont besoin d'une adresse IP. Comment retrouver ce numéro ?
-Le \textbf{DNS} fonctionne comme un annuaire : il associe des noms à des adresses. Il est réparti sur de nombreux serveurs dans le monde et constamment mis à jour.
+Le \textbf{DNS} fonctionne comme un annuaire : il associe des noms à des adresses. Il est réparti sur de nombreux serveurs dans le monde et constamment mis à jour. Avant d'envoyer le moindre paquet vers un site, ton ordinateur interroge un serveur DNS (document 3).
+\Needspace{11\baselineskip}
+\begin{docbox}{Document 3 — Comment un ordinateur trouve l'adresse d'un site}
+\centering
+\begin{tikzpicture}[font=\small,
+  boite/.style={draw,thick,rounded corners=2pt,minimum width=3.8cm,minimum height=0.95cm,align=center},
+  msg/.style={-{Stealth},thick}]
+\node[boite,fill=gris] (d) at (2.4,0) {\textbf{Serveur DNS}\\[-1pt]\footnotesize l'annuaire};
+\node[boite,fill=bleuclair] (c) at (9,0) {\textbf{Ton ordinateur}\\[-1pt]\footnotesize le client};
+\node[boite,fill=white] (w) at (15.6,0) {\textbf{Serveur web}\\[-1pt]\footnotesize le site que tu visites};
+\foreach \n in {d,c,w}{\draw[dashed,grisb] (\n.south) -- ++(0,-3.1);}
+\draw[msg] (9,-1.55) -- (2.4,-1.55) node[midway,above=1pt,align=center,text width=6.4cm,font=\footnotesize]
+  {\numcs{1} « Quelle est l'adresse IP de\\\texttt{www.lasallesaintdenis.com}~? »};
+\draw[msg] (2.4,-2.45) -- (9,-2.45) node[midway,above=1pt,align=center,text width=6.4cm,font=\footnotesize]
+  {\numcs{2} « C'est \texttt{87.98.154.146}. »};
+\draw[msg,dashed] (9,-3.35) -- (15.6,-3.35) node[midway,above=1pt,align=center,text width=6.4cm,font=\footnotesize]
+  {\numcs{3} Les paquets partent vers \texttt{87.98.154.146}};
+\end{tikzpicture}
+\end{docbox}
 \Needspace{15\baselineskip}
-\begin{docbox}{Document 3 — Relevés DNS réels du 2 décembre 2026}
+\begin{docbox}{Document 4 — Relevés DNS réels du 2 décembre 2026}
 \raggedright
 Ces adresses IPv4 peuvent changer. Un nom peut désigner plusieurs adresses.
 

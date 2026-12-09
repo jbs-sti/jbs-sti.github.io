@@ -479,6 +479,24 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-09 — SNT Internet livret 1 : schéma du DNS (document 3)
+
+Demande de l'enseignant : utiliser le vide en bas de la page 3 du livret PDF
+(après l'introduction de la section 4) pour illustrer le DNS.
+
+- Nouveau « Document 3 — Comment un ordinateur trouve l'adresse d'un site » :
+  schéma TikZ à trois acteurs (serveur DNS, ordinateur client, serveur web),
+  trois messages numérotés (question au DNS, réponse, paquets vers le site ;
+  le dernier en pointillés). Lisible en noir et blanc. Les relevés DNS
+  deviennent le « Document 4 ».
+- Une phrase d'introduction renvoie au document 3. Le livret reste à
+  **4 pages**.
+- Modifiés : `fichiers/livret-1-paquets-adresses.tex` et son PDF élève
+  (XeLaTeX, deux passes, compilé hors du dépôt). `verifier_sources.py` : 0
+  erreur ; `quarto render` de la page : OK.
+- Pas de passage par Codex ni de constats : retouche d'un seul schéma.
+  Le corrigé professeur n'a pas été recompilé (le schéma n'a pas de réponse).
+
 ## 2026-12-09 — BTS1 et BTS2 : animation TCP/UDP et QCM dans les cours
 
 - Demande de l'enseignant : mettre `TCP et UDP animés.html` et
