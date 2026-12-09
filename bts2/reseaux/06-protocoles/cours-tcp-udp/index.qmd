@@ -16,7 +16,7 @@ prerequis:
   - "Modèle TCP/IP"
 duree: "1 h"
 order: 5
-date-modified: 2026-11-29
+date-modified: 2026-12-09
 draft: false
 lang: fr
 ---
@@ -102,6 +102,8 @@ DNS utilise aussi **TCP** si la réponse est trop grosse. **QUIC** (HTTP/3)
 assure la fiabilité au-dessus d’UDP.
 
 ## Exercices de vérification
+
+**[Télécharger le QCM « TCP ou UDP ? » (PDF)](fichiers/qcm-tcp-udp.pdf)**
 
 1. Quels sont les trois messages d’ouverture d’une connexion TCP ?
 2. Le client a reçu les octets 1 à 2000. Quel `ack` envoie-t-il ?

@@ -18,7 +18,7 @@ prerequis:
   - "Couche liaison : trame Ethernet, adresse MAC, ARP"
 duree: "2 h"
 order: 10
-date-modified: '2026-10-23'
+date-modified: 2026-12-09
 draft: false
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-11-18).
@@ -64,6 +64,28 @@ IP ne répond à aucune de ces deux questions. C’est le travail de la
 **couche transport**, et de ses deux protocoles principaux : **TCP** et **UDP**.
 
 ## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/tcp-udp.html" title="Présentation animée : TCP et UDP"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir la présentation en grand](fichiers/tcp-udp.html){target="_blank"}
+
+Cliquez dans la présentation, puis avancez avec la flèche droite.
+La touche **F** met en plein écran et la touche **P** met en pause.
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+La présentation animée se trouve sur la page web de ce cours, sur
+<https://jbs-sti.github.io/>. Les sections suivantes en reprennent le contenu.
+
+:::
 
 ### La couche transport dans le modèle TCP/IP
 
@@ -553,6 +575,8 @@ précises et ne permet pas la diffusion.
 :::
 
 ## Exercices de vérification
+
+**[Télécharger le QCM « TCP ou UDP ? » (PDF)](fichiers/qcm-tcp-udp.pdf)**
 
 1. **Ports et plages.** Pour chaque port, donnez sa plage IANA. S’il s’agit
    d’un port usuel côté serveur, donnez aussi le service et le protocole de
