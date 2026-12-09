@@ -55,12 +55,12 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 - BTS CIEL 1, chapitre « 09 — Wireshark » (demande du 2026-12-09) : copie
   du TP BTS2 « TP Wireshark : analyse de trames » dans
-  `bts1/reseaux/09-wireshark/tp-analyse-de-trames/`, en `draft: true`
-  (branche `cours/bts1-wireshark`, PR #151). Le TP3 « Découvrir
-  Wireshark », presque identique, est **supprimé** (accord de
-  l'enseignant) ; son ancienne adresse a un alias vers la copie.
-  **À faire** : mise en ligne de la copie (`…-publier`) dès la fusion :
-  d'ici là, l'ancienne adresse du TP3 ne mène à rien (brouillon non rendu).
+  `bts1/reseaux/09-wireshark/tp-analyse-de-trames/` (PR #151 fusionnée) ;
+  le TP3 « Découvrir Wireshark » est supprimé, son ancienne adresse a un
+  alias vers la copie. Mise en ligne : branche
+  `cours/bts1-wireshark-publier`.
+  **À faire** : fusionner la mise en ligne, puis la Q7 simplifiée (BTS1 et
+  BTS2), arrivée après la fusion de la PR #151.
 
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
@@ -480,6 +480,19 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-09 — BTS1 : mise en ligne du TP Wireshark « analyse de trames »
+
+- Demande de l'enseignant : « Change aussi BTS2 mets-le en ligne », après
+  la fusion de la PR #151 (2026-12-09, 07 h 36 UTC).
+- Branche `cours/bts1-wireshark-publier`, depuis `origin/main` : seule la
+  ligne `draft` de `bts1/reseaux/09-wireshark/tp-analyse-de-trames/` passe
+  à `false`.
+- La Q7 simplifiée (commit 54acea4) a été poussée après la fusion : elle
+  n'est pas dans `main` et suit dans une PR à part (BTS1 et BTS2).
+- Contrôles : `quarto render` du TP et de l'index du chapitre 09 sans
+  erreur ; `verifier_site.py` OK (HTML, PDF 6 pages) ; l'ancienne adresse
+  du TP3 redirige vers ce TP.
 
 ## 2026-12-09 — BTS1 : TP Wireshark dans un chapitre « 09 — Wireshark »
 
