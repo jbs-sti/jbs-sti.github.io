@@ -1,0 +1,267 @@
+---
+title: "TP Wireshark : analyse de trames"
+description: "Capturer et filtrer du trafic avec Wireshark, observer un ping et une page web, puis comparer HTTP et HTTPS."
+type: tp
+domaine: reseaux
+chapitre: "09 — Wireshark"
+categories: [tp, reseaux]
+mots-cles: [Wireshark, trame Ethernet, filtre d’affichage, ping, HTTP, HTTPS, capture]
+objectifs:
+  - "Capturer le trafic d’une interface réseau avec Wireshark."
+  - "Appliquer des filtres d’affichage."
+  - "Identifier les protocoles et les couches d’un échange."
+  - "Comparer ce qui est lisible en HTTP et en HTTPS."
+prerequis:
+  - "Adressage IPv4"
+  - "Modèle OSI et TCP/IP"
+duree: "2 h"
+order: 10
+date-modified: 2026-12-09
+draft: true
+lang: fr
+---
+
+## Objectifs et prérequis
+
+- Capturer le trafic d’une interface réseau avec Wireshark.
+- Appliquer des filtres d’affichage.
+- Identifier les protocoles et les couches d’un échange.
+- Comparer HTTP et HTTPS.
+
+Vous devez connaître l’adressage IPv4 et les modèles OSI et TCP/IP.
+
+## Situation de départ
+
+Wireshark est un analyseur de protocoles (analyseur de paquets) utilisé pour
+dépanner les réseaux, effectuer des analyses, développer des logiciels et des
+protocoles et s’informer. Un analyseur de paquets (ou analyseur de réseaux ou de
+protocoles) est un logiciel permettant d’intercepter et de consigner le trafic
+des données transférées sur un réseau de données. Une capture réseau est comme
+une photo à un instant t de ce qui transite sur un réseau informatique.
+
+## Matériel et environnement
+
+- Un ordinateur connecté au réseau, avec Wireshark installé
+- Un navigateur web, de préférence Firefox
+
+## Travail à réaliser
+
+### Découvrir Wireshark
+
+Pour pouvoir capturer des données, vous devez d’abord vous connecter au réseau
+depuis l’ordinateur sur lequel Wireshark est installé et exécuter Wireshark.
+
+::: {.callout-note title="Question 1"}
+Relevez et notez l’adresse IP de votre PC et celle de la passerelle.
+:::
+
+::: {.callout-note title="Question 2"}
+Lancer Wireshark et sélectionner l’interface de votre connexion réseau.
+:::
+
+![Écran d’accueil : liste des interfaces](img/interfaces.png){fig-alt="Écran de bienvenue de Wireshark. Les interfaces Wi-Fi, loopback, Bluetooth, connexions locales et vEthernet sont listées et entourées à la main." width=100%}
+
+Vous devez obtenir un résultat similaire à celui-ci-dessous composé de 3
+fenêtres.
+
+**Section 1** : la liste des paquets capturés disponibles en dessous de la barre
+de menu avec un affichage synthétique du contenu des paquets.
+
+![Section 1 : la liste des paquets](img/liste-paquets.png){fig-alt="Liste de paquets avec les colonnes No., Time, Source, Destination, Protocol, Length et Info ; trafic TLS et TCP en IPv6." width=100%}
+
+**Section 2** : la décomposition exacte du paquet actuellement sélectionné dans
+la liste. Cette décomposition permet de visualiser les champs des en tête des
+protocoles ainsi que l’imbrication des différentes couches de protocoles connus.
+
+![Section 2 : le détail du paquet](img/detail-paquet.png){fig-alt="Détail de la trame 151 : Ethernet II, IPv6, puis TCP avec port source 49554 et port destination 443." width=100%}
+
+**Section 3** : cette zone contient la capture affichée en hexadécimal et en
+ASCII.
+
+![Section 3 : hexadécimal et ASCII](img/hexadecimal.png){fig-alt="Octets de la trame affichés en hexadécimal à gauche et en caractères ASCII à droite." width=75%}
+
+Le trafic sur un réseau étant très important, il est nécessaire de mettre en place
+des filtres, c’est-à-dire sélectionner les communications destinées uniquement à
+votre carte, ou bien encore sélectionner un type de protocole.
+
+::: {.callout-note title="Question 3"}
+Repérez les différentes colonnes de la section 1, indiquez le type de contenu
+affiché dans ces différentes colonnes.
+:::
+
+::: {.callout-note title="Question 4"}
+Effectuer une recherche de façon à définir les termes : trame Ethernet et
+protocole Ethernet (citez vos sources).
+:::
+
+::: {.callout-note title="Question 5"}
+Donner le format d’une trame Ethernet, citez les différents champs.
+:::
+
+Lancez une capture à l’aide de Wireshark en sélectionnant l’interface
+« Ethernet ».
+
+::: {.callout-note title="Question 6"}
+Énumérez 3 différents protocoles exécutés par votre PC et faites des recherches sur
+ces protocoles.
+:::
+
+### Les filtres d’affichage
+
+::: {.callout-note title="Question 7"}
+Voir le tableau ci-dessous pour répondre aux questions. Appliquez les filtres
+d’affichage suivants à votre capture :
+
+a) Les paquets avec un port TCP de destination égal à 443.
+
+b) Tous les messages TCP sauf ceux dont le port de source ou de destination est
+80.
+
+c) Seulement les paquets envoyés par votre machine.
+
+d) Tout sauf les paquets icmp.
+:::
+
+| Objectif | Filtre Wireshark | Explication | Résultat |
+|:------------|:-----------------|:----------------|:------------|
+| Afficher tout le trafic d’une IP source | `ip.src == 192.168.1.10` | Affiche les paquets **envoyés par** cette IP |  |
+| Afficher tout le trafic d’une IP destination | `ip.dst == 192.168.1.10` | Affiche les paquets **reçus par** cette IP |  |
+| Afficher tout le trafic d’une IP (source ou destination) | `ip.addr == 192.168.1.10` | Combine les deux cas précédents |  |
+| Filtrer un protocole particulier | `http` ou `dns` ou `arp` | Affiche uniquement les paquets de ce protocole |  |
+| Exclure un protocole | `not arp` | Masque tous les paquets ARP |  |
+| Combiner plusieurs conditions | `ip.src == 192.168.1.10 and tcp.port == 80` | Filtre sur une IP **et** un port |  |
+| Ou logique | `tcp or udp` | Affiche les paquets TCP **ou** UDP |  |
+| **and** | `ip.src == 192.168.1.10 and tcp.dstport == 80` | Filtre les paquets venant de l’IP 192.168.1.10 **ET** dont le port de destination est 80 | Paquets de 192.168.1.10 vers le port TCP 80 (en général HTTP) |
+| **or** | `ip.src == 192.168.1.10 or ip.src == 192.168.1.11` | Filtre les paquets venant de l’IP 192.168.1.10 **OU** 192.168.1.11 | Tous les paquets provenant de l’une ou l’autre IP |
+| **not** | `not arp` | Exclut tous les paquets ARP | Affiche tous les paquets sauf ARP |
+| **and + not** | `tcp and not tcp.port == 22` | Sélectionne tous les paquets TCP **sauf** ceux du port 22 (SSH), dans les deux sens | Tout le trafic TCP sauf SSH |
+| **or + and + not** | `(ip.src == 192.168.1.10 or ip.src == 192.168.1.11) and not tcp.port == 22` | Paquets venant de 192.168.1.10 **ou** 192.168.1.11 **mais pas** sur le port 22 | Tous les paquets des deux IP sauf SSH |
+
+: {tbl-colwidths="[18,32,30,20]"}
+
+### Observer un ping
+
+Lancez une capture de paquets dans Wireshark. Pendant la capture, exécutez la
+commande **ping** vers une machine du réseau local.
+
+Une fois les paquets capturés, filtrez les trames correspondant à l’échange entre
+votre poste et la machine cible. Saisissez dans la barre de filtre, en
+remplaçant le texte par l’adresse, sans guillemets :
+
+```text
+ip.addr == adresse_IP_de_la_machine_cible
+```
+
+::: {.callout-note title="Question 8"}
+Quel est le protocole utilisé suite à l’exécution du « ping » ? A quelle couche
+appartient-il ?
+:::
+
+### Observer une page web
+
+Démarrez une nouvelle capture de paquets dans Wireshark. Pendant la capture,
+ouvrez votre navigateur web et accédez à l’adresse suivante :
+<http://w3.uqo.ca/iglewski/ens/inf1493/src/html2/html2_http.php>
+
+Une fois la page entièrement chargée, arrêtez la capture.
+
+Appliquez un filtre d’affichage afin de ne conserver à l’écran que les paquets
+correspondant au protocole **HTTP**.
+
+![Le filtre `http`](img/filtre-http.png){fig-alt="Wireshark avec le filtre http : requêtes GET du poste 192.168.1.187 vers 132.213.9.106 et réponses 200 OK, 302 Found et 301 Moved Permanently." width=100%}
+
+Repérez et sélectionnez le premier message **HTTP** contenant la mention
+**« OK »** (réponse du serveur).
+
+![La première réponse 200 OK](img/reponse-ok.png){fig-alt="La même liste filtrée ; une flèche désigne la ligne HTTP/1.1 200 OK (text/html), paquet 362." width=100%}
+
+Dans la **zone 2** (détails du paquet), cliquez sur la ligne **« Line-based text
+data: text/html »**, puis faites défiler jusqu’en bas pour lire rapidement le
+contenu.
+
+![Détail de la réponse](img/detail-reponse.png){fig-alt="Détail de la trame 362 : Ethernet II, IPv4, TCP port source 80, segments réassemblés, HTTP puis Line-based text data: text/html." width=100%}
+
+::: {.callout-note title="Question 9"}
+Le protocole http est de quelle couche ?
+:::
+
+::: {.callout-note title="Question 10"}
+Quel protocole de transport est utilisé par http ?
+:::
+
+::: {.callout-note title="Question 11"}
+Combien de temps a-t-il fallu pour recevoir la réponse à la requête HTTP envoyée
+par votre PC ?
+:::
+
+::: {.callout-note title="Question 12"}
+Quelle est l’adresse IP du serveur du
+« http://w3.uqo.ca/iglewski/ens/inf1493/src/html2/html2_http.php » ?
+:::
+
+Enregistrez la dernière capture effectuée.
+
+### HTTP vs HTTPS
+
+Pour voir si une transmission est chiffrée ou non :
+
+- un logiciel de capture de trames : ***Wireshark*** ;
+- et plutôt ***Firefox*** (car Chrome refuse parfois les connexions non
+  sécurisées).
+
+Vous allez comparer une page de connexion non sécurisée (http) et une page
+sécurisée (https).
+
+Démarrer une capture sur wireshark. Allez sur le site suivant :
+<http://testphp.vulnweb.com/login.php>
+
+- entrer un identifiant et un mot de passe inventés, jamais les vôtres ;
+- puis filtrer les trames Wireshark avec `ip.dst == 44.228.249.3`.
+
+Puis revenez sur wireshark pour arrêter la capture. Tapez la commande
+`ip.dst == 44.228.249.3` pour n’afficher
+que les paquets envoyés par votre machine au serveur du site web auquel vous
+venez de vous connecter. Cette adresse peut changer : dans ce cas, utilisez le
+filtre `http.request.method == "POST"`.
+
+Puis cliquez la ligne dont la colonne Info contient : « POST /userinfo.php
+HTTP/1.1 (application/x-www-form-urlencoded) ».
+
+![Le filtre (1) puis la ligne POST (2)](img/filtre-post.png){fig-alt="Wireshark filtré sur ip.dst == 44.228.249.3 (repère 1) ; la ligne POST /userinfo.php HTTP/1.1 est désignée (repère 2)." width=100%}
+
+Dans la zone 2 cliquez sur la ligne déroulante **« HTML Form URL Encoded:
+application/x-www-form-urlencoded »**.
+
+![La ligne à déplier](img/formulaire.png){fig-alt="Détail de la trame 1413 : une flèche désigne la ligne HTML Form URL Encoded: application/x-www-form-urlencoded." width=100%}
+
+::: {.callout-note title="Question 13"}
+Que remarquez-vous ?
+:::
+
+::: {.callout-note title="Question 14"}
+Que représente `44.228.249.3` ?
+:::
+
+Observez maintenant une page sécurisée, **sans vous connecter à aucun compte** :
+
+1. Démarrez une nouvelle capture.
+2. Visitez <https://example.com>, puis arrêtez la capture.
+3. Appliquez le filtre `tls or quic`.
+4. Sélectionnez des paquets et lisez leur détail dans la zone 2.
+
+::: {.callout-note title="Question 15"}
+Pouvez-vous lire le contenu de la page dans la capture ? Comparez avec ce que
+vous avez observé à la question 13.
+:::
+
+## Vérification et compte rendu
+
+Remettez vos réponses aux questions.
+
+## Synthèse
+
+Notez ce qui était lisible dans la capture HTTP et dans la capture HTTPS.
+
+## Pour aller plus loin
+
+- [Guide de l’utilisateur Wireshark](https://www.wireshark.org/docs/wsug_html_chunked/)

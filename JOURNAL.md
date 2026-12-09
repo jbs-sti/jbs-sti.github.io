@@ -53,6 +53,14 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- BTS CIEL 1, chapitre « 09 — Wireshark » (demande du 2026-12-09) : copie
+  du TP BTS2 « TP Wireshark : analyse de trames » dans
+  `bts1/reseaux/09-wireshark/tp-analyse-de-trames/`, en `draft: true`
+  (branche `cours/bts1-wireshark`). Le TP3 « Découvrir Wireshark » de
+  `01-introduction`, très proche, est laissé tel quel.
+  **À trancher par l'enseignant** : garder les deux TP en BTS1 ou non ;
+  mise en ligne après fusion.
+
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
   domaine `uml` dans le schéma). Chapitres `01-diagramme-cas-utilisation`,
@@ -471,6 +479,19 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-09 — BTS1 : TP Wireshark dans un chapitre « 09 — Wireshark »
+
+- Demande de l'enseignant : mettre le TP Wireshark de BTS2 dans la partie
+  réseaux de BTS1, « dans un chapitre Wireshark ».
+- `scripts/nouveau.py` a créé le chapitre `bts1/reseaux/09-wireshark/`
+  (titre « 09 — Wireshark » relu, description précisée) ; texte et
+  9 images copiés de `bts2/reseaux/06-protocoles/tp-analyse-de-trames/`
+  sans changement, sauf `chapitre`, `date-modified` et `draft: true`.
+- Signalé : BTS1 a déjà « TP3 — Découvrir Wireshark » (`01-introduction`)
+  au contenu proche ; laissé tel quel.
+- Contrôles : `verifier_sources.py` 0 erreur ; rendu avec `-M draft:false`
+  sans erreur, page HTML et PDF présents.
 
 ## 2026-12-04 — SNT Internet livret 1 : 4 pages, adresse IP avant les paquets
 
