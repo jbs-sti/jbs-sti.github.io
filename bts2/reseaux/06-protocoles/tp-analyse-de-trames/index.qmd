@@ -16,7 +16,7 @@ prerequis:
   - "Modèle OSI et TCP/IP"
 duree: "2 h"
 order: 10
-date-modified: 2026-11-29
+date-modified: 2026-12-09
 draft: false
 lang: fr
 ---
@@ -108,36 +108,37 @@ ces protocoles.
 
 ### Les filtres d’affichage
 
+Tapez un filtre dans la barre au-dessus de la liste des paquets, puis appuyez
+sur Entrée : les autres paquets sont cachés, pas effacés.
+
+| Pour afficher… | Filtre à taper |
+|:---------------|:---------------|
+| les paquets envoyés par une adresse | `ip.src == 192.168.1.10` |
+| les paquets reçus par une adresse | `ip.dst == 192.168.1.10` |
+| les paquets envoyés ou reçus par une adresse | `ip.addr == 192.168.1.10` |
+| un seul protocole | `dns` (ou `http`, `arp`, `tcp`, `udp`…) |
+| le trafic TCP du port 80, dans les deux sens | `tcp.port == 80` |
+| le trafic TCP vers le port de destination 22 | `tcp.dstport == 22` |
+| tout, sauf un protocole (**not**) | `not arp` |
+| deux conditions vraies à la fois (**and**) | `ip.src == 192.168.1.10 and tcp.dstport == 80` |
+| l’une ou l’autre condition (**or**) | `dns or arp` |
+
+: {tbl-colwidths="[45,55]"}
+
 ::: {.callout-note title="Question 7"}
-Voir le tableau ci-dessous pour répondre aux questions. Appliquez les filtres
-d’affichage suivants à votre capture :
+Écrivez le filtre qui affiche :
 
-a) Les paquets avec un port TCP de destination égal à 443.
+a) les paquets dont le port TCP de destination est 443 ;
 
-b) Tous les messages TCP sauf ceux dont le port de source ou de destination est
-80.
+b) tous les paquets TCP, sauf ceux dont le port source ou destination est 80 ;
 
-c) Seulement les paquets envoyés par votre machine.
+c) seulement les paquets envoyés par votre machine (adresse relevée à la
+question 1) ;
 
-d) Tout sauf les paquets icmp.
+d) tous les paquets, sauf les paquets ICMP.
+
+Testez chaque filtre sur votre capture, puis notez le filtre tapé.
 :::
-
-| Objectif | Filtre Wireshark | Explication | Résultat |
-|:------------|:-----------------|:----------------|:------------|
-| Afficher tout le trafic d’une IP source | `ip.src == 192.168.1.10` | Affiche les paquets **envoyés par** cette IP |  |
-| Afficher tout le trafic d’une IP destination | `ip.dst == 192.168.1.10` | Affiche les paquets **reçus par** cette IP |  |
-| Afficher tout le trafic d’une IP (source ou destination) | `ip.addr == 192.168.1.10` | Combine les deux cas précédents |  |
-| Filtrer un protocole particulier | `http` ou `dns` ou `arp` | Affiche uniquement les paquets de ce protocole |  |
-| Exclure un protocole | `not arp` | Masque tous les paquets ARP |  |
-| Combiner plusieurs conditions | `ip.src == 192.168.1.10 and tcp.port == 80` | Filtre sur une IP **et** un port |  |
-| Ou logique | `tcp or udp` | Affiche les paquets TCP **ou** UDP |  |
-| **and** | `ip.src == 192.168.1.10 and tcp.dstport == 80` | Filtre les paquets venant de l’IP 192.168.1.10 **ET** dont le port de destination est 80 | Paquets de 192.168.1.10 vers le port TCP 80 (en général HTTP) |
-| **or** | `ip.src == 192.168.1.10 or ip.src == 192.168.1.11` | Filtre les paquets venant de l’IP 192.168.1.10 **OU** 192.168.1.11 | Tous les paquets provenant de l’une ou l’autre IP |
-| **not** | `not arp` | Exclut tous les paquets ARP | Affiche tous les paquets sauf ARP |
-| **and + not** | `tcp and not tcp.port == 22` | Sélectionne tous les paquets TCP **sauf** ceux du port 22 (SSH), dans les deux sens | Tout le trafic TCP sauf SSH |
-| **or + and + not** | `(ip.src == 192.168.1.10 or ip.src == 192.168.1.11) and not tcp.port == 22` | Paquets venant de 192.168.1.10 **ou** 192.168.1.11 **mais pas** sur le port 22 | Tous les paquets des deux IP sauf SSH |
-
-: {tbl-colwidths="[18,32,30,20]"}
 
 ### Observer un ping
 

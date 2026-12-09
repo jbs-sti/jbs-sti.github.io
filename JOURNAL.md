@@ -59,8 +59,9 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   le TP3 « Découvrir Wireshark » est supprimé, son ancienne adresse a un
   alias vers la copie. Mise en ligne : branche
   `cours/bts1-wireshark-publier`.
-  **À faire** : fusionner la mise en ligne, puis la Q7 simplifiée (BTS1 et
-  BTS2), arrivée après la fusion de la PR #151.
+  **À faire** : fusionner la mise en ligne (PR #152), puis la Q7
+  simplifiée, BTS1 et BTS2 (branche `cours/bts-wireshark-filtres`, partie
+  de la branche de mise en ligne).
 
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
@@ -480,6 +481,27 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-09 — BTS1 et BTS2 : TP Wireshark, Q7 (filtres) simplifiée
+
+- Demande de l'enseignant : « ne supprime rien ; simplifie au maximum la
+  Q7 », puis « Change aussi BTS2 ».
+- Q7 rédigée par le sous-agent `redacteur` (commit 54acea4, poussé après
+  la fusion de la PR #151) : un seul tableau de 9 lignes sur 2 colonnes
+  (« Pour afficher… », « Filtre à taper »), placé avant la question, sans
+  doublon ni colonne vide ; les 4 filtres a) à d) gardés, l'étudiant note
+  le filtre tapé ; pas de `!=`. Relue par Claude Code, validée par
+  l'enseignant.
+- Reportée à l'identique dans `bts2/reseaux/06-protocoles/tp-analyse-de-trames/`
+  (`date-modified` mis à jour) : le corps des deux TP est identique.
+- Branche `cours/bts-wireshark-filtres`, partie de
+  `cours/bts1-wireshark-publier` pour éviter un conflit dans ce journal :
+  à fusionner après la PR #152.
+- Non traités, signalés : l'exemple `tcp.dstport == 22` est un indice fort
+  pour a) ; dans le PDF, la figure « hexadécimal et ASCII » flotte entre le
+  tableau et la Q7.
+- Contrôles : `verifier_sources.py` 71 ressources, 0 erreur ; rendu des deux
+  TP sans erreur ; `verifier_site.py` OK (HTML, PDF 5 pages chacun).
 
 ## 2026-12-09 — BTS1 : mise en ligne du TP Wireshark « analyse de trames »
 
