@@ -1,6 +1,6 @@
 ---
 title: "01 — Introduction aux réseaux"
-description: "Premiers pas : ce qu'est un réseau, sa configuration, Wireshark."
+description: "Premiers pas : ce qu'est un réseau et sa configuration."
 format:
   html: default
 # Une liste par type de ressource : les cours d'abord, puis les TP.

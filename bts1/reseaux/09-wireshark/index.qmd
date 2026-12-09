@@ -1,0 +1,13 @@
+---
+title: "09 — Wireshark"
+description: "Capturer, filtrer et analyser le trafic réseau avec Wireshark."
+format:
+  html: default
+listing:
+  # Seules les ressources, pas les index de domaine ni de chapitre.
+  contents: "*/index.qmd"
+  type: grid
+  categories: true
+  sort: "order"
+  fields: [title, description, categories]
+---

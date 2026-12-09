@@ -53,6 +53,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- BTS CIEL 1, chapitre « 09 — Wireshark » (demande du 2026-12-09) : copie
+  du TP BTS2 « TP Wireshark : analyse de trames » dans
+  `bts1/reseaux/09-wireshark/tp-analyse-de-trames/`, en `draft: true`
+  (branche `cours/bts1-wireshark`, PR #151). Le TP3 « Découvrir
+  Wireshark », presque identique, est **supprimé** (accord de
+  l'enseignant) ; son ancienne adresse a un alias vers la copie.
+  **À faire** : mise en ligne de la copie (`…-publier`) dès la fusion :
+  d'ici là, l'ancienne adresse du TP3 ne mène à rien (brouillon non rendu).
+
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
   domaine `uml` dans le schéma). Chapitres `01-diagramme-cas-utilisation`,
@@ -471,6 +480,29 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-09 — BTS1 : TP Wireshark dans un chapitre « 09 — Wireshark »
+
+- Demande de l'enseignant : mettre le TP Wireshark de BTS2 dans la partie
+  réseaux de BTS1, « dans un chapitre Wireshark ».
+- `scripts/nouveau.py` a créé le chapitre `bts1/reseaux/09-wireshark/`
+  (titre « 09 — Wireshark » relu, description précisée) ; texte et
+  9 images copiés de `bts2/reseaux/06-protocoles/tp-analyse-de-trames/`
+  sans changement, sauf `chapitre`, `date-modified` et `draft: true`.
+- Signalé : BTS1 avait déjà « TP3 — Découvrir Wireshark »
+  (`01-introduction`) au contenu proche. Demande de l'enseignant :
+  « déplace aussi le TP3 dans le chapitre Wireshark ». Déplacé par
+  `git mv` dans `09-wireshark/tp-wireshark/` (`chapitre`, `order: 10`,
+  `date-modified` ; `draft: false` inchangé), avec un alias vers l'ancienne
+  adresse (comme pour le TP DHCP) ; la copie BTS2 passe en `order: 20` ;
+  « Wireshark » retiré de la description du chapitre 01.
+- Deux TP presque identiques dans le chapitre ; demande de l'enseignant :
+  « oui, supprime le TP3 et garde celui de BTS2 ». TP3 supprimé
+  (`git rm`) ; la copie reprend `order: 10` et un alias vers
+  `/bts1/reseaux/01-introduction/tp-wireshark/index.html`.
+- Contrôles : `verifier_sources.py` 71 ressources, 0 erreur ; rendu de la
+  copie (`-M draft:false`) et des index des chapitres 01 et 09 sans erreur,
+  HTML et PDF présents ; l'ancienne adresse du TP3 redirige vers la copie.
 
 ## 2026-12-04 — SNT Internet livret 1 : 4 pages, adresse IP avant les paquets
 
