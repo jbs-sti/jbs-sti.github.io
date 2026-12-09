@@ -3,7 +3,7 @@ title: "TP3 — Découvrir Wireshark : capturer et filtrer des trames"
 description: "Prendre en main l'analyseur de paquets Wireshark : capturer le trafic, appliquer des filtres d'affichage, observer ping, HTTP et la différence entre HTTP et HTTPS."
 type: tp
 domaine: reseaux
-chapitre: "01 — Introduction aux réseaux"
+chapitre: "09 — Wireshark"
 categories: [tp, reseaux]
 mots-cles: [Wireshark, capture de trames, filtre d'affichage, trame Ethernet, ICMP, HTTP, HTTPS]
 objectifs:
@@ -16,10 +16,13 @@ prerequis:
   - "Modèle OSI et TCP/IP"
   - "TP0 — Initiation au réseau"
 duree: "2 h"
-order: 26
-date-modified: 2026-11-01
+order: 10
+date-modified: 2026-12-09
 draft: false
 lang: fr
+# Ancienne adresse, avant le déplacement dans le chapitre Wireshark (2026-12-09).
+aliases:
+  - /bts1/reseaux/01-introduction/tp-wireshark/index.html
 ---
 
 *Plateforme : poste Windows avec Wireshark installé et un accès au réseau local et à Internet.*

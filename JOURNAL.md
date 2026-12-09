@@ -56,10 +56,11 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 - BTS CIEL 1, chapitre « 09 — Wireshark » (demande du 2026-12-09) : copie
   du TP BTS2 « TP Wireshark : analyse de trames » dans
   `bts1/reseaux/09-wireshark/tp-analyse-de-trames/`, en `draft: true`
-  (branche `cours/bts1-wireshark`). Le TP3 « Découvrir Wireshark » de
-  `01-introduction`, très proche, est laissé tel quel.
-  **À trancher par l'enseignant** : garder les deux TP en BTS1 ou non ;
-  mise en ligne après fusion.
+  (branche `cours/bts1-wireshark`, PR #151). Le TP3 « Découvrir
+  Wireshark » y est déplacé depuis `01-introduction` (publié, `order: 10`,
+  alias de l'ancienne adresse) ; la copie passe en `order: 20`.
+  **À faire** : mise en ligne de la copie après fusion, sur demande ;
+  titre « TP3 — » à garder ou non dans ce chapitre (enseignant).
 
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
@@ -488,10 +489,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   (titre « 09 — Wireshark » relu, description précisée) ; texte et
   9 images copiés de `bts2/reseaux/06-protocoles/tp-analyse-de-trames/`
   sans changement, sauf `chapitre`, `date-modified` et `draft: true`.
-- Signalé : BTS1 a déjà « TP3 — Découvrir Wireshark » (`01-introduction`)
-  au contenu proche ; laissé tel quel.
-- Contrôles : `verifier_sources.py` 0 erreur ; rendu avec `-M draft:false`
-  sans erreur, page HTML et PDF présents.
+- Signalé : BTS1 avait déjà « TP3 — Découvrir Wireshark »
+  (`01-introduction`) au contenu proche. Demande de l'enseignant :
+  « déplace aussi le TP3 dans le chapitre Wireshark ». Déplacé par
+  `git mv` dans `09-wireshark/tp-wireshark/` (`chapitre`, `order: 10`,
+  `date-modified` ; `draft: false` inchangé), avec un alias vers l'ancienne
+  adresse (comme pour le TP DHCP) ; la copie BTS2 passe en `order: 20` ;
+  « Wireshark » retiré de la description du chapitre 01.
+- Contrôles : `verifier_sources.py` 0 erreur ; rendu des deux TP et des
+  index des chapitres 01 et 09 sans erreur ; `verifier_site.py` OK pour le
+  TP3 (HTML, PDF 6 pages) ; l'ancienne adresse redirige vers la nouvelle.
 
 ## 2026-12-04 — SNT Internet livret 1 : 4 pages, adresse IP avant les paquets
 
