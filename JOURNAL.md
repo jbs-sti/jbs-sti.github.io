@@ -53,15 +53,12 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
-- BTS CIEL 1, chapitre « 09 — Wireshark » (demande du 2026-12-09) : copie
-  du TP BTS2 « TP Wireshark : analyse de trames » dans
-  `bts1/reseaux/09-wireshark/tp-analyse-de-trames/` (PR #151 fusionnée) ;
-  le TP3 « Découvrir Wireshark » est supprimé, son ancienne adresse a un
-  alias vers la copie. Mise en ligne : branche
-  `cours/bts1-wireshark-publier`.
-  **À faire** : fusionner la mise en ligne (PR #152), puis la Q7
-  simplifiée, BTS1 et BTS2 (branche `cours/bts-wireshark-filtres`, partie
-  de la branche de mise en ligne).
+- BTS CIEL 1 et 2, cours TCP et UDP (demande du 2026-12-09) : animation
+  « TCP et UDP animés » ajoutée au cours BTS1 (copie de celle du cours
+  BTS2, police intégrée) et QCM « TCP ou UDP ? » (PDF fourni par
+  l'enseignant) lié dans les deux cours ; branche
+  `cours/bts-tcp-udp-animation-qcm`.
+  **À trancher** : le QCM porte « BTS CIEL 1 » et tutoie, y compris en BTS2.
 
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
@@ -481,6 +478,28 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-09 — BTS1 et BTS2 : animation TCP/UDP et QCM dans les cours
+
+- Demande de l'enseignant : mettre `TCP et UDP animés.html` et
+  `QCM-TCP-UDP.pdf` (Téléchargements) dans les cours de BTS1 et BTS2 ;
+  plan approuvé (« oui »).
+- L'animation fournie ne diffère de `bts2/…/cours-tcp-udp/fichiers/tcp-udp.html`
+  que par la police, chargée depuis Google Fonts (requête vers un tiers,
+  interdite) : la version du dépôt, police intégrée, est copiée dans
+  `bts1/reseaux/06-tcp-udp/cours-tcp-udp/fichiers/`, avec le bloc
+  iframe / « Ouvrir en grand » / équivalent PDF du cours BTS2, en tête de
+  « Comprendre le mécanisme ».
+- QCM copié en `fichiers/qcm-tcp-udp.pdf` dans les deux cours, lien en tête
+  de « Exercices de vérification ». Ses 10 réponses sont justes ; il porte
+  « BTS CIEL 1 » et tutoie (pas de source pour le corriger) : signalé.
+- Bloc et lien insérés par Claude Code (copie d'un bloc existant, aucune
+  rédaction), avec l'accord de l'enseignant.
+- Wireshark : PR #152 et #153 fusionnées, publication réussie, TP en ligne.
+- Contrôles : `verifier_sources.py` 71 ressources, 0 erreur ; rendu des deux
+  cours sans erreur ; `verifier_site.py` OK (BTS1 : PDF 11 pages ; BTS2 :
+  PDF 2 pages) ; animation et QCM présents dans `_site/`, aucune requête
+  vers Google Fonts.
 
 ## 2026-12-09 — BTS1 et BTS2 : TP Wireshark, Q7 (filtres) simplifiée
 
