@@ -54,7 +54,7 @@ La figure montre le résultat final : deux étages, trois VLAN, un routeur.
 <iframe src="fichiers/animation-vlan.html" title="Animation : les VLAN, étape par étape" style="width:100%;aspect-ratio:16/9;border:2px solid #16150F;border-radius:12px" allow="fullscreen" allowfullscreen></iframe>
 ```
 
-[Ouvrir l’animation seule](fichiers/animation-vlan.html){target="_blank"}. Cliquez dans l’image pour avancer. Au clavier : flèche droite ou `Entrée` (suite), flèche gauche (retour), espace ou `P` (pause), `R` (rejouer l’étape), `1` à `9` (aller à une étape), `M` (menu), `N` (notes), `F` (plein écran).
+[Ouvrir l’animation seule](fichiers/animation-vlan.html){target="_blank"}. Cliquez dans l’image pour avancer. Au clavier : flèche droite ou `Entrée` (suite), flèche gauche (retour), espace ou `P` (pause), `R` (rejouer l’étape), `1` à `9` et `0` (aller à un chapitre), `M` (menu), `N` (notes), `F` (plein écran).
 
 :::
 
@@ -131,6 +131,8 @@ Sur SW-E1, le port Gi0/2 vers le routeur est aussi un trunk :
 interface gi0/2
  switchport mode trunk
 ```
+
+**À essayer dans l’animation.** Le chapitre « La console du switch » simule la CLI : une démonstration pas à pas (`enable`, `conf t`, `vlan 10`, `name COMPTA`, `interface FastEthernet 0/1`, `switchport mode access`, `switchport access vlan 10`, `end`, `show vlan brief`), puis une pratique où vous tapez vous-même les commandes pour mettre C1 et C2 dans le VLAN 10. `?` donne l’aide, les flèches haut et bas rappellent l’historique, `Échap` libère le clavier. Seules les commandes de cette leçon sont simulées. En vrai, ouvrez le switch dans Packet Tracer, onglet CLI.
 
 Sorties attendues sur SW-E1 (abrégées) :
 

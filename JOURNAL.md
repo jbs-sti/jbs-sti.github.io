@@ -479,6 +479,21 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — BTS2 : animation VLAN avec console CLI simulée
+
+Demande de l'enseignant : mettre à jour l'animation du cours VLAN avec
+`VLAN-CLI-075.html`.
+
+- `fichiers/animation-vlan.html` remplacé : nouveau chapitre « La console du
+  switch » (CLI simulée, démonstration puis pratique, 9 chapitres). Fichier
+  autonome, aucune requête externe.
+- `index.qmd` : touches (`1` à `9` et `0`) et un paragraphe sur la console.
+- Branche empilée sur `cours/bts2-vlan-anime-texte` (PR #158 pas encore
+  fusionnée) ; PR vers cette branche.
+- **Incertain** : animation non ouverte dans un navigateur ; la CLI simulée
+  ne couvre que les commandes de la leçon.
+- Vérificateur, Codex : sans objet.
+
 ## 2026-12-15 — BTS2 : texte de cours-vlan-anime adapté au scénario « entreprise »
 
 Demande de l'enseignant : adapter le texte de la page au scénario de la
