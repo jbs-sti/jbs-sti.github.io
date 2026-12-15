@@ -16,7 +16,7 @@ prerequis:
   - "Rôle d’ARP : trouver l’adresse MAC d’un voisin"
 duree: "30 min"
 order: 12
-date-modified: 2026-12-01
+date-modified: 2026-12-15
 draft: false
 lang: fr
 resources:
@@ -54,7 +54,7 @@ La figure montre le résultat final.
 <iframe src="fichiers/animation-vlan.html" title="Animation : les VLAN, étape par étape" style="width:100%;aspect-ratio:16/9;border:2px solid #16150F;border-radius:12px" allow="fullscreen" allowfullscreen></iframe>
 ```
 
-[Ouvrir l’animation seule](fichiers/animation-vlan.html){target="_blank"}. Cliquez dans l’image pour avancer. Au clavier : flèche droite (suite), flèche gauche (retour), `P` (pause), `F` (plein écran).
+[Ouvrir l’animation seule](fichiers/animation-vlan.html){target="_blank"}. Cliquez dans l’image pour avancer. Au clavier : flèche droite ou espace (suite), flèche gauche (retour), `P` (pause), `1` à `8` (chapitres), `N` (notes), `F` (plein écran).
 
 :::
 

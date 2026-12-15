@@ -479,6 +479,23 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — BTS2 : animation « Réinventer les VLAN » dans cours-vlan-anime
+
+Demande de l'enseignant : remplacer l'animation du cours animé VLAN par son
+fichier « VLAN premiers principes ».
+
+- `fichiers/animation-vlan.html` remplacé (fichier autonome : police
+  embarquée, aucune requête externe). 8 chapitres, notes enseignant (`N`).
+- `index.qmd` : seule la ligne des touches du clavier et `date-modified`
+  changent.
+- **Incertain** : le texte de la page, la figure `img/vlan-lycee.svg` et
+  l'exercice décrivent encore l'ancien scénario (lycée, 2 commutateurs,
+  « sans routeur »), alors que la nouvelle animation traite d'une entreprise
+  à 3 VLAN avec routeur. Les polices `Nunito-VF.ttf` et `OFL-Nunito.txt` du
+  dossier ne servent plus. Rendu HTML vérifié ; animation non ouverte dans un
+  navigateur.
+- Vérificateur, Codex : sans objet (ressource fournie par l'enseignant).
+
 ## 2026-12-09 — SNT Internet livret 1 : schéma du DNS (document 3)
 
 Demande de l'enseignant : utiliser le vide en bas de la page 3 du livret PDF
