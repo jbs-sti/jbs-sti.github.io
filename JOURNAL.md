@@ -479,6 +479,25 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — BTS2 : texte de cours-vlan-anime adapté au scénario « entreprise »
+
+Demande de l'enseignant : adapter le texte de la page au scénario de la
+nouvelle animation (plan validé avant rédaction).
+
+- `index.qmd` réécrit par Claude Code (sans Codex, comme pour les animations) :
+  entreprise à 3 services, VLAN 10 / 20 / 30, un switch par service, VLAN,
+  trunk 802.1Q, routeur à sous-interfaces, deux étages. Commandes IOS 2960
+  (Packet Tracer) adaptées, exercice sur le trajet I1 → C1, corrigé.
+- `img/vlan-lycee.svg` supprimé, remplacé par `img/vlan-entreprise.svg`
+  (noir et blanc, `fig-alt`).
+- **Incertain** : noms de switches (SW-E1, SW-E2), ports (Fa0/1 à Fa0/3, Gi0/1,
+  Gi0/2), adresse de C2 (192.168.10.12) et position du routeur (étage 1)
+  déduits de l'animation, qui ne les impose pas ; les QCM n'ont toujours pas
+  de corrigé ; polices du dossier inutilisées. Rendu HTML vérifié ; PDF non
+  construit en local (`rsvg-convert` absent), la CI fait foi ; animation non
+  rouverte dans un navigateur.
+- Vérificateur, Codex : sans objet.
+
 ## 2026-12-15 — BTS2 : animation « VLAN vivant » et deux QCM dans cours-vlan-anime
 
 Demande de l'enseignant : mettre à jour la page du cours animé VLAN avec
