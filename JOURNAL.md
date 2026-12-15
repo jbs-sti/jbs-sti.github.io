@@ -479,6 +479,25 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — QCM VLAN : une page par QCM dans le chapitre (BTS1 et BTS2)
+
+Demande de l'enseignant : les QCM sont intégrés au chapitre VLAN comme le TP.
+
+- Quatre pages `exercices` créées avec `scripts/nouveau.py` : `exercices-qcm-vlan`
+  et `exercices-qcm-trunk` dans `bts2/reseaux/01-vlan-inter-vlan/` (`order` 30
+  et 31) et dans `bts1/reseaux/10-vlan/` (`order` 15 et 16).
+- Chaque page contient les métadonnées, le PDF de l'enseignant affiché dans la
+  page (iframe, HTML) et son lien de téléchargement ; aucun autre texte. Les
+  PDF sont identiques aux originaux (hash vérifié).
+- `draft: true` (ressources nouvelles) : passage à `false` dans une branche
+  dédiée après fusion de cette PR.
+- Les liens vers les QCM dans la section « QCM » des cours animés sont
+  conservés.
+- **Incertain** : métadonnées (titre, description, objectif, `duree` de 15 min)
+  écrites par moi d'après les intitulés des PDF ; à relire. Affichage du PDF
+  non vérifié dans un navigateur ; pas de corrigé.
+- Vérificateur, Codex : sans objet.
+
 ## 2026-12-15 — BTS2 : publication des cinq pages VLAN restantes (draft: false)
 
 Demande de l'enseignant : « publie tout tel quel », sans rien réécrire.
