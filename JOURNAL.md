@@ -479,6 +479,21 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — BTS1 et BTS2 : publication des pages VLAN (draft: false)
+
+Demande de l'enseignant : « que tout s'affiche sur le site » ; les pages
+étaient en brouillon.
+
+- Passés à `draft: false` : `bts1/reseaux/10-vlan/cours-vlan-anime`,
+  `bts1/reseaux/10-vlan/tp-vlan-trunk`,
+  `bts2/reseaux/01-vlan-inter-vlan/tp-vlan-trunk`. Leurs PR (#157, #158, #159
+  à #163) sont fusionnées. Aucune autre ligne changée.
+- Rendu HTML des trois pages OK, `verifier_site.py` OK pour le HTML ; PDF non
+  construit en local (`rsvg-convert` absent), la CI le construit et fait foi.
+- Pages BTS2 restant en brouillon : `cours-vlan`, `tp-vlan`, `fiche-vlan-inter-vlan`,
+  `cours-routage-inter-vlan`, `tp-routage-inter-vlan`.
+- Vérificateur, Codex : sans objet.
+
 ## 2026-12-15 — BTS1 : chapitre « 10 — VLAN » (cours animé, QCM, TP)
 
 Demande de l'enseignant : ajouter une partie 10-vlan en BTS CIEL 1 avec le
