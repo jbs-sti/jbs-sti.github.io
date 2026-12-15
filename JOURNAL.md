@@ -479,6 +479,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — Suppression du sous-agent `redacteur`
+
+Demande de l'enseignant : supprimer le rédacteur du projet.
+
+- `.claude/agents/redacteur.md` supprimé.
+- **À décider** : `CLAUDE.md` cite encore ce sous-agent (tableau d'orchestration
+  et étape 2 « Rédaction ») pour les TP, fiches et exercices ; non modifié,
+  l'enseignant doit dire qui les rédige désormais.
+- Vérificateur, Codex : sans objet.
+
 ## 2026-12-15 — BTS1 et BTS2 : publication des pages VLAN (draft: false)
 
 Demande de l'enseignant : « que tout s'affiche sur le site » ; les pages
