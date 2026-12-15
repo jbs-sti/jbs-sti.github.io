@@ -1,0 +1,36 @@
+---
+title: "QCM 01 — Comprendre les VLAN"
+description: "QCM de 5 questions sur les VLAN : diffusion ARP, rôle du routeur, principe des VLAN, décision du switch, deux postes sur le même switch."
+type: exercices
+domaine: reseaux
+chapitre: "10 — VLAN"
+categories: [exercices, reseaux]
+mots-cles: [QCM, VLAN, diffusion ARP, domaine de diffusion]
+objectifs:
+  - "Répondre à un QCM de 5 questions sur la diffusion ARP, le rôle du routeur et le principe des VLAN."
+prerequis:
+  - "Cours animé « Les VLAN »"
+duree: "15 min"
+order: 15
+date-modified: 2026-12-15
+draft: true
+lang: fr
+resources:
+  - fichiers/
+---
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/qcm-01-vlan.pdf" title="QCM 01 — Comprendre les VLAN (PDF)" style="width:100%;height:90vh;border:2px solid #16150F;border-radius:12px"></iframe>
+```
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+Le sujet est celui du fichier `fichiers/qcm-01-vlan.pdf`, disponible sur la page web de cette ressource.
+
+:::
+
+[Télécharger le QCM (PDF)](fichiers/qcm-01-vlan.pdf){target="_blank"}
