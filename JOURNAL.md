@@ -497,11 +497,20 @@ validé avant la copie).
   copié dans `_site`.
 - **À savoir** : le TP BTS2 (`tp-vlan-trunk`, déjà dans `main`) n'a pas cette
   ligne : son lien vers le PDF est sans doute mort en ligne. Correction à faire
-  dans une autre branche.
+  dans une autre branche (corrigé ensuite par la PR #163).
 - Contenu dupliqué : toute modification future est à reporter dans les deux
   formations.
 - Rendu HTML des deux pages OK ; PDF du site non construit en local, la CI
   fait foi. Vérificateur, Codex : sans objet (copie).
+
+## 2026-12-15 — BTS2 : TP « VLAN et trunk », PDF élève copié dans le site
+
+- Cause : `tp-vlan-trunk` ne déclarait pas `resources: - fichiers/` ; le PDF
+  joint (`fichiers/tp-vlan-trunk-eleve.pdf`) n'était pas copié dans `_site`,
+  donc le lien de la page était mort en ligne.
+- Correctif : ajout de ces deux lignes dans les métadonnées ; rendu HTML
+  vérifié, le PDF est présent dans `_site`. Aucun autre changement.
+- Vérificateur, Codex : sans objet.
 
 ## 2026-12-15 — BTS2 : TP « VLAN et trunk » (Lumitech)
 

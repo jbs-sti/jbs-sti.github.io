@@ -21,6 +21,8 @@ order: 42
 date-modified: 2026-12-15
 draft: true
 lang: fr
+resources:
+  - fichiers/
 ---
 
 ## Objectifs et prérequis
