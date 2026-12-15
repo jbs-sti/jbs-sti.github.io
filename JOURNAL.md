@@ -479,6 +479,25 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — TP « VLAN et trunk » : sujet de l'enseignant seul
+
+Demande de l'enseignant : garder les TP tels qu'il les a donnés ; le texte
+réécrit (rédacteur, puis publié) ne correspondait pas à son PDF.
+
+- Les deux copies (`bts2/reseaux/01-vlan-inter-vlan/tp-vlan-trunk` et
+  `bts1/reseaux/10-vlan/tp-vlan-trunk`) ne contiennent plus que les
+  métadonnées, le PDF affiché dans la page (iframe, HTML) et son lien de
+  téléchargement ; tout le texte rédigé est retiré. Équivalent PDF : phrase
+  renvoyant au fichier.
+- Le PDF `fichiers/tp-vlan-trunk-eleve.pdf` n'est pas modifié (identique à
+  celui de l'enseignant).
+- Les pages restent en `draft: false`.
+- **Incertain** : les métadonnées (objectifs, prérequis, description) restent
+  celles écrites par le rédacteur ; à relire. Affichage du PDF dans la page
+  non vérifié dans un navigateur. Leçon : une réécriture d'un document de
+  l'enseignant ne se publie pas sans sa relecture.
+- Vérificateur, Codex : sans objet.
+
 ## 2026-12-15 — Suppression du sous-agent `redacteur`
 
 Demande de l'enseignant : supprimer le rédacteur du projet.
