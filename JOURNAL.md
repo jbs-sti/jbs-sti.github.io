@@ -479,6 +479,30 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — BTS1 : chapitre « 10 — VLAN » (cours animé, QCM, TP)
+
+Demande de l'enseignant : ajouter une partie 10-vlan en BTS CIEL 1 avec le
+même cours, les mêmes QCM et le même TP que le VLAN de BTS CIEL 2 (plan
+validé avant la copie).
+
+- Nouveau chapitre `bts1/reseaux/10-vlan/` (index créé par
+  `scripts/nouveau.py`, titre « 10 — VLAN » relu) :
+  - `cours-vlan-anime` : copie du cours animé BTS2 (animation, QCM 01 et 02,
+    schéma) ; polices inutilisées non copiées ;
+  - `tp-vlan-trunk` : copie du TP « VLAN et trunk (Lumitech) » et de son PDF.
+- Métadonnées adaptées : chapitre « 10 — VLAN », `order` 10 et 20, liens vers
+  les pages BTS2 retirés ; les deux pages en `draft: true` (règle des
+  ressources nouvelles, même si le cours BTS2 est publié).
+- `resources: - fichiers/` ajouté au TP : sans cela le PDF joint n'était pas
+  copié dans `_site`.
+- **À savoir** : le TP BTS2 (`tp-vlan-trunk`, déjà dans `main`) n'a pas cette
+  ligne : son lien vers le PDF est sans doute mort en ligne. Correction à faire
+  dans une autre branche (corrigé ensuite par la PR #163).
+- Contenu dupliqué : toute modification future est à reporter dans les deux
+  formations.
+- Rendu HTML des deux pages OK ; PDF du site non construit en local, la CI
+  fait foi. Vérificateur, Codex : sans objet (copie).
+
 ## 2026-12-15 — BTS2 : TP « VLAN et trunk », PDF élève copié dans le site
 
 - Cause : `tp-vlan-trunk` ne déclarait pas `resources: - fichiers/` ; le PDF
