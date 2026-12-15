@@ -479,6 +479,19 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — BTS2 : publication des cinq pages VLAN restantes (draft: false)
+
+Demande de l'enseignant : « publie tout tel quel », sans rien réécrire.
+
+- Passés à `draft: false`, sans autre modification : `cours-vlan`, `tp-vlan`,
+  `fiche-vlan-inter-vlan`, `cours-routage-inter-vlan`, `tp-routage-inter-vlan`
+  (chapitre 01 — VLAN et routage inter-VLAN). Leurs PR sont fusionnées.
+- Rendu HTML des cinq pages OK ; PDF non construit en local (`rsvg-convert`
+  absent), la CI fait foi.
+- **Incertain** : ces cinq pages datent de premiers jets relus par
+  l'enseignant ? non confirmé ; je les publie à sa demande, contenu inchangé.
+- Vérificateur, Codex : sans objet.
+
 ## 2026-12-15 — TP « VLAN et trunk » : sujet de l'enseignant seul
 
 Demande de l'enseignant : garder les TP tels qu'il les a donnés ; le texte
