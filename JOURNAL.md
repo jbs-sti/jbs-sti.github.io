@@ -479,6 +479,17 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — Publication des quatre pages QCM VLAN (draft: false)
+
+Demande de l'enseignant : publier les QCM, qu'il ne voyait pas sur le site.
+
+- Passés à `draft: false`, sans autre modification : `exercices-qcm-vlan` et
+  `exercices-qcm-trunk` dans `bts2/reseaux/01-vlan-inter-vlan/` et dans
+  `bts1/reseaux/10-vlan/`. Leur PR (#168) est fusionnée.
+- Rendu HTML des quatre pages OK ; PDF du site non construit en local
+  (`rsvg-convert` absent), la CI fait foi.
+- Vérificateur, Codex : sans objet.
+
 ## 2026-12-15 — QCM VLAN : une page par QCM dans le chapitre (BTS1 et BTS2)
 
 Demande de l'enseignant : les QCM sont intégrés au chapitre VLAN comme le TP.
