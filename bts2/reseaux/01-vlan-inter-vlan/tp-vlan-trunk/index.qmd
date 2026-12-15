@@ -1,0 +1,344 @@
+---
+title: "TP — VLAN et trunk (Lumitech)"
+description: "Dans Packet Tracer, répartir dix postes en trois VLAN sur deux commutateurs 2960, relier les deux étages par un trunk 802.1Q et observer l'étiquette dans une trame."
+type: tp
+domaine: reseaux
+chapitre: "01 — VLAN et routage inter-VLAN"
+categories: [tp, reseaux]
+mots-cles: [VLAN, port d'accès, trunk 802.1Q, étiquette 802.1Q, show vlan brief, show interfaces trunk, switchport trunk allowed vlan, mode Simulation, Packet Tracer]
+objectifs:
+  - "Créer et nommer trois VLAN sur un commutateur 2960 et leur affecter des ports d'accès."
+  - "Montrer que le VLAN d'un poste est déterminé par le port du commutateur, et non par son adresse IP."
+  - "Configurer un trunk entre deux commutateurs et le vérifier avec show interfaces trunk."
+  - "Repérer le numéro de VLAN dans l'en-tête 802.1Q d'une trame qui traverse le trunk."
+  - "Limiter les VLAN transportés par un trunk avec switchport trunk allowed vlan."
+prerequis:
+  - "Cours « Les VLAN »"
+  - "Adressage IPv4 : adresse et masque"
+  - "Modes de configuration d'IOS"
+duree: "2 h"
+order: 42
+date-modified: 2026-12-15
+draft: true
+lang: fr
+---
+
+## Objectifs et prérequis
+
+Vous allez séparer trois services d'une entreprise sur deux étages, avec
+deux commutateurs et un seul câble entre eux. Vous créerez les VLAN, vous
+vérifierez qu'ils isolent les services, puis vous activerez le trunk. Enfin,
+vous irez regarder à l'intérieur d'une trame pour y trouver le numéro de VLAN.
+
+Vous devez connaître le cours [« Les VLAN »](../cours-vlan/index.qmd). Son
+[animation](../cours-vlan-anime/index.qmd) peut vous aider à revoir le
+principe. Vous devez aussi savoir passer d'un mode IOS à l'autre, et
+saisir une adresse IPv4 avec son masque.
+
+## Situation de départ
+
+Lumitech est une entreprise fictive installée sur deux étages. Elle veut
+isoler la comptabilité, la technique et la direction. Les postes d'un même
+service doivent pourtant communiquer d'un étage à l'autre, par un seul
+câble entre les deux commutateurs.
+
+Le résultat attendu : à la fin du TP, les postes d'un même VLAN se joignent
+d'un étage à l'autre. Les postes de VLAN différents ne se joignent pas.
+
+| Partie | Ce que vous faites |
+|:-:|:---|
+| 1 | Câbler le rez-de-chaussée et créer le VLAN 10 |
+| 2 | Compléter les VLAN 20 et 30, puis déplacer un câble |
+| 3 | Relier les deux étages et activer le trunk |
+| 4 | Vérifier le trunk, suivre une trame 802.1Q, puis le bonus |
+
+## Matériel et environnement
+
+**Plateforme : Cisco Packet Tracer.** Deux commutateurs **Cisco 2960-24TT**
+(SW-RDC et SW-ETAGE, sous IOS) et dix postes **PC-PT** (PC1 à PC10). Ce TP
+ne comporte aucun routeur. Les commandes des commutateurs se tapent dans
+l'onglet *CLI*. Les commandes des PC se tapent dans *Desktop*, puis
+*Command Prompt*.
+
+Le sujet imprimable reprend les schémas de câblage :
+[télécharger le sujet (PDF)](fichiers/tp-vlan-trunk-eleve.pdf).
+
+**Adressage.** Les dix postes ont le masque `255.255.255.0` (/24). Laissez la
+passerelle vide pendant tout le TP.
+
+| Poste | Étage | Port | VLAN | Adresse IP |
+|:---|:---|:-:|:---|:---|
+| PC1 | SW-RDC | Fa0/1 | 10 COMPTA | `192.168.1.11` |
+| PC2 | SW-RDC | Fa0/2 | 10 COMPTA | `192.168.1.12` |
+| PC3 | SW-RDC | Fa0/6 | 20 TECHNIQUE | `192.168.1.13` |
+| PC4 | SW-RDC | Fa0/7 | 20 TECHNIQUE | `192.168.1.14` |
+| PC5 | SW-RDC | Fa0/11 | 30 DIRECTION | `192.168.1.15` |
+| PC6 | SW-ETAGE | Fa0/1 | 10 COMPTA | `192.168.1.16` |
+| PC7 | SW-ETAGE | Fa0/2 | 10 COMPTA | `192.168.1.17` |
+| PC8 | SW-ETAGE | Fa0/6 | 20 TECHNIQUE | `192.168.1.18` |
+| PC9 | SW-ETAGE | Fa0/7 | 20 TECHNIQUE | `192.168.1.19` |
+| PC10 | SW-ETAGE | Fa0/11 | 30 DIRECTION | `192.168.1.20` |
+
+**Ports d'accès, identiques sur les deux commutateurs.**
+
+| VLAN | Nom | Ports |
+|:-:|:---|:---|
+| 10 | COMPTA | Fa0/1 à Fa0/5 |
+| 20 | TECHNIQUE | Fa0/6 à Fa0/10 |
+| 30 | DIRECTION | Fa0/11 à Fa0/15 |
+
+**Câblage.** Chaque PC se relie à son port par un câble cuivre **droit**. Les
+deux commutateurs se relient entre leurs ports **Gi0/1** par un câble cuivre
+**croisé**, à partir de la partie 3.
+
+::: {.callout-note}
+## Règles du jeu
+
+- Les deux commutateurs se placent l'un au-dessus de l'autre dans le schéma
+  du sujet : SW-ETAGE en haut, SW-RDC en bas, chacun avec ses cinq postes.
+- Sauvegardez à la fin de la partie 2 sous `TP2_RDC_NOM.pkt`, puis avant le
+  bonus sous `TP2_TRUNK_NOM.pkt`. Remplacez `NOM` par votre nom.
+- Sous Packet Tracer, le premier `ping` perd souvent un paquet : le temps de
+  la résolution ARP. Relancez-le avant de conclure.
+- Après un branchement, les voyants passent à l'orange, puis au vert.
+  Attendez le vert avant de tester.
+:::
+
+## Travail à réaliser
+
+### Partie 1 — Relier cinq postes et créer le premier VLAN
+
+**A. Câbler le rez-de-chaussée.** Placez un 2960-24TT et cinq PC-PT.
+Renommez-les comme dans le tableau. Reliez PC1 à Fa0/1, PC2 à Fa0/2,
+PC3 à Fa0/6, PC4 à Fa0/7 et PC5 à Fa0/11, avec un câble droit.
+
+**B. Attribuer les adresses et tester.** Sur chaque PC, ouvrez *Desktop*,
+puis *IP Configuration*. Saisissez l'adresse du tableau et le masque
+`255.255.255.0`. Laissez la passerelle vide.
+
+Sur PC1, ouvrez *Desktop*, puis *Command Prompt*. Tapez `ping 192.168.1.12`
+pour joindre PC2. Adaptez ensuite l'adresse à chaque destination. Cochez OK
+ou KO. Si le premier ping échoue, relancez-le avant de conclure.
+
+| Test | Résultat |
+|:---|:-:|
+| PC1 → PC2 | OK ☐ KO ☐ |
+| PC1 → PC3 | OK ☐ KO ☐ |
+| PC1 → PC5 | OK ☐ KO ☐ |
+
+**C. Découvrir la CLI du switch et créer le VLAN 10.** La CLI (*Command
+Line Interface*) configure le switch par des commandes. Sur SW-RDC, ouvrez
+l'onglet *CLI* et appuyez sur Entrée. Le switch affiche `Switch>`. Cette
+invite donne le nom du switch et son mode : les commandes disponibles
+dépendent du mode. Tapez uniquement la colonne « Vous tapez », puis validez
+chaque ligne avec Entrée.
+
+| Le switch affiche | Vous tapez | Effet de la commande |
+|:---|:---|:---|
+| `Switch>` | `enable` | Passer en mode privilégié. |
+| `Switch#` | `configure terminal` | Entrer en configuration globale. |
+| `Switch(config)#` | `hostname SW-RDC` | Renommer le switch. |
+| `SW-RDC(config)#` | `vlan 10` | Créer le VLAN 10. |
+| `SW-RDC(config-vlan)#` | `name COMPTA` | Nommer le VLAN. |
+| `SW-RDC(config-vlan)#` | `exit` | Revenir au mode précédent. |
+| `SW-RDC(config)#` | `interface range fa0/1 - 5` | Sélectionner les ports 1 à 5. |
+| `SW-RDC(config-if-range)#` | `switchport mode access` | Activer le mode accès. |
+| `SW-RDC(config-if-range)#` | `switchport access vlan 10` | Affecter ces ports au VLAN 10. |
+| `SW-RDC(config-if-range)#` | `end` | Revenir à `SW-RDC#`. |
+
+::: {.callout-warning}
+## L'espace autour du tiret
+
+Dans `interface range fa0/1 - 5`, mettez un espace de chaque côté du tiret.
+:::
+
+### Partie 2 — Compléter les VLAN et déplacer PC2
+
+**A. Compléter les commandes**, puis les saisir depuis l'invite `SW-RDC#`.
+Les adresses de la partie 1 ne changent pas. Les trous `____` sont à
+remplir : le VLAN 20 s'appelle `TECHNIQUE` (Fa0/6 à Fa0/10), le VLAN 30
+`DIRECTION` (Fa0/11 à Fa0/15).
+
+```text
+! Packet Tracer, SW-RDC (2960-24TT) : VLAN 20, TECHNIQUE, Fa0/6 à Fa0/10
+configure terminal
+vlan ____
+name ____
+exit
+interface range fa0/____ - ____
+switchport mode access
+switchport access vlan ____
+end
+```
+
+```text
+! Packet Tracer, SW-RDC (2960-24TT) : VLAN 30, DIRECTION, Fa0/11 à Fa0/15
+configure terminal
+vlan ____
+name ____
+exit
+interface range fa0/____ - ____
+switchport mode access
+switchport access vlan ____
+end
+```
+
+**B. Vérifier la répartition des ports.** Tapez `show vlan brief` et
+vérifiez les plages de ports. Lancez les pings dès que les voyants sont
+verts.
+
+| Test | Résultat |
+|:---|:-:|
+| PC1 → PC2 | OK ☐ KO ☐ |
+| PC1 → PC3 | OK ☐ KO ☐ |
+| PC3 → PC4 | OK ☐ KO ☐ |
+| PC1 → PC5 | OK ☐ KO ☐ |
+
+**C. Déplacer le câble de PC2 sans modifier son adresse IP.** Effectuez les
+deux tests « Avant », avec PC2 sur Fa0/2 (VLAN 10). Débranchez PC2 de
+Fa0/2 et rebranchez-le sur Fa0/8 (VLAN 20) avec un câble droit. Refaites les
+tests et cochez les résultats « Après ».
+
+| Test | Avant (Fa0/2, VLAN 10) | Après (Fa0/8, VLAN 20) |
+|:---|:-:|:-:|
+| PC2 → PC1 | OK ☐ KO ☐ | OK ☐ KO ☐ |
+| PC2 → PC3 | OK ☐ KO ☐ | OK ☐ KO ☐ |
+
+**Q1.** Qu'est-ce qui détermine ici le VLAN de PC2 ?
+
+Rebranchez PC2 sur Fa0/2 et vérifiez le ping vers PC1 avant de continuer.
+Enregistrez le fichier sous `TP2_RDC_NOM.pkt`.
+
+### Partie 3 — Relier les deux étages et activer le trunk
+
+**A. Ajouter cinq postes et un second 2960-24TT.** Placez PC6 à PC10 et un
+second commutateur. Câblez et adressez les postes selon le tableau du
+matériel : PC6 sur Fa0/1, PC7 sur Fa0/2, PC8 sur Fa0/6, PC9 sur Fa0/7,
+PC10 sur Fa0/11. Reliez Gi0/1 de SW-RDC à Gi0/1 de SW-ETAGE avec un câble
+cuivre croisé. Laissez Gi0/1 tel quel pour l'instant.
+
+Sur le second switch, reprenez les commandes des parties 1 et 2, avec
+`hostname SW-ETAGE` à la place de `hostname SW-RDC`. Vérifiez les ports
+avec `show vlan brief`.
+
+**B. Tester la liaison avant le trunk.** Sur SW-RDC, tapez
+`show interfaces gi0/1 switchport`. Relevez *Access Mode VLAN* : `______`.
+Depuis PC1, lancez `ping 192.168.1.16`. Résultat : OK ☐ KO ☐
+
+**Q2.** Le port Gi0/1 transporte-t-il déjà le VLAN de PC1 et PC6 ? Justifiez.
+
+**C. Configurer le trunk sur les deux switchs.** Tapez la colonne
+« Vous tapez » sur SW-RDC, puis sur SW-ETAGE : l'invite affichera alors
+`SW-ETAGE`. Si l'invite se termine par `>`, tapez d'abord `enable`.
+
+| Le switch affiche | Vous tapez | Effet de la commande |
+|:---|:---|:---|
+| `SW-RDC#` | `configure terminal` | Entrer en configuration globale. |
+| `SW-RDC(config)#` | `interface gi0/1` | Sélectionner la liaison entre les étages. |
+| `SW-RDC(config-if)#` | `switchport mode trunk` | Activer le trunk. |
+| `SW-RDC(config-if)#` | `end` | Revenir à `SW-RDC#`. |
+| `SW-RDC#` | `show interfaces trunk` | Afficher les trunks actifs. |
+
+### Partie 4 — Vérifier le trunk et suivre une trame
+
+**A. Vérifier le trunk et les communications.** Sur les deux switchs,
+vérifiez que `show interfaces trunk` indique `trunking` sous *Status*. Sur
+SW-RDC, relevez :
+
+| Information | Valeur relevée |
+|:---|:---|
+| Encapsulation | |
+| Native vlan | |
+| Vlans allowed and active in management domain | |
+
+Lancez les pings. Comparez le premier résultat avec celui obtenu avant le
+trunk, en partie 3 B.
+
+| Test | Résultat |
+|:---|:-:|
+| PC1 → PC6 | OK ☐ KO ☐ |
+| PC3 → PC8 | OK ☐ KO ☐ |
+| PC5 → PC10 | OK ☐ KO ☐ |
+| PC1 → PC8 | OK ☐ KO ☐ |
+
+**B. Observer le marquage 802.1Q.** Sur le trajet aller de PC1 vers PC6
+(VLAN 10), la trame circule de PC1 à SW-RDC sans étiquette (port d'accès),
+puis étiquetée 802.1Q entre SW-RDC et SW-ETAGE (trunk), puis sans étiquette
+de SW-ETAGE à PC6 (port d'accès).
+
+1. Passez en mode *Simulation*. Dans les filtres, gardez uniquement ICMP.
+2. Depuis PC1, lancez `ping 192.168.1.16`. Avancez avec *Capture/Forward*
+   jusqu'à l'événement ICMP sur SW-RDC.
+3. Ouvrez l'événement, puis *Outbound PDU Details*. Cherchez le numéro de
+   VLAN dans l'en-tête 802.1Q. Recommencez de PC3 vers PC8.
+
+| Trajet | VLAN relevé dans l'en-tête 802.1Q |
+|:---|:---|
+| PC1 vers PC6 | |
+| PC3 vers PC8 | |
+
+**Q3.** À quoi sert le numéro de VLAN quand la trame arrive sur SW-ETAGE ?
+
+Ici, les trames des VLAN 10, 20 et 30 sont étiquetées. Le VLAN natif (1)
+reste non étiqueté par défaut. Enregistrez le fichier sous
+`TP2_TRUNK_NOM.pkt` avant le bonus.
+
+**Bonus — Limiter le trunk aux VLAN 10 et 20.** Revenez en mode *Realtime*.
+Sur les deux switchs, partez de l'invite `#`.
+
+```text
+! Packet Tracer, SW-RDC puis SW-ETAGE (2960-24TT)
+configure terminal
+interface gi0/1
+switchport trunk allowed vlan 10,20
+end
+```
+
+| Test | Résultat |
+|:---|:-:|
+| PC1 vers PC6 | OK ☐ KO ☐ |
+| PC5 vers PC10 | OK ☐ KO ☐ |
+
+Sur les deux switchs, reprenez le bloc en remplaçant `10,20` par `10,20,30`.
+Retestez PC5 vers PC10.
+
+## Vérification et compte rendu
+
+### Critères de réussite
+
+- `show vlan brief` affiche, sur chaque switch, les VLAN 10 COMPTA, 20
+  TECHNIQUE et 30 DIRECTION avec les bons ports.
+- Le VLAN d'un poste est déterminé par son port, pas par son adresse IP :
+  déplacé sur Fa0/8, PC2 change de VLAN avec la même adresse.
+- `show interfaces trunk` indique `trunking` pour Gi0/1 sur les deux switchs.
+- Une fois le trunk actif, deux postes du même VLAN communiquent d'un étage
+  à l'autre. Deux postes de VLAN différents ne communiquent pas, car aucun
+  routeur ne relie les VLAN.
+- En mode Simulation, la trame est étiquetée sur le trunk et non étiquetée
+  sur les ports d'accès.
+
+### Livrables
+
+- Les tableaux et les réponses Q1 à Q3, sur le sujet imprimé ou une feuille.
+- Les fichiers `TP2_RDC_NOM.pkt` et `TP2_TRUNK_NOM.pkt`.
+
+## Synthèse
+
+En quelques phrases, expliquez avec vos relevés :
+
+- ce qui détermine le VLAN d'un poste (Q1) ;
+- pourquoi les VLAN ne traversaient pas encore Gi0/1 avant le trunk (Q2) ;
+- à quoi sert l'étiquette 802.1Q sur le trunk (Q3).
+
+Notez enfin la difficulté principale que vous avez rencontrée, et la
+commande qui vous a aidé à la résoudre.
+
+## Pour aller plus loin
+
+- Le bonus montre que `switchport trunk allowed vlan` choisit les VLAN
+  transportés. Que devient le VLAN 30 quand il n'est plus dans la liste ?
+- Sources :
+  - [Groupe de travail IEEE 802.1](https://www.ieee802.org/1/), qui publie
+    la norme 802.1Q ;
+  - la référence des commandes intégrée à Packet Tracer (menu *Help*) pour
+    le commutateur 2960.

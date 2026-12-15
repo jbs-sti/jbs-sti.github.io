@@ -479,6 +479,23 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — BTS2 : TP « VLAN et trunk » (Lumitech)
+
+Demande de l'enseignant : intégrer son TP Packet Tracer de 4 pages
+(`TP2-Packet-Tracer-4p`) comme page du chapitre 01.
+
+- Ressource : bts2/reseaux/01-vlan-inter-vlan/tp-vlan-trunk/index.qmd
+  (`draft: true`, `order: 42`), rédigée par le sous-agent `redacteur` d'après
+  le PDF, joint tel quel dans `fichiers/tp-vlan-trunk-eleve.pdf`.
+- Titre sans « TP 2 » : le TP du routage inter-VLAN porte déjà ce numéro.
+- Contrôle par Claude Code (plus de sous-agent vérificateur) : adresses,
+  ports, commandes et questions relus contre le PDF ; rendu HTML OK ; PDF du
+  site non construit en local (`rsvg-convert` absent), la CI fait foi.
+- **Incertain** : port Fa0/11 des PC du VLAN 30 et position des switchs (SW-
+  ETAGE en haut) lus sur les schémas du PDF ; pas de corrigé (non fourni) ;
+  les trous des commandes VLAN 20 et 30 donnent le nom et la plage en en-tête.
+- Codex : sans objet (TP).
+
 ## 2026-12-15 — BTS2 : animation VLAN avec console CLI simulée
 
 Demande de l'enseignant : mettre à jour l'animation du cours VLAN avec
