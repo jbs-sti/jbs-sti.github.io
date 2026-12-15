@@ -54,7 +54,7 @@ La figure montre le résultat final.
 <iframe src="fichiers/animation-vlan.html" title="Animation : les VLAN, étape par étape" style="width:100%;aspect-ratio:16/9;border:2px solid #16150F;border-radius:12px" allow="fullscreen" allowfullscreen></iframe>
 ```
 
-[Ouvrir l’animation seule](fichiers/animation-vlan.html){target="_blank"}. Cliquez dans l’image pour avancer. Au clavier : flèche droite ou espace (suite), flèche gauche (retour), `P` (pause), `1` à `8` (chapitres), `N` (notes), `F` (plein écran).
+[Ouvrir l’animation seule](fichiers/animation-vlan.html){target="_blank"}. Cliquez dans l’image pour avancer. Au clavier : flèche droite ou `Entrée` (suite), flèche gauche (retour), espace ou `P` (pause), `R` (rejouer l’étape), `1` à `9` (aller à une étape), `M` (menu), `N` (notes), `F` (plein écran).
 
 :::
 
@@ -142,6 +142,13 @@ Gi0/1 n’apparaît plus dans `show vlan brief` : ce n’est plus un port d’ac
 Sans routeur, P1 peut-il joindre P2 ? Et E2 ?
 
 **Corrigé :** P2 oui (même VLAN et même réseau /24), E2 non.
+
+## QCM
+
+Deux QCM de 5 questions, à imprimer, pour vérifier votre compréhension. Une seule réponse par question.
+
+- [QCM 01 — Comprendre les VLAN](fichiers/qcm-01-vlan.pdf){target="_blank"} (diffusion ARP, rôle du routeur, décision du switch)
+- [QCM 02 — Le trunk et la norme 802.1Q](fichiers/qcm-02-trunk.pdf){target="_blank"} (besoin du trunk, tag de 4 octets, trajet d’une trame)
 
 ## Synthèse
 

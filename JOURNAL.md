@@ -479,6 +479,20 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-15 — BTS2 : animation « VLAN vivant » et deux QCM dans cours-vlan-anime
+
+Demande de l'enseignant : mettre à jour la page du cours animé VLAN avec
+`VLAN-Vivant.html`, `QCM-01-VLAN.pdf` et `QCM-02-Trunk.pdf`.
+
+- `fichiers/animation-vlan.html` remplacé (fichier autonome, aucune requête
+  externe). Touches du clavier mises à jour dans `index.qmd`.
+- Nouvelle section « QCM » avec deux liens vers `fichiers/qcm-01-vlan.pdf` et
+  `fichiers/qcm-02-trunk.pdf` (PDF fournis, non modifiés).
+- **Incertain** : les QCM n'ont pas de corrigé ; le texte de la page, la figure
+  et l'exercice décrivent encore le scénario du lycée. Les polices du dossier
+  ne servent plus.
+- Vérificateur, Codex : sans objet (fichiers fournis par l'enseignant).
+
 ## 2026-12-15 — BTS2 : animation « Réinventer les VLAN » dans cours-vlan-anime
 
 Demande de l'enseignant : remplacer l'animation du cours animé VLAN par son
