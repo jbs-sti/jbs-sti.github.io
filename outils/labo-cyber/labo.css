@@ -1,0 +1,70 @@
+/* Laboratoire de cybersécurité : mêmes jetons que le site (theme.scss). */
+.lc { margin: 1.5rem 0 2rem; }
+.lc [hidden] { display: none !important; }
+.lc code { overflow-wrap: anywhere; }
+.lc-missions { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.lc-missions button {
+  width: 100%; height: 100%; text-align: left; font: 900 1.05rem/1.3 var(--police); color: var(--encre); background: var(--blanc);
+  border: 2px solid var(--encre); border-radius: var(--rayon); padding: 0.75rem 1rem;
+}
+.lc-missions button:hover { background: var(--papier-2); }
+.lc-missions button[aria-current="true"] { background: var(--encre); color: var(--papier); }
+.lc-missions small { display: block; font-weight: 700; margin-top: 0.25rem; }
+.lc-intro { font-size: 1.1rem; max-width: 46rem; }
+.lc-plateau { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { .lc-plateau.lc-deux { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.lc-vue, .lc-etape { background: var(--blanc); border: 2px solid var(--encre); border-radius: var(--rayon); padding: 1rem 1.25rem; }
+.lc-vue h3, .lc-etape h3 { margin-top: 0; font-size: 1.2rem; }
+.lc-fait { border: 1px solid var(--contour); border-radius: 8px; padding: 0.4rem 0.9rem; margin-bottom: 0.5rem; }
+.lc-fait summary { cursor: pointer; font-weight: 700; color: var(--encre); }
+.lc-fait p { margin: 0.4rem 0; }
+.lc label, .lc legend { font-weight: 700; font-size: 1rem; }
+.lc input[type="text"], .lc input[type="number"] {
+  font: 1rem ui-monospace, "DejaVu Sans Mono", Consolas, monospace; color: var(--encre); background: var(--blanc);
+  border: 2px solid var(--encre); border-radius: 8px; padding: 0.45rem 0.6rem; width: 100%; max-width: 24rem;
+}
+.lc input[type="checkbox"], .lc input[type="radio"] { width: 1.2rem; height: 1.2rem; flex: none; margin-top: 0.15rem; accent-color: var(--encre); }
+.lc fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.lc-option { display: flex; gap: 0.6rem; border: 1.5px solid var(--contour); border-radius: 8px; padding: 0.55rem 0.8rem; margin: 0.5rem 0; font-weight: 400 !important; cursor: pointer; }
+.lc-option:has(input:checked) { border-color: var(--encre); background: var(--papier-2); }
+.lc-boutons { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.9rem; }
+.lc-secondaire { background: var(--blanc) !important; }
+.lc .bouton:disabled { opacity: 0.45; box-shadow: none; transform: none; }
+.lc-retour { margin-top: 1rem; padding: 0.7rem 1rem; border: 1px solid var(--contour); border-left: 6px solid var(--encre); border-radius: 8px; scroll-margin: 1rem; }
+.lc-retour p { margin: 0 0 0.3rem; }
+.lc-retour p:last-child { margin: 0; }
+.lc-retour.lc-ok { border-left-color: var(--vert); }
+.lc-retour.lc-non { border-left-color: var(--rouge); }
+.lc details.lc-indice { margin-top: 0.9rem; }
+.lc-indice summary { font-weight: 900; color: var(--encre); cursor: pointer; }
+.lc-lien { background: none; border: 0; padding: 0; font: inherit; color: var(--encre); text-decoration: underline; }
+
+.lc-ligne { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; align-items: center; margin: 0.5rem 0; }
+.lc-ligne label { display: inline-flex; gap: 0.5rem; align-items: center; }
+.lc-resultat { font-size: 1.1rem; margin: 0.4rem 0; }
+.lc-resultat b { font-weight: 900; }
+.lc-note { color: var(--encre-2); font-size: 0.95rem; margin: 0.6rem 0 0; }
+.lc-defile { overflow-x: auto; }
+.lc table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.lc th, .lc td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--contour); vertical-align: top; }
+.lc th { background: var(--encre); color: var(--papier); }
+.lc-trouve { background: var(--jaune); font-weight: 900; }
+
+.lc-zone { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.8rem; border: 1.5px solid transparent; border-bottom-color: var(--papier-2); padding: 0.45rem 0.5rem; }
+.lc-zone > div { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
+.lc-zone .lc-nature { display: block; font-size: 0.8rem; font-weight: 700; color: var(--encre-3); }
+.lc-zone .lc-faux-lien { text-decoration: underline; }
+.lc-zone.lc-suspect { border: 1.5px dashed var(--rouge); border-radius: 8px; }
+.lc-zone button.lc-marque { font: 700 0.9rem var(--police); color: var(--encre); background: var(--blanc); border: 1.5px solid var(--contour); border-radius: 999px; padding: 0.25rem 0.8rem; min-height: 2.25rem; }
+.lc-zone button.lc-marque[aria-pressed="true"] { border-color: var(--rouge); background: var(--papier-2); font-weight: 900; }
+.lc-explique { margin: 0.2rem 0 0.3rem; flex-basis: 100% !important; border-left: 4px solid var(--rouge); padding-left: 0.7rem; font-size: 0.95rem; }
+
+.lc-sql, .lc-journal, .lc-commande { font: 0.95rem/1.5 ui-monospace, "DejaVu Sans Mono", Consolas, monospace; background: var(--encre); color: var(--papier); border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.5rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lc-sql mark { background: var(--jaune); color: var(--encre); padding: 0 0.1rem; }
+.lc-sql .lc-ignore { text-decoration: line-through; opacity: 0.65; }
+.lc-sql .lc-bloc { display: inline-block; white-space: nowrap; }
+.lc-journal { max-height: 24rem; overflow: auto; font-size: 0.85rem; white-space: pre; overflow-wrap: normal; }
+.lc-journal mark { background: var(--jaune); color: var(--encre); padding: 0; }
+.lc-champs { display: grid; gap: 0.6rem; margin: 0.75rem 0; }
+.lc-champs label { display: block; }
+.lc-champs input { display: block; margin-top: 0.2rem; }

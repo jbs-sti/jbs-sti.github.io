@@ -1,0 +1,47 @@
+---
+title: "Laboratoire de cybersécurité"
+description: "Quatre missions simulées : mots de passe, hameçonnage, injection SQL et enquête dans un journal."
+categories: [cybersécurité, simulation]
+order: 30
+date-modified: 2026-12-17
+draft: true
+# Outil interactif : page web seulement, pas de PDF (voir AGENTS.md).
+format:
+  html:
+    toc: false
+    page-layout: full
+    css: labo.css
+resources:
+  - moteurs.js
+  - missions.js
+  - labo.js
+---
+
+::: {.callout-important title="Le cadre légal"}
+Tout est fictif ici : les sites, les comptes et les messages n'existent pas, et
+rien ne sort de cette page. Essayer ces techniques sur un vrai système sans
+autorisation est un délit, même sans rien abîmer : jusqu'à trois ans
+d'emprisonnement et 100 000 € d'amende ([article 323-1 du Code
+pénal](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006149839/)).
+:::
+
+```{=html}
+<div id="labo-cyber" class="lc" hidden>
+  <nav aria-label="Missions"><ol class="lc-missions"></ol></nav>
+  <h2 class="lc-titre no-anchor"></h2>
+  <p class="lc-intro"></p>
+  <div class="lc-plateau">
+    <div class="lc-vue"></div>
+    <div>
+      <div class="lc-faites"></div>
+      <div class="lc-etape"></div>
+    </div>
+  </div>
+</div>
+<noscript><p>Ce laboratoire a besoin de JavaScript.</p></noscript>
+<script src="moteurs.js"></script>
+<script src="missions.js"></script>
+<script src="labo.js"></script>
+```
+
+La progression reste dans ce navigateur : rien n'est envoyé sur Internet.
