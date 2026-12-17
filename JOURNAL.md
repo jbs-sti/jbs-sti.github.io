@@ -53,10 +53,10 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
-- BTS CIEL 2, TP « Analyse de trames » (demande du 2026-12-17) : lien HTTP
-  remplacé par `http://testasp.vulnweb.com/Login.asp` ; branche
-  `cours/bts2-trames-lien-http`. **À trancher** : refaire les trois captures
-  HTTP (ancien serveur) ; même changement dans le TP de BTS1 ?
+- BTS CIEL 1 et 2, TP « Analyse de trames » (demande du 2026-12-17) : lien
+  HTTP remplacé par `http://testasp.vulnweb.com/Login.asp` dans les deux TP
+  (BTS2 : PR #170, fusionnée ; BTS1 : branche `cours/bts1-trames-lien-http`).
+  **À trancher** : refaire les trois captures HTTP (ancien serveur).
 
 - BTS CIEL 1 et 2, cours TCP et UDP (demande du 2026-12-09) : animation
   « TCP et UDP animés » ajoutée au cours BTS1 (copie de celle du cours
@@ -483,6 +483,20 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-17 — BTS1 : TP « Analyse de trames », nouveau lien HTTP
+
+Demande de l'enseignant : même changement que dans le TP de BTS2 (PR #170),
+dans `bts1/reseaux/09-wireshark/tp-analyse-de-trames/`.
+
+- Lien de la partie « Observer une page web » et adresse de la question 12
+  remplacés par `http://testasp.vulnweb.com/Login.asp`. Rien d'autre.
+- `verifier_sources.py` OK ; rendu HTML et PDF OK, le nouveau lien figure
+  dans les deux. `verifier_site.py` non lancé (`pypdf` absent en local).
+- L'enseignant a demandé de fusionner sans lui demander son avis : refusé,
+  `CLAUDE.md` et les réglages interdisent à Claude Code de fusionner.
+- Les captures HTTP (`filtre-http.png`, `reponse-ok.png`,
+  `detail-reponse.png`) montrent toujours l'ancien serveur 132.213.9.106.
 
 ## 2026-12-17 — BTS2 : TP « Analyse de trames », nouveau lien HTTP
 

@@ -165,7 +165,7 @@ appartient-il ?
 
 Démarrez une nouvelle capture de paquets dans Wireshark. Pendant la capture,
 ouvrez votre navigateur web et accédez à l’adresse suivante :
-<http://w3.uqo.ca/iglewski/ens/inf1493/src/html2/html2_http.php>
+<http://testasp.vulnweb.com/Login.asp>
 
 Une fois la page entièrement chargée, arrêtez la capture.
 
@@ -200,7 +200,7 @@ par votre PC ?
 
 ::: {.callout-note title="Question 12"}
 Quelle est l’adresse IP du serveur du
-« http://w3.uqo.ca/iglewski/ens/inf1493/src/html2/html2_http.php » ?
+« http://testasp.vulnweb.com/Login.asp » ?
 :::
 
 Enregistrez la dernière capture effectuée.
