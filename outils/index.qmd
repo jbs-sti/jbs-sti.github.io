@@ -1,7 +1,7 @@
 ---
 title: "Outils"
 description: "Outils interactifs à utiliser dans le navigateur, sans compte ni installation."
-draft: true
+draft: false
 format:
   html:
     toc: false

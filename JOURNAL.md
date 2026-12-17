@@ -66,19 +66,18 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   **À trancher** : le QCM porte « BTS CIEL 1 » et tutoie, y compris en BTS2.
 
 - Rubrique « Outils » (demande du 2026-12-17) : quatre projets web, un par un.
-  Faits, en `draft: true` : (1) **jeu de programmation**, `outils/jeu-robot/`,
-  10 niveaux, mini-interpréteur Python intégré (PR #172) ; (2) **éditeur
-  Python**, `outils/editeur-python/`, vrai Python 3.14 par Pyodide hébergé sur
-  le site (accord de l'enseignant pour dépasser 5 Mo), les 16 exercices des
-  TP 1 et 2, dont 12 vérifiés automatiquement (branche
-  `infra/outils-editeur-python`, créée depuis celle du jeu : fusionner #172
-  d'abord). **À faire** : relecture et essai sur un poste élève, publication
-  (`draft: false` dans `outils/index.qmd` et dans l'index de chaque outil : le
-  lien « Outils » du menu apparaît alors), puis laboratoire de cybersécurité
-  simulé et mini Packet Tracer.
-  **À trancher** : toutes les pages du site chargent la police Source Sans Pro
-  depuis Google Fonts (thème `cosmo`), contraire à la règle « aucun service
-  tiers » ; constaté, non corrigé.
+  Faits et fusionnés (PR #172 et #173) : (1) **jeu de programmation**,
+  `outils/jeu-robot/`, 10 niveaux, mini-interpréteur Python intégré ;
+  (2) **éditeur Python**, `outils/editeur-python/`, vrai Python 3.14 par
+  Pyodide hébergé sur le site (accord de l'enseignant pour dépasser 5 Mo), les
+  16 exercices des TP 1 et 2, dont 12 vérifiés automatiquement. Mise en ligne
+  (`draft: false`) dans la branche `infra/outils-publier`, PR ouverte : en ligne
+  à la fusion. **À faire** : essai sur un poste élève (temps du premier
+  chargement), puis laboratoire de cybersécurité simulé et mini Packet Tracer.
+  **À trancher** : (a) toutes les pages du site chargent la police Source Sans
+  Pro depuis Google Fonts (thème `cosmo`), contraire à la règle « aucun service
+  tiers » ; (b) la publication du 2026-12-17 a dépassé la limite de 20 minutes
+  de `publier.yml` : la relever (fichier réservé à l'enseignant).
 
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
@@ -498,6 +497,17 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-17 — Publication de la rubrique « Outils » (draft: false)
+
+Demande de l'enseignant : « prépare la PR de publication du jeu et de
+l'éditeur », après la fusion de la PR #173.
+
+- `draft: false` pour `outils/index.qmd`, `outils/jeu-robot/index.qmd` et
+  `outils/editeur-python/index.qmd`. Rien d'autre ne change.
+- Le lien « Outils » apparaît dans le menu de toutes les pages.
+- Rendu des trois pages sans erreur ; jeu et éditeur retestés sur ce rendu.
+  `verifier_site.py` ne concerne pas `outils/` (pages web sans PDF).
 
 ## 2026-12-17 — BTS1 : TP « Analyse de trames », nouveau lien HTTP
 
