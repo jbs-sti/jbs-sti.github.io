@@ -1,5 +1,6 @@
 ---
 title: "02 — Le Web"
+order: 2
 description: "Ressources du chapitre « 02 — Le Web »."
 format:
   html: default

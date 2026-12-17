@@ -436,6 +436,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **Décisions durables**
 
+- 2026-12-17 : navigation (branche `infra/navigation`, accord de
+  l'enseignant). Les pages de formation et de domaine listent les
+  ressources en tableaux par type (Cours, Fiches, Exercices et QCM, TP),
+  triés par chapitre puis `order`. Un index de chapitre sans ressource
+  publiée est en `draft: true`, pour ne pas montrer de page vide. **En
+  publiant la première ressource d'un chapitre, la branche `…-publier`
+  passe aussi l'index du chapitre à `draft: false`.** L'ordre des
+  rubriques est fixé par `order` dans leur index : Réseaux (10) avant
+  Programmation ou Systèmes (20), Examen et Évaluation en dernier (90).
 - 2026-11-20 : BTS CIEL 2, réseaux : même organisation que BTS1. Pages de
   chapitre en listes par type (Cours, Fiches, Exercices, Travaux pratiques ;
   seules les listes non vides), titres préfixés « Cours — » / « TP — »,
@@ -500,6 +509,23 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-17 — Navigation : accueils par type, chapitres vides masqués
+
+Demande de l'enseignant : revue de la navigation, puis accord (« ok je suis
+d'accord ») sur les points A, B, C et F de la revue.
+
+- A : pages SNT, BTS CIEL 1 et 2 et domaines Réseaux en tableaux par type,
+  triés par chapitre (BTS2 : `domaine desc`, pour mettre les réseaux avant
+  la programmation). Les QCM apparaissent dans « Exercices et QCM ».
+- B : `draft: true` sur les index de chapitre sans ressource publiée :
+  BTS1 `08-dns`, BTS2 `04-acl`, `05-nat-pat`, programmation `01` et `03`.
+- C : `order` sur les index de domaine, `snt/evaluation` et `bts2/examen`.
+- F : accueil du site avec Outils, Évaluation (SNT) et Examen (BTS2).
+- Contrôles : rendu HTML des pages modifiées, barre latérale et tableaux
+  relus dans `_site/` ; `verifier_sources.py` : 78 ressources, 0 erreur.
+- Restent proposés : titres harmonisés (E), bloc « Cette semaine » (D),
+  doublons BTS1/BTS2 (G).
 
 ## 2026-12-17 — Publication du laboratoire de cybersécurité (draft: false)
 

@@ -1,5 +1,8 @@
 ---
 title: "04 — Listes de contrôle d'accès (ACL)"
+# Brouillon tant que le chapitre n'a aucune ressource publiée (sinon page vide).
+# À passer à false en publiant sa première ressource.
+draft: true
 description: "Ressources du chapitre : filtrage du trafic avec les ACL standard et étendues sur routeur Cisco."
 format:
   html: default

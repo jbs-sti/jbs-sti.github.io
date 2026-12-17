@@ -1,5 +1,6 @@
 ---
 title: "Évaluation"
+order: 90
 description: "Consulter ses notes d'évaluation de SNT."
 # Page web seulement : pas de PDF (comme les index de section).
 format:

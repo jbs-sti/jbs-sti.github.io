@@ -1,5 +1,8 @@
 ---
 title: "03 — Diagramme de séquence"
+# Brouillon tant que le chapitre n'a aucune ressource publiée (sinon page vide).
+# À passer à false en publiant sa première ressource.
+draft: true
 description: "Ressources du chapitre « 03 — Diagramme de séquence »."
 format:
   html: default

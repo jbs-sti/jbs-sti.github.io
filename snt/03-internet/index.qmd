@@ -1,5 +1,6 @@
 ---
 title: "03 — Internet"
+order: 3
 description: "Ressources du thème Internet du programme de SNT."
 format:
   html: default

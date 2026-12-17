@@ -1,5 +1,8 @@
 ---
 title: "05 — Traduction d'adresses (NAT et PAT)"
+# Brouillon tant que le chapitre n'a aucune ressource publiée (sinon page vide).
+# À passer à false en publiant sa première ressource.
+draft: true
 description: "Ressources du chapitre : adresses privées et publiques, NAT statique, NAT dynamique et PAT sur routeur Cisco."
 format:
   html: default
