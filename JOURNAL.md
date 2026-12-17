@@ -53,6 +53,19 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- Rubrique « Outils » (demande du 2026-12-17) : quatre projets web, un par un,
+  l'enseignant a choisi de commencer par le **jeu de programmation**. Fait :
+  `outils/jeu-robot/` (« Le robot livreur de paquets », 10 niveaux), en
+  `draft: true`, branche `infra/outils-jeu-programmation`, PR ouverte. Le
+  jeu a son propre mini-interpréteur Python (pas de Pyodide). **À faire** :
+  relecture par l'enseignant, publication (`draft: false` dans
+  `outils/index.qmd` **et** `outils/jeu-robot/index.qmd` : le lien « Outils »
+  du menu apparaît alors), puis les trois autres projets : éditeur Python,
+  laboratoire de cybersécurité simulé, mini Packet Tracer.
+  **À trancher** : toutes les pages du site chargent la police Source Sans Pro
+  depuis Google Fonts (thème `cosmo`), contraire à la règle « aucun service
+  tiers » ; constaté, non corrigé.
+
 - BTS CIEL 2, TP « Analyse de trames » (demande du 2026-12-17) : lien HTTP
   remplacé par `http://testasp.vulnweb.com/Login.asp` ; branche
   `cours/bts2-trames-lien-http`. **À trancher** : refaire les trois captures
@@ -483,6 +496,25 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-17 — Rubrique « Outils » et jeu de programmation
+
+Demande de l'enseignant : développer quatre projets web (mini Packet Tracer,
+jeux de programmation, laboratoire de cybersécurité simulé, éditeur Python), en
+commençant par le jeu.
+
+- `outils/jeu-robot/` : conduire un robot en Python sur une carte, 10 niveaux
+  calés sur les TP « Bases de Python » et « Conditions et boucles » (séquence,
+  `for`, `if`, `while`, compteur, `elif`). À partir du niveau 6, le même
+  programme doit réussir sur plusieurs cartes. Lecture pas à pas, variables
+  affichées, messages d'erreur en français. Adresse directe : `#niveau-4`.
+- `mini-python.js` : interpréteur limité aux notions des TP ; `moteur.js` :
+  niveaux et simulation ; `jeu.js` et `jeu.css` : interface. Aucune dépendance.
+- `_quarto.yml` : entrée « Outils » du menu, masquée tant que la page est en
+  brouillon. `AGENTS.md` : exception à la règle HTML/PDF pour `outils/`.
+- Tests (dans `.review/jeu/`, hors dépôt car ils contiennent les solutions) :
+  une solution par niveau, 161 programmes comparés à Python 3, parcours complet
+  dans Chromium. `verifier_site.py` non lancé (`pypdf` absent en local).
 
 ## 2026-12-17 — BTS2 : TP « Analyse de trames », nouveau lien HTTP
 

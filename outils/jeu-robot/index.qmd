@@ -1,0 +1,90 @@
+---
+title: "Le robot livreur de paquets"
+description: "Programmer un robot en Python, en 10 niveaux : séquence, boucles for et while, conditions, compteur."
+categories: [python, jeu]
+order: 10
+date-modified: 2026-12-17
+draft: true
+# Outil interactif : page web seulement, pas de PDF (voir AGENTS.md).
+format:
+  html:
+    toc: false
+    page-layout: full
+    css: jeu.css
+resources:
+  - mini-python.js
+  - moteur.js
+  - jeu.js
+---
+
+Écrire un programme Python qui conduit le robot jusqu'au serveur, sans toucher
+les murs. Le robot part dans le sens de sa flèche.
+
+```{=html}
+<div id="jeu-robot" class="jr" hidden>
+  <nav aria-label="Niveaux"><ol class="jr-niveaux"></ol></nav>
+  <div class="jr-entete">
+    <p class="jr-notion etiquette"></p>
+    <h2 class="no-anchor" tabindex="-1"></h2>
+    <p class="jr-consigne"></p>
+  </div>
+  <div class="jr-plateau">
+    <div>
+      <div class="jr-cartes" role="group" aria-label="Choisir la carte affichée"></div>
+      <div class="jr-carte"></div>
+      <div class="jr-suivi">
+        <p><b>Robot :</b> <span class="jr-position"></span></p>
+        <p><b>Étape :</b> <span class="jr-note"></span></p>
+        <p class="jr-variables" hidden><b>Variables :</b> <code></code></p>
+        <pre class="jr-sortie" aria-label="Affichage du programme" hidden></pre>
+      </div>
+    </div>
+    <div>
+      <div class="jr-commandes" role="group" aria-label="Commandes disponibles"></div>
+      <div class="jr-editeur">
+        <div class="jr-numeros" aria-hidden="true"></div>
+        <div class="jr-zone">
+          <div class="jr-fond" aria-hidden="true"><div class="jr-bande" hidden></div><div class="jr-texte"></div></div>
+          <textarea class="jr-code" aria-label="Programme Python. Échap puis Tab pour quitter l'éditeur." wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+        </div>
+      </div>
+      <div class="jr-boutons">
+        <button type="button" class="bouton jr-lancer">Lancer</button>
+        <button type="button" class="bouton jr-secondaire jr-retour">Étape précédente</button>
+        <button type="button" class="bouton jr-secondaire jr-pas">Étape suivante</button>
+        <button type="button" class="bouton jr-secondaire jr-raz">Remettre au départ</button>
+        <label class="jr-vitesse">Vitesse
+          <select><option value="900">lente</option><option value="450" selected>normale</option><option value="130">rapide</option></select>
+        </label>
+      </div>
+      <div class="jr-message" role="status" hidden></div>
+      <details class="jr-indice"><summary>Indice</summary><p></p></details>
+      <p class="mt-3"><button type="button" class="jr-lien jr-reprendre">Reprendre le programme de départ</button> · <button type="button" class="jr-lien jr-effacer">Effacer toute la progression</button></p>
+    </div>
+  </div>
+</div>
+<noscript><p>Ce jeu a besoin de JavaScript.</p></noscript>
+<script src="mini-python.js"></script>
+<script src="moteur.js"></script>
+<script src="jeu.js"></script>
+```
+
+## Les commandes du robot
+
+| Commande | Effet |
+|:---------|:------|
+| `avancer()` | Avance d'une case. |
+| `tourner_gauche()`, `tourner_droite()` | Pivote sur place d'un quart de tour. |
+| `ramasser()` | Ramasse le paquet de la case. |
+| `sur_paquet()` | Vaut `True` s'il y a un paquet sur la case. |
+| `mur_devant()`, `mur_gauche()`, `mur_droite()` | Vaut `True` s'il y a un mur de ce côté du robot. |
+| `arrive()` | Vaut `True` si le robot est sur le serveur. |
+
+## Le Python du jeu
+
+Le jeu comprend les variables, les calculs, les chaînes, les listes simples,
+`print()`, `if`, `elif`, `else`, `for`, `while` et `def`. `input()`, `import`
+et les chaînes `f"…"` n'y sont pas disponibles.
+
+Les programmes et la progression restent dans ce navigateur : rien n'est
+envoyé sur Internet.

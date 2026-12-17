@@ -31,6 +31,8 @@ website:
         text: BTS CIEL 1
       - href: bts2/index.qmd
         text: BTS CIEL 2
+      - href: outils/index.qmd
+        text: Outils
     search: true
   sidebar:
     - id: snt

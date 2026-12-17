@@ -1,0 +1,96 @@
+/* Jeu du robot : mêmes jetons que le site (variables de theme.scss). */
+.jr { margin: 1.5rem 0 2rem; }
+.jr [hidden] { display: none !important; }
+.jr-niveaux { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1.25rem; }
+.jr-niveaux button {
+  min-width: 2.75rem; height: 2.75rem; padding: 0 0.6rem; font: 900 1rem var(--police);
+  color: var(--encre); background: var(--blanc); border: 2px solid var(--encre); border-radius: 999px;
+}
+.jr-niveaux button:hover { background: var(--papier-2); }
+.jr-niveaux button[aria-current="true"] { background: var(--encre); color: var(--papier); }
+.jr-niveaux button.jr-fait::after { content: " ✓"; }
+
+.jr-entete h2 { margin: 0 0 0.5rem; }
+.jr-notion { margin: 0 0 0.25rem; }
+.jr-consigne { font-size: 1.1rem; margin: 0 0 1rem; max-width: 46rem; }
+
+.jr-plateau { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .jr-plateau { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+.jr-cartes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+.jr-cartes button {
+  font: 700 0.9rem var(--police); color: var(--encre); background: transparent;
+  border: 1.5px solid var(--contour); border-radius: 999px; padding: 0.2rem 0.9rem; min-height: 2.25rem;
+}
+.jr-cartes button[aria-pressed="true"] { border-color: var(--encre); background: var(--jaune); }
+
+.jr-carte { background: var(--blanc); border: 2px solid var(--encre); border-radius: var(--rayon); padding: 0.75rem; }
+.jr-carte svg { display: block; width: 100%; max-height: 24rem; margin: 0 auto; }
+.jr-sol { fill: var(--blanc); stroke: var(--contour); stroke-width: 1; }
+.jr-mur { fill: var(--encre-2); stroke: var(--encre); stroke-width: 1; }
+.jr-trait { stroke: var(--encre); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; fill: var(--blanc); }
+.jr-paquet .jr-trait { fill: var(--jaune); }
+.jr-serveur .jr-trait { fill: var(--papier-2); }
+.jr-plein { fill: var(--encre); }
+.jr-robot-corps { fill: var(--bleu); stroke: var(--encre); stroke-width: 2.5; }
+.jr-robot, .jr-robot-tour { transition: transform var(--jr-duree, 0.3s) ease-in-out; }
+.jr-fige .jr-robot, .jr-fige .jr-robot-tour { transition: none; }
+.jr-choc .jr-robot-corps { fill: var(--rouge); }
+@media (prefers-reduced-motion: reduce) { .jr-robot, .jr-robot-tour { transition: none; } }
+
+.jr-suivi { margin-top: 0.75rem; font-size: 0.95rem; }
+.jr-suivi p { margin: 0 0 0.35rem; }
+.jr-suivi b { font-weight: 900; }
+.jr-suivi code { overflow-wrap: anywhere; }
+.jr-sortie {
+  background: var(--encre); color: var(--papier); border-radius: 8px; padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0 0; max-height: 8rem; overflow: auto; white-space: pre-wrap; font-size: 0.95rem;
+}
+
+.jr-commandes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.75rem; }
+.jr-commandes button {
+  font: 0.9rem ui-monospace, "DejaVu Sans Mono", Consolas, monospace; color: var(--encre);
+  background: var(--papier-2); border: 1px solid var(--contour); border-radius: 8px; padding: 0.3rem 0.6rem; min-height: 2.25rem;
+}
+.jr-commandes button:hover { border-color: var(--encre); background: var(--blanc); }
+
+.jr-editeur {
+  position: relative; display: flex; background: var(--blanc); border: 2px solid var(--encre);
+  border-radius: 8px; overflow: hidden; height: 19rem;
+}
+.jr-editeur:focus-within { outline: 3px solid var(--encre); outline-offset: 2px; }
+.jr-numeros, .jr-fond, .jr-code {
+  font: 16px/24px ui-monospace, "DejaVu Sans Mono", Consolas, monospace; font-variant-ligatures: none;
+  letter-spacing: 0; tab-size: 4; margin: 0; padding: 0.5rem 0.6rem; border: 0; white-space: pre;
+}
+.jr-numeros { flex: none; min-width: 2.75rem; text-align: right; color: var(--encre-3); background: var(--papier-2); overflow: hidden; }
+.jr-numeros span { display: block; }
+.jr-numeros .jr-ligne-active { background: var(--jaune); color: var(--encre); font-weight: 900; margin: 0 -0.6rem; padding: 0 0.6rem; }
+.jr-numeros .jr-ligne-erreur { background: var(--rouge); color: var(--blanc); font-weight: 900; margin: 0 -0.6rem; padding: 0 0.6rem; }
+.jr-zone { position: relative; flex: 1; min-width: 0; }
+.jr-fond, .jr-code { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; border-radius: 0; }
+.jr-fond { overflow: hidden; color: var(--encre); background: transparent; pointer-events: none; }
+.jr-fond .jr-bande { position: absolute; left: 0; right: 0; height: 24px; background: var(--jaune); opacity: 0.6; }
+.jr-fond .jr-bande.jr-bande-erreur { background: none; border: 2px dashed var(--rouge); opacity: 1; }
+.jr-texte { position: relative; display: inline-block; min-width: 100%; }
+.jr-code { resize: none; overflow: auto; background: transparent; color: transparent; caret-color: var(--encre); outline: none; }
+.jr-code::selection { background: var(--bleu); color: transparent; }
+.jr-mot { color: #9A2219; }
+.jr-chaine { color: var(--vert); }
+.jr-commentaire { color: var(--encre-3); }
+
+.jr-boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+.jr-boutons .bouton:disabled { opacity: 0.45; box-shadow: none; transform: none; }
+.jr-boutons .jr-secondaire { background: var(--blanc); }
+.jr-vitesse { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; }
+.jr-vitesse select { font: 700 1rem var(--police); color: var(--encre); background: var(--blanc); border: 1.5px solid var(--encre); border-radius: 8px; padding: 0.3rem; }
+
+.jr-message { margin-top: 1rem; padding: 0.75rem 1rem; background: var(--blanc); border: 1px solid var(--contour); border-left: 6px solid var(--encre); border-radius: 8px; }
+.jr-message p { margin: 0; }
+.jr-message .bouton { margin-top: 0.75rem; }
+.jr-message.jr-ok { border-left-color: var(--vert); }
+.jr-message.jr-non { border-left-color: var(--rouge); }
+.jr details { margin-top: 1rem; }
+.jr details, .jr summary { color: var(--encre); }
+.jr summary { font-weight: 900; cursor: pointer; }
+.jr-lien { background: none; border: 0; padding: 0; font: inherit; color: var(--encre); text-decoration: underline; }
