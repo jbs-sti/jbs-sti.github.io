@@ -53,6 +53,18 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- BTS CIEL 2, TP « Analyse de trames » (demande du 2026-12-17) : lien HTTP
+  remplacé par `http://testasp.vulnweb.com/Login.asp` ; branche
+  `cours/bts2-trames-lien-http`. **À trancher** : refaire les trois captures
+  HTTP (ancien serveur) ; même changement dans le TP de BTS1 ?
+
+- BTS CIEL 1 et 2, cours TCP et UDP (demande du 2026-12-09) : animation
+  « TCP et UDP animés » ajoutée au cours BTS1 (copie de celle du cours
+  BTS2, police intégrée) et QCM « TCP ou UDP ? » (PDF fourni par
+  l'enseignant) lié dans les deux cours ; branche
+  `cours/bts-tcp-udp-animation-qcm`.
+  **À trancher** : le QCM porte « BTS CIEL 1 » et tutoie, y compris en BTS2.
+
 - Rubrique « Outils » (demande du 2026-12-17) : quatre projets web, un par un.
   Faits, en `draft: true` : (1) **jeu de programmation**, `outils/jeu-robot/`,
   10 niveaux, mini-interpréteur Python intégré (PR #172) ; (2) **éditeur
@@ -67,18 +79,6 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   **À trancher** : toutes les pages du site chargent la police Source Sans Pro
   depuis Google Fonts (thème `cosmo`), contraire à la règle « aucun service
   tiers » ; constaté, non corrigé.
-
-- BTS CIEL 2, TP « Analyse de trames » (demande du 2026-12-17) : lien HTTP
-  remplacé par `http://testasp.vulnweb.com/Login.asp` ; branche
-  `cours/bts2-trames-lien-http`. **À trancher** : refaire les trois captures
-  HTTP (ancien serveur) ; même changement dans le TP de BTS1 ?
-
-- BTS CIEL 1 et 2, cours TCP et UDP (demande du 2026-12-09) : animation
-  « TCP et UDP animés » ajoutée au cours BTS1 (copie de celle du cours
-  BTS2, police intégrée) et QCM « TCP ou UDP ? » (PDF fourni par
-  l'enseignant) lié dans les deux cours ; branche
-  `cours/bts-tcp-udp-animation-qcm`.
-  **À trancher** : le QCM porte « BTS CIEL 1 » et tutoie, y compris en BTS2.
 
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
@@ -499,6 +499,22 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-17 — BTS2 : TP « Analyse de trames », nouveau lien HTTP
+
+Demande de l'enseignant : remplacer le lien
+`http://w3.uqo.ca/iglewski/ens/inf1493/src/html2/html2_http.php` par
+`http://testasp.vulnweb.com/Login.asp` dans
+`bts2/reseaux/06-protocoles/tp-analyse-de-trames/`.
+
+- Deux occurrences remplacées : le lien de la partie « Observer une page web »
+  et l'adresse citée dans la question 12. Rien d'autre n'a changé.
+- `verifier_sources.py` OK ; rendu HTML et PDF OK, le nouveau lien figure
+  dans les deux. `verifier_site.py` non lancé (`pypdf` absent en local).
+- À voir : les captures `filtre-http.png`, `reponse-ok.png` et
+  `detail-reponse.png` (et leur `fig-alt`, serveur 132.213.9.106) montrent
+  encore l'ancien serveur. Le TP de BTS1 (`bts1/reseaux/09-wireshark/`) a
+  toujours l'ancien lien.
+
 ## 2026-12-17 — Outils : éditeur Python
 
 Demande de l'enseignant : « commence l'éditeur Python », avec Pyodide hébergé
@@ -538,22 +554,6 @@ commençant par le jeu.
 - Tests (dans `.review/jeu/`, hors dépôt car ils contiennent les solutions) :
   une solution par niveau, 161 programmes comparés à Python 3, parcours complet
   dans Chromium. `verifier_site.py` non lancé (`pypdf` absent en local).
-
-## 2026-12-17 — BTS2 : TP « Analyse de trames », nouveau lien HTTP
-
-Demande de l'enseignant : remplacer le lien
-`http://w3.uqo.ca/iglewski/ens/inf1493/src/html2/html2_http.php` par
-`http://testasp.vulnweb.com/Login.asp` dans
-`bts2/reseaux/06-protocoles/tp-analyse-de-trames/`.
-
-- Deux occurrences remplacées : le lien de la partie « Observer une page web »
-  et l'adresse citée dans la question 12. Rien d'autre n'a changé.
-- `verifier_sources.py` OK ; rendu HTML et PDF OK, le nouveau lien figure
-  dans les deux. `verifier_site.py` non lancé (`pypdf` absent en local).
-- À voir : les captures `filtre-http.png`, `reponse-ok.png` et
-  `detail-reponse.png` (et leur `fig-alt`, serveur 132.213.9.106) montrent
-  encore l'ancien serveur. Le TP de BTS1 (`bts1/reseaux/09-wireshark/`) a
-  toujours l'ancien lien.
 
 ## 2026-12-15 — Publication des quatre pages QCM VLAN (draft: false)
 
