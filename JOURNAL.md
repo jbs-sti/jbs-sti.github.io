@@ -71,13 +71,15 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   (2) **éditeur Python**, `outils/editeur-python/`, vrai Python 3.14 par
   Pyodide hébergé sur le site (accord de l'enseignant pour dépasser 5 Mo), les
   16 exercices des TP 1 et 2, dont 12 vérifiés automatiquement. Mise en ligne
-  (`draft: false`) dans la branche `infra/outils-publier`, PR ouverte : en ligne
-  à la fusion. **À faire** : essai sur un poste élève (temps du premier
-  chargement), puis laboratoire de cybersécurité simulé et mini Packet Tracer.
-  **À trancher** : (a) toutes les pages du site chargent la police Source Sans
-  Pro depuis Google Fonts (thème `cosmo`), contraire à la règle « aucun service
-  tiers » ; (b) la publication du 2026-12-17 a dépassé la limite de 20 minutes
-  de `publier.yml` : la relever (fichier réservé à l'enseignant).
+  (`draft: false`) : PR #174 fusionnée. (3) **laboratoire de cybersécurité**,
+  `outils/labo-cyber/`, 4 missions simulées : branche
+  `infra/outils-labo-cyber`, PR ouverte, page en `draft: true`.
+  **À faire** : relecture du laboratoire puis publication ; essai de l'éditeur
+  sur un poste élève (temps du premier chargement) ; mini Packet Tracer.
+  **À trancher** : toutes les pages du site chargent la police Source Sans Pro
+  depuis Google Fonts (thème `cosmo`), contraire à la règle « aucun service
+  tiers ». La limite de `publier.yml` a été portée à 40 minutes par
+  l'enseignant le 2026-12-17.
 
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
@@ -497,6 +499,24 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-17 — Outils : laboratoire de cybersécurité
+
+Demande de l'enseignant : « commence le laboratoire de cybersécurité », après
+la proposition de quatre missions fictives.
+
+- `outils/labo-cyber/` : (1) mots de passe (force brute, dictionnaire, sel),
+  (2) hameçonnage (six messages à trier, indices à signaler), (3) injection SQL
+  (faille, puis requête paramétrée), (4) enquête dans un `auth.log`. 27 étapes,
+  adresses directes `#mission-1` à `#mission-4`, rappel de l'article 323-1.
+- Tout est simulé dans la page : domaines en `.example`, adresses IP de
+  documentation, aucun serveur contacté, aucun vrai mot de passe demandé.
+- `moteurs.js` (calculs, base SQL simulée, journal), `missions.js` (textes,
+  questions et réponses), `labo.js` et `labo.css` (interface).
+- Tests (`.review/jeu/`, hors dépôt) : 300 requêtes comparées à SQLite, filtres
+  du journal comparés à `grep`, parcours complet des quatre missions dans
+  Chromium et Firefox, bonnes et mauvaises réponses, 375 px.
+- `verifier_site.py` ne concerne pas `outils/`. Page créée en `draft: true`.
 
 ## 2026-12-17 — Publication de la rubrique « Outils » (draft: false)
 
