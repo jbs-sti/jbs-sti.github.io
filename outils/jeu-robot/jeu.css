@@ -54,30 +54,7 @@
 }
 .jr-commandes button:hover { border-color: var(--encre); background: var(--blanc); }
 
-.jr-editeur {
-  position: relative; display: flex; background: var(--blanc); border: 2px solid var(--encre);
-  border-radius: 8px; overflow: hidden; height: 19rem;
-}
-.jr-editeur:focus-within { outline: 3px solid var(--encre); outline-offset: 2px; }
-.jr-numeros, .jr-fond, .jr-code {
-  font: 16px/24px ui-monospace, "DejaVu Sans Mono", Consolas, monospace; font-variant-ligatures: none;
-  letter-spacing: 0; tab-size: 4; margin: 0; padding: 0.5rem 0.6rem; border: 0; white-space: pre;
-}
-.jr-numeros { flex: none; min-width: 2.75rem; text-align: right; color: var(--encre-3); background: var(--papier-2); overflow: hidden; }
-.jr-numeros span { display: block; }
-.jr-numeros .jr-ligne-active { background: var(--jaune); color: var(--encre); font-weight: 900; margin: 0 -0.6rem; padding: 0 0.6rem; }
-.jr-numeros .jr-ligne-erreur { background: var(--rouge); color: var(--blanc); font-weight: 900; margin: 0 -0.6rem; padding: 0 0.6rem; }
-.jr-zone { position: relative; flex: 1; min-width: 0; }
-.jr-fond, .jr-code { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; border-radius: 0; }
-.jr-fond { overflow: hidden; color: var(--encre); background: transparent; pointer-events: none; }
-.jr-fond .jr-bande { position: absolute; left: 0; right: 0; height: 24px; background: var(--jaune); opacity: 0.6; }
-.jr-fond .jr-bande.jr-bande-erreur { background: none; border: 2px dashed var(--rouge); opacity: 1; }
-.jr-texte { position: relative; display: inline-block; min-width: 100%; }
-.jr-code { resize: none; overflow: auto; background: transparent; color: transparent; caret-color: var(--encre); outline: none; }
-.jr-code::selection { background: var(--bleu); color: transparent; }
-.jr-mot { color: #9A2219; }
-.jr-chaine { color: var(--vert); }
-.jr-commentaire { color: var(--encre-3); }
+.jr-editeur { height: 19rem; }
 
 .jr-boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
 .jr-boutons .bouton:disabled { opacity: 0.45; box-shadow: none; transform: none; }

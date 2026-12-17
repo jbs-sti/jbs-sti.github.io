@@ -122,118 +122,17 @@
     montrer({ ...d, ligne: 0, note: 'Le robot attend le programme.', restants: [...vue.c.paquets], sortie: [], variables: {} }, false);
   }
 
-  // --- Éditeur --------------------------------------------------------------
-  const zone = $('.jr-code');
-  let bande = { ligne: 0, erreur: false };
+  // --- Éditeur (outils/commun/zone-code.js) -----------------------------------
+  const editeur = window.ZoneCode($('.jr-editeur'), { surModif: modifie, surLancer: lancer });
+  const { zone, inserer, surligner } = editeur;
 
-  function colorer(code) {
-    const morceaux = [];
-    const re = /(#[^\n]*)|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|\b(if|elif|else|while|for|in|def|return|break|continue|pass|and|or|not|True|False|None)\b/g;
-    let fin = 0;
-    for (const m of code.matchAll(re)) {
-      morceaux.push(code.slice(fin, m.index),
-        el('span', { class: m[1] ? 'jr-commentaire' : m[2] ? 'jr-chaine' : 'jr-mot' }, m[0]));
-      fin = m.index + m[0].length;
-    }
-    morceaux.push(code.slice(fin) + '\n');
-    return morceaux;
-  }
-
-  function peindre() {
-    const n = zone.value.split('\n').length;
-    $('.jr-texte').replaceChildren(...colorer(zone.value));
-    $('.jr-numeros').replaceChildren(...Array.from({ length: n }, (_, i) => {
-      const active = i + 1 === bande.ligne;
-      return el('span', active ? { class: bande.erreur ? 'jr-ligne-erreur' : 'jr-ligne-active' } : {}, String(i + 1));
-    }));
-    const b = $('.jr-bande');
-    b.hidden = !bande.ligne;
-    b.classList.toggle('jr-bande-erreur', bande.erreur);
-    defiler();
-  }
-  function defiler() {
-    $('.jr-numeros').scrollTop = zone.scrollTop;
-    $('.jr-texte').style.transform = `translate(${-zone.scrollLeft}px, ${-zone.scrollTop}px)`;
-    $('.jr-bande').style.top = `${8 + (bande.ligne - 1) * 24 - zone.scrollTop}px`;
-  }
-  function surligner(ligne, erreur) {
-    bande = { ligne, erreur };
-    if (ligne) {
-      const haut = (ligne - 1) * 24;
-      if (haut < zone.scrollTop) zone.scrollTop = haut;
-      else if (haut + 40 > zone.scrollTop + zone.clientHeight) zone.scrollTop = haut + 40 - zone.clientHeight;
-    }
-    peindre();
-  }
-
-  // Passe par l'édition native quand c'est possible, pour garder Ctrl+Z.
-  function inserer(texte) {
-    zone.focus();
-    if (!document.execCommand || !document.execCommand('insertText', false, texte)) {
-      zone.setRangeText(texte, zone.selectionStart, zone.selectionEnd, 'end');
-      zone.dispatchEvent(new Event('input'));
-    }
-  }
-
-  function modifie() {
-    sauvegarde.codes[numero] = zone.value;
+  function modifie(code) {
+    sauvegarde.codes[numero] = code;
     sauver();
     if (course) { arreter(); course = null; dessiner(); montrerDepart(); }
-    bande = { ligne: 0, erreur: false };
     message();
     boutons();
-    peindre();
   }
-
-  zone.addEventListener('input', modifie);
-  zone.addEventListener('scroll', defiler);
-  let sortieTab = false; // Échap puis Tab : quitter l'éditeur au clavier
-  zone.addEventListener('keydown', e => {
-    const { selectionStart: a, selectionEnd: b, value } = zone;
-    const debut = value.lastIndexOf('\n', a - 1) + 1;
-    const avant = value.slice(debut, a);
-    if (e.key === 'Escape') { sortieTab = true; return; }
-    if (e.key === 'Tab' && !sortieTab && !e.ctrlKey && !e.altKey) {
-      e.preventDefault();
-      if (a === b && !e.shiftKey) inserer(' '.repeat(4 - (avant.length % 4)));
-      else {
-        // Décaler toutes les lignes sélectionnées.
-        const suite = value.indexOf('\n', Math.max(a, b - (b > a && value[b - 1] === '\n' ? 1 : 0)));
-        const fin = suite < 0 ? value.length : suite;
-        const bloc = value.slice(debut, fin);
-        const neuf = bloc.split('\n').map(l => (e.shiftKey ? l.replace(/^ {1,4}/, '') : l ? '    ' + l : l)).join('\n');
-        if (neuf !== bloc) {
-          zone.setSelectionRange(debut, fin);
-          inserer(neuf);
-          if (a === b) {
-            const c = Math.max(debut, a + neuf.length - bloc.length);
-            zone.setSelectionRange(c, c);
-          } else zone.setSelectionRange(debut, debut + neuf.length);
-        }
-      }
-    } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-      e.preventDefault();
-      lancer();
-    } else if (e.key === 'Enter' && !e.isComposing) {
-      e.preventDefault();
-      const retrait = /^ */.exec(avant)[0];
-      inserer('\n' + retrait + (/:\s*(#.*)?$/.test(avant) ? '    ' : ''));
-    } else if (e.key === 'Backspace' && a === b && avant && /^ +$/.test(avant)) {
-      e.preventDefault();
-      zone.setSelectionRange(a - (avant.length % 4 || 4), a);
-      if (!document.execCommand || !document.execCommand('delete')) {
-        zone.setRangeText('');
-        zone.dispatchEvent(new Event('input'));
-      }
-    }
-    sortieTab = false;
-  });
-  zone.addEventListener('paste', e => {
-    const t = e.clipboardData && e.clipboardData.getData('text/plain');
-    if (!t) return;
-    e.preventDefault();
-    inserer(t.replace(/\r\n?/g, '\n').replace(/\t/g, '    ').replace(/\u00a0/g, ' '));
-  });
 
   function ajouterCommande(nom) {
     if (TESTS.has(nom)) { inserer(nom + '()'); return; }
@@ -417,9 +316,7 @@
       return b;
     }));
     const code = sauvegarde.codes[i];
-    zone.value = typeof code === 'string' ? code : n.depart;
-    zone.setSelectionRange(zone.value.length, zone.value.length);
-    zone.scrollTop = 0;
+    editeur.ecrire(typeof code === 'string' ? code : n.depart);
     listeNiveaux();
     dessiner();
     montrerDepart();
@@ -429,8 +326,8 @@
 
   $('.jr-reprendre').addEventListener('click', () => {
     if (zone.value !== niveau().depart && !window.confirm('Remplacer le programme par celui du départ ?')) return;
-    zone.value = niveau().depart;
-    modifie();
+    editeur.ecrire(niveau().depart);
+    modifie(niveau().depart);
   });
   $('.jr-effacer').addEventListener('click', () => {
     if (!window.confirm('Effacer tous les programmes et la progression de ce navigateur ?')) return;

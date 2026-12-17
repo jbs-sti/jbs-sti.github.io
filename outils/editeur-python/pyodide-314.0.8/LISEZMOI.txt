@@ -1,0 +1,4 @@
+Pyodide 314.0.8 (Python 3.14 compilé pour le navigateur)
+Licence : Mozilla Public License 2.0, https://www.mozilla.org/MPL/2.0/
+Source : https://github.com/pyodide/pyodide
+Fichiers copiés sans modification depuis le paquet npm « pyodide » 314.0.8.

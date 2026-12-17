@@ -1,0 +1,69 @@
+---
+title: "Éditeur Python"
+description: "Écrire et exécuter du Python dans le navigateur, avec les exercices des TP 1 et 2 et leur vérification."
+categories: [python, éditeur]
+order: 20
+date-modified: 2026-12-17
+draft: true
+# Outil interactif : page web seulement, pas de PDF (voir AGENTS.md).
+format:
+  html:
+    toc: false
+    page-layout: full
+    css:
+      - ../commun/zone-code.css
+      - editeur.css
+resources:
+  - ../commun/zone-code.js
+  - erreurs.js
+  - exercices.js
+  - editeur.js
+  - executeur.js
+  - execution.py
+  - pyodide-314.0.8/*
+---
+
+```{=html}
+<div id="editeur-python" class="ep" hidden>
+  <label class="ep-choix">Feuille <select></select></label>
+  <p class="ep-consigne"></p>
+  <div class="ep-boutons">
+    <button type="button" class="bouton ep-lancer">Lancer</button>
+    <button type="button" class="bouton ep-secondaire ep-arreter">Arrêter</button>
+    <button type="button" class="bouton ep-secondaire ep-verifier">Vérifier</button>
+    <span class="ep-etat" role="status"></span>
+  </div>
+  <div class="ep-plateau">
+    <div class="ep-editeur"></div>
+    <div class="ep-console" role="log" aria-label="Console" tabindex="0"></div>
+  </div>
+  <div class="ep-message" role="status" hidden></div>
+  <div class="ep-liens">
+    <button type="button" class="ep-telecharger">Télécharger en .py</button>
+    <button type="button" class="ep-ouvrir">Ouvrir un fichier .py</button>
+    <button type="button" class="ep-partager">Copier un lien vers ce programme</button>
+    <button type="button" class="ep-reprendre">Reprendre le programme de départ</button>
+    <input type="file" class="ep-fichier" accept=".py,.txt,text/x-python" aria-label="Fichier Python à ouvrir" hidden>
+  </div>
+</div>
+<noscript><p>Cet éditeur a besoin de JavaScript.</p></noscript>
+<script src="../commun/zone-code.js"></script>
+<script src="erreurs.js"></script>
+<script src="exercices.js"></script>
+<script src="editeur.js"></script>
+```
+
+## À savoir
+
+- La première ouverture télécharge Python : elle peut durer plusieurs secondes.
+- `input()` affiche un champ dans la console. Répondre, puis appuyer sur Entrée.
+- La bibliothèque standard est disponible (`math`, `random`, `datetime`…), mais
+  pas `turtle`, `tkinter`, ni les modules à installer avec `pip`.
+- Les fichiers créés par un programme sont effacés au lancement suivant.
+- Raccourcis : Ctrl+Entrée lance le programme, Tab décale les lignes.
+
+Les programmes restent dans ce navigateur : rien n'est envoyé sur Internet. Sur
+un ordinateur partagé, télécharger son travail avant de partir.
+
+Python est exécuté par [Pyodide](https://pyodide.org/), logiciel libre (licence
+MPL 2.0).

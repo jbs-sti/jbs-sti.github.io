@@ -53,15 +53,17 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
-- Rubrique « Outils » (demande du 2026-12-17) : quatre projets web, un par un,
-  l'enseignant a choisi de commencer par le **jeu de programmation**. Fait :
-  `outils/jeu-robot/` (« Le robot livreur de paquets », 10 niveaux), en
-  `draft: true`, branche `infra/outils-jeu-programmation`, PR ouverte. Le
-  jeu a son propre mini-interpréteur Python (pas de Pyodide). **À faire** :
-  relecture par l'enseignant, publication (`draft: false` dans
-  `outils/index.qmd` **et** `outils/jeu-robot/index.qmd` : le lien « Outils »
-  du menu apparaît alors), puis les trois autres projets : éditeur Python,
-  laboratoire de cybersécurité simulé, mini Packet Tracer.
+- Rubrique « Outils » (demande du 2026-12-17) : quatre projets web, un par un.
+  Faits, en `draft: true` : (1) **jeu de programmation**, `outils/jeu-robot/`,
+  10 niveaux, mini-interpréteur Python intégré (PR #172) ; (2) **éditeur
+  Python**, `outils/editeur-python/`, vrai Python 3.14 par Pyodide hébergé sur
+  le site (accord de l'enseignant pour dépasser 5 Mo), les 16 exercices des
+  TP 1 et 2, dont 12 vérifiés automatiquement (branche
+  `infra/outils-editeur-python`, créée depuis celle du jeu : fusionner #172
+  d'abord). **À faire** : relecture et essai sur un poste élève, publication
+  (`draft: false` dans `outils/index.qmd` et dans l'index de chaque outil : le
+  lien « Outils » du menu apparaît alors), puis laboratoire de cybersécurité
+  simulé et mini Packet Tracer.
   **À trancher** : toutes les pages du site chargent la police Source Sans Pro
   depuis Google Fonts (thème `cosmo`), contraire à la règle « aucun service
   tiers » ; constaté, non corrigé.
@@ -496,6 +498,27 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-17 — Outils : éditeur Python
+
+Demande de l'enseignant : « commence l'éditeur Python », avec Pyodide hébergé
+sur le site malgré la limite de 5 Mo.
+
+- `outils/editeur-python/` : feuille libre, 16 exercices des TP « Bases de
+  Python » et « Conditions et boucles » (`#tp1-ex3`), console, erreurs
+  expliquées en français sous le message de Python, fichiers `.py`, lien qui
+  contient le programme (`#code=…`, jamais lancé tout seul).
+- Pyodide 314.0.8 (MPL 2.0), copié sans modification depuis npm, empreinte
+  vérifiée : 13,5 Mo, dont un fichier de 9,6 Mo.
+- `input()` : GitHub Pages ne permet pas de mettre Python en pause ; le
+  programme est rejoué en silence après chaque réponse (`execution.py`). Le
+  hasard est le même d'un passage à l'autre. Une boucle sans fin s'arrête en
+  supprimant le processus.
+- `outils/commun/` : zone de saisie extraite du jeu, partagée par les deux
+  outils ; jeu retesté en entier.
+- Tests (`.review/jeu/`, hors dépôt, ils contiennent les solutions) : exécuteur,
+  exercices (solution acceptée, programme faux refusé), parcours complet dans
+  Chromium et Firefox. `verifier_site.py` laissé à la CI (`pypdf` absent).
 
 ## 2026-12-17 — Rubrique « Outils » et jeu de programmation
 

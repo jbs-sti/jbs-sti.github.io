@@ -10,8 +10,11 @@ format:
   html:
     toc: false
     page-layout: full
-    css: jeu.css
+    css:
+      - ../commun/zone-code.css
+      - jeu.css
 resources:
+  - ../commun/zone-code.js
   - mini-python.js
   - moteur.js
   - jeu.js
@@ -41,13 +44,7 @@ les murs. Le robot part dans le sens de sa flèche.
     </div>
     <div>
       <div class="jr-commandes" role="group" aria-label="Commandes disponibles"></div>
-      <div class="jr-editeur">
-        <div class="jr-numeros" aria-hidden="true"></div>
-        <div class="jr-zone">
-          <div class="jr-fond" aria-hidden="true"><div class="jr-bande" hidden></div><div class="jr-texte"></div></div>
-          <textarea class="jr-code" aria-label="Programme Python. Échap puis Tab pour quitter l'éditeur." wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
-        </div>
-      </div>
+      <div class="jr-editeur"></div>
       <div class="jr-boutons">
         <button type="button" class="bouton jr-lancer">Lancer</button>
         <button type="button" class="bouton jr-secondaire jr-retour">Étape précédente</button>
@@ -66,6 +63,7 @@ les murs. Le robot part dans le sens de sa flèche.
 <noscript><p>Ce jeu a besoin de JavaScript.</p></noscript>
 <script src="mini-python.js"></script>
 <script src="moteur.js"></script>
+<script src="../commun/zone-code.js"></script>
 <script src="jeu.js"></script>
 ```
 
