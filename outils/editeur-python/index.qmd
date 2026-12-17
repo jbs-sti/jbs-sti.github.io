@@ -4,7 +4,7 @@ description: "Écrire et exécuter du Python dans le navigateur, avec les exerci
 categories: [python, éditeur]
 order: 20
 date-modified: 2026-12-17
-draft: true
+draft: false
 # Outil interactif : page web seulement, pas de PDF (voir AGENTS.md).
 format:
   html:

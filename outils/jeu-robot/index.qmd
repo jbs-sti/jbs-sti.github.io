@@ -4,7 +4,7 @@ description: "Programmer un robot en Python, en 10 niveaux : séquence, boucles 
 categories: [python, jeu]
 order: 10
 date-modified: 2026-12-17
-draft: true
+draft: false
 # Outil interactif : page web seulement, pas de PDF (voir AGENTS.md).
 format:
   html:
