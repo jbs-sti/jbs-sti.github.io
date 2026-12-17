@@ -72,10 +72,11 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   Pyodide hébergé sur le site (accord de l'enseignant pour dépasser 5 Mo), les
   16 exercices des TP 1 et 2, dont 12 vérifiés automatiquement. Mise en ligne
   (`draft: false`) : PR #174 fusionnée. (3) **laboratoire de cybersécurité**,
-  `outils/labo-cyber/`, 4 missions simulées : branche
-  `infra/outils-labo-cyber`, PR ouverte, page en `draft: true`.
-  **À faire** : relecture du laboratoire puis publication ; essai de l'éditeur
-  sur un poste élève (temps du premier chargement) ; mini Packet Tracer.
+  `outils/labo-cyber/`, 4 missions simulées : PR #175 fusionnée, mise en ligne
+  (`draft: false`) dans la branche `infra/outils-labo-cyber-publier`, PR
+  ouverte : en ligne à la fusion.
+  **À faire** : essai de l'éditeur sur un poste élève (temps du premier
+  chargement) ; mini Packet Tracer.
   **À trancher** : toutes les pages du site chargent la police Source Sans Pro
   depuis Google Fonts (thème `cosmo`), contraire à la règle « aucun service
   tiers ». La limite de `publier.yml` a été portée à 40 minutes par
@@ -499,6 +500,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-17 — Publication du laboratoire de cybersécurité (draft: false)
+
+Demande de l'enseignant : « oui prépare la PR de publication du laboratoire »,
+puis fusion de la PR #175.
+
+- `draft: false` pour `outils/labo-cyber/index.qmd`. Rien d'autre ne change.
+- Rendu de la page sans erreur ; les quatre missions retestées sur ce rendu
+  dans Chromium et Firefox. `verifier_site.py` ne concerne pas `outils/`
+  (pages web sans PDF).
 
 ## 2026-12-17 — Outils : laboratoire de cybersécurité
 
