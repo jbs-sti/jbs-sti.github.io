@@ -1,0 +1,39 @@
+/* Éditeur Python : mêmes jetons que le site (variables de theme.scss). */
+.ep { margin: 1rem 0 2rem; }
+.ep [hidden] { display: none !important; }
+.ep-choix { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-weight: 700; margin-bottom: 0.75rem; }
+.ep-choix select {
+  font: 700 1rem var(--police); color: var(--encre); background: var(--blanc); border: 2px solid var(--encre);
+  border-radius: 8px; padding: 0.45rem 0.6rem; max-width: 100%;
+}
+.ep-consigne { font-size: 1.1rem; max-width: 46rem; margin: 0 0 1rem; }
+.ep-plateau { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .ep-plateau { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.ep-editeur, .ep-console { height: clamp(15rem, 46vh, 28rem); }
+@media (max-width: 899px) { .ep-editeur { height: 18rem; } .ep-console { height: 14rem; } }
+.ep-console {
+  background: var(--encre); color: var(--papier); border: 2px solid var(--encre); border-radius: 8px; overflow: auto;
+  padding: 0.5rem 0.75rem; font: 16px/24px ui-monospace, "DejaVu Sans Mono", Consolas, monospace;
+  white-space: pre-wrap; overflow-wrap: anywhere; cursor: text;
+}
+.ep-console:empty::before { content: "L’affichage du programme apparaît ici."; color: var(--contour); }
+.ep-console .ep-saisie { color: var(--jaune); }
+.ep-console .ep-erreur { color: #FFB4A8; }
+.ep-console .ep-info { color: var(--contour); }
+.ep-console form { display: inline; margin: 0; }
+.ep-console input {
+  font: inherit; color: var(--jaune); background: transparent; border: 0; border-bottom: 2px solid var(--jaune);
+  padding: 0; min-width: 8rem; width: 55%; border-radius: 0;
+}
+.ep-console input:focus { outline: none; border-bottom-width: 3px; }
+.ep-boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+.ep-boutons .bouton:disabled { opacity: 0.45; box-shadow: none; transform: none; }
+.ep-boutons .ep-secondaire { background: var(--blanc); }
+.ep-etat { color: var(--encre-2); margin-left: 0.4rem; }
+.ep-message { margin-top: 1rem; scroll-margin: 1rem; padding: 0.75rem 1rem; background: var(--blanc); border: 1px solid var(--contour); border-left: 6px solid var(--encre); border-radius: 8px; }
+.ep-message p { margin: 0; }
+.ep-message .bouton { margin-top: 0.75rem; }
+.ep-message.ep-ok { border-left-color: var(--vert); }
+.ep-message.ep-non { border-left-color: var(--rouge); }
+.ep-liens { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 1rem 0 0; }
+.ep-liens button { background: none; border: 0; padding: 0.2rem 0; font: inherit; color: var(--encre); text-decoration: underline; }

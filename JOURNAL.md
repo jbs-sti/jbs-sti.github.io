@@ -65,6 +65,21 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   `cours/bts-tcp-udp-animation-qcm`.
   **À trancher** : le QCM porte « BTS CIEL 1 » et tutoie, y compris en BTS2.
 
+- Rubrique « Outils » (demande du 2026-12-17) : quatre projets web, un par un.
+  Faits, en `draft: true` : (1) **jeu de programmation**, `outils/jeu-robot/`,
+  10 niveaux, mini-interpréteur Python intégré (PR #172) ; (2) **éditeur
+  Python**, `outils/editeur-python/`, vrai Python 3.14 par Pyodide hébergé sur
+  le site (accord de l'enseignant pour dépasser 5 Mo), les 16 exercices des
+  TP 1 et 2, dont 12 vérifiés automatiquement (branche
+  `infra/outils-editeur-python`, créée depuis celle du jeu : fusionner #172
+  d'abord). **À faire** : relecture et essai sur un poste élève, publication
+  (`draft: false` dans `outils/index.qmd` et dans l'index de chaque outil : le
+  lien « Outils » du menu apparaît alors), puis laboratoire de cybersécurité
+  simulé et mini Packet Tracer.
+  **À trancher** : toutes les pages du site chargent la police Source Sans Pro
+  depuis Google Fonts (thème `cosmo`), contraire à la règle « aucun service
+  tiers » ; constaté, non corrigé.
+
 - BTS CIEL 2, UML (demande du 2026-12-02) : l'enseignant a choisi le
   2026-12-03 de ranger l'UML dans le domaine **`programmation`** (pas de
   domaine `uml` dans le schéma). Chapitres `01-diagramme-cas-utilisation`,
@@ -513,6 +528,46 @@ Demande de l'enseignant : remplacer le lien
   `detail-reponse.png` (et leur `fig-alt`, serveur 132.213.9.106) montrent
   encore l'ancien serveur. Le TP de BTS1 (`bts1/reseaux/09-wireshark/`) a
   toujours l'ancien lien.
+
+## 2026-12-17 — Outils : éditeur Python
+
+Demande de l'enseignant : « commence l'éditeur Python », avec Pyodide hébergé
+sur le site malgré la limite de 5 Mo.
+
+- `outils/editeur-python/` : feuille libre, 16 exercices des TP « Bases de
+  Python » et « Conditions et boucles » (`#tp1-ex3`), console, erreurs
+  expliquées en français sous le message de Python, fichiers `.py`, lien qui
+  contient le programme (`#code=…`, jamais lancé tout seul).
+- Pyodide 314.0.8 (MPL 2.0), copié sans modification depuis npm, empreinte
+  vérifiée : 13,5 Mo, dont un fichier de 9,6 Mo.
+- `input()` : GitHub Pages ne permet pas de mettre Python en pause ; le
+  programme est rejoué en silence après chaque réponse (`execution.py`). Le
+  hasard est le même d'un passage à l'autre. Une boucle sans fin s'arrête en
+  supprimant le processus.
+- `outils/commun/` : zone de saisie extraite du jeu, partagée par les deux
+  outils ; jeu retesté en entier.
+- Tests (`.review/jeu/`, hors dépôt, ils contiennent les solutions) : exécuteur,
+  exercices (solution acceptée, programme faux refusé), parcours complet dans
+  Chromium et Firefox. `verifier_site.py` laissé à la CI (`pypdf` absent).
+
+## 2026-12-17 — Rubrique « Outils » et jeu de programmation
+
+Demande de l'enseignant : développer quatre projets web (mini Packet Tracer,
+jeux de programmation, laboratoire de cybersécurité simulé, éditeur Python), en
+commençant par le jeu.
+
+- `outils/jeu-robot/` : conduire un robot en Python sur une carte, 10 niveaux
+  calés sur les TP « Bases de Python » et « Conditions et boucles » (séquence,
+  `for`, `if`, `while`, compteur, `elif`). À partir du niveau 6, le même
+  programme doit réussir sur plusieurs cartes. Lecture pas à pas, variables
+  affichées, messages d'erreur en français. Adresse directe : `#niveau-4`.
+- `mini-python.js` : interpréteur limité aux notions des TP ; `moteur.js` :
+  niveaux et simulation ; `jeu.js` et `jeu.css` : interface. Aucune dépendance.
+- `_quarto.yml` : entrée « Outils » du menu, masquée tant que la page est en
+  brouillon. `AGENTS.md` : exception à la règle HTML/PDF pour `outils/`.
+- Tests (dans `.review/jeu/`, hors dépôt car ils contiennent les solutions) :
+  une solution par niveau, 161 programmes comparés à Python 3, parcours complet
+  dans Chromium. `verifier_site.py` non lancé (`pypdf` absent en local).
 
 ## 2026-12-15 — Publication des quatre pages QCM VLAN (draft: false)
 

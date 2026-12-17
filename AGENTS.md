@@ -104,6 +104,22 @@ Le contenu doit être identique dans les deux formats. Tout bloc réservé au we
 :::
 ```
 
+### Exception : la rubrique « Outils »
+
+Les pages de `outils/` (jeux, simulateurs, éditeurs) sont des applications :
+page web seulement, sans PDF ni métadonnées de ressource. En contrepartie :
+
+- un dossier par outil (`outils/<outil>/index.qmd` et ses scripts), créé en
+  `draft: true` et publié aux mêmes conditions qu'une ressource ;
+- tout s'exécute dans le navigateur, sans compte, sans service tiers et sans
+  donnée envoyée ; la progression reste dans le `localStorage` ;
+- un cours ou un TP qui renvoie vers un outil garde son équivalent PDF.
+- le code partagé entre outils est dans `outils/commun/` (zone de saisie Python) :
+  après l'avoir modifié, retester chaque outil qui l'utilise ;
+- Pyodide est hébergé dans `outils/editeur-python/pyodide-<version>/`, avec
+  l'accord de l'enseignant pour dépasser 5 Mo. Ne pas modifier ces fichiers ; une
+  mise à jour de version alourdit le dépôt d'environ 6 Mo : la proposer d'abord.
+
 ## Schémas
 
 - Format SVG, lisible **en noir et blanc** : contraste par la luminosité, traits

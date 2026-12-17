@@ -1,0 +1,16 @@
+---
+title: "Outils"
+description: "Outils interactifs à utiliser dans le navigateur, sans compte ni installation."
+draft: true
+format:
+  html:
+    toc: false
+listing:
+  contents: "*/index.qmd"
+  type: grid
+  sort: "order"
+  fields: [title, description, categories]
+---
+
+Ces outils s'utilisent dans le navigateur, sans compte ni installation. Le
+travail reste sur l'appareil : rien n'est envoyé sur Internet.
