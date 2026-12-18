@@ -1,0 +1,7 @@
+```{=html}
+<ul class="liste-liens list">
+<% for (const item of items) { %>
+<li <%= metadataAttrs(item) %>><a class="listing-title" href="<%- item.path %>"><%= item.title %></a></li>
+<% } %>
+</ul>
+```

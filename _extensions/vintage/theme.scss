@@ -103,6 +103,43 @@ h3, h4 {
   }
 }
 
+// Accueil : une carte par formation, deux colonnes si la place le permet.
+.accueil-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+
+  .carte {
+    padding: 1.25rem 1.5rem;
+  }
+
+  h2 {
+    margin-top: 0;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 1rem 0 0.4rem;
+  }
+
+  // Les liens ont leur propre graisse : la remettre à celle du titre.
+  h3 a {
+    font-weight: 900;
+  }
+}
+
+.liste-liens {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+
+  a {
+    display: inline-block;
+    padding: 0.2em 0;
+  }
+}
+
 // Tag : arrondi, filet encre, fond transparent ou jaune (.tag-jaune).
 .tag,
 .quarto-grid-item.card .listing-categories .listing-category,

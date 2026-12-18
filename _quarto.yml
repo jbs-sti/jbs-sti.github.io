@@ -34,16 +34,23 @@ website:
       - href: outils/index.qmd
         text: Outils
     search: true
+  # Liens « Précédent / Suivant » en bas de page, dans l'ordre du menu.
+  page-navigation: true
+  # collapse-level : les chapitres sont visibles, leurs ressources repliées
+  # sauf celles du chapitre ouvert. Un niveau de plus en BTS (les domaines).
   sidebar:
     - id: snt
       title: "SNT"
       contents: snt
+      collapse-level: 2
     - id: bts1
       title: "BTS CIEL 1"
       contents: bts1
+      collapse-level: 3
     - id: bts2
       title: "BTS CIEL 2"
       contents: bts2
+      collapse-level: 3
 
 format:
   html:
