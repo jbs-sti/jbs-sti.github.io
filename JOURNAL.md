@@ -445,6 +445,11 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   passe aussi l'index du chapitre à `draft: false`.** L'ordre des
   rubriques est fixé par `order` dans leur index : Réseaux (10) avant
   Programmation ou Systèmes (20), Examen et Évaluation en dernier (90).
+- 2026-12-18 : les cartes de l'accueil (`index.qmd`) sont remplies par des
+  listes automatiques (`_extensions/vintage/liste-liens.ejs`) : un chapitre
+  publié s'y ajoute seul. Seul un **nouveau domaine** demande une liste de
+  plus dans `index.qmd`. Menu latéral : chapitres visibles, ressources
+  repliées (`collapse-level` dans `_quarto.yml`).
 - 2026-11-20 : BTS CIEL 2, réseaux : même organisation que BTS1. Pages de
   chapitre en listes par type (Cours, Fiches, Exercices, Travaux pratiques ;
   seules les listes non vides), titres préfixés « Cours — » / « TP — »,
@@ -509,6 +514,24 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-18 — Navigation, étape 2 : accueil en cartes, menu, Précédent / Suivant
+
+Demande de l'enseignant : réorganiser le site pour mieux naviguer, puis
+accord (« Oui, lance-la ») sur le plan en quatre points. Branche
+`infra/navigation-2`, partie de `infra/navigation` (PR #177, à fusionner
+d'abord).
+
+- Chapitre VLAN de BTS2 : les deux QCM, publiés mais absents de la page du
+  chapitre, sont ajoutés à la liste « VLAN ».
+- Menu latéral : les chapitres sont visibles d'emblée en BTS.
+- Liens « Précédent / Suivant » en bas des pages des trois formations.
+- Accueil : une carte par formation et une pour les outils, avec des liens
+  vers les chapitres.
+- Contrôles : rendu HTML du site entier, liens de l'accueil, captures
+  ordinateur et mobile ; `verifier_sources.py` : 78 ressources, 0 erreur ;
+  20 tests OK.
+- Restent proposés : titres harmonisés, doublons BTS1/BTS2.
 
 ## 2026-12-17 — Navigation : accueils par type, chapitres vides masqués
 

@@ -1,30 +1,100 @@
 ---
 title: "Informatique"
 format:
-  html: default
+  html:
+    toc: false
+# Les liens des cartes sont produits par ces listes : un chapitre publié
+# s'ajoute seul, un chapitre en brouillon n'apparaît pas. Seul un nouveau
+# domaine demande une liste de plus.
+listing:
+  - id: chapitres-snt
+    contents: "snt/*/index.qmd"
+    template: _extensions/vintage/liste-liens.ejs
+    sort: "title"
+    page-size: 100
+  - id: bts1-reseaux
+    contents: "bts1/reseaux/*/index.qmd"
+    template: _extensions/vintage/liste-liens.ejs
+    sort: "title"
+    page-size: 100
+  - id: bts1-systemes
+    contents: "bts1/systemes/*/index.qmd"
+    template: _extensions/vintage/liste-liens.ejs
+    sort: "title"
+    page-size: 100
+  - id: bts2-reseaux
+    contents: "bts2/reseaux/*/index.qmd"
+    template: _extensions/vintage/liste-liens.ejs
+    sort: "title"
+    page-size: 100
+  - id: bts2-programmation
+    contents: "bts2/programmation/*/index.qmd"
+    template: _extensions/vintage/liste-liens.ejs
+    sort: "title"
+    page-size: 100
+  - id: liste-outils
+    contents: "outils/*/index.qmd"
+    template: _extensions/vintage/liste-liens.ejs
+    sort: "title"
+    page-size: 100
 ---
 
-Ce site rassemble les ressources de cours pour trois formations. La page de
-chaque formation liste ses cours, fiches, exercices et TP, dans l'ordre
-des chapitres.
+Choisissez votre formation, puis votre chapitre.
 
+::::: {.accueil-cartes}
+
+:::: {.carte}
 ## [SNT](snt/index.qmd)
 
 Sciences numériques et technologie, classe de seconde.
-Les notes d'évaluation se consultent dans la page [Évaluation](snt/evaluation/index.qmd).
 
+::: {#chapitres-snt}
+:::
+::::
+
+:::: {.carte}
 ## [BTS CIEL 1](bts1/index.qmd)
 
-BTS Cybersécurité, informatique et réseaux, électronique, première année.
+Cybersécurité, informatique et réseaux, électronique, première année.
 
+### [Réseaux](bts1/reseaux/index.qmd)
+
+::: {#bts1-reseaux}
+:::
+
+### [Systèmes](bts1/systemes/index.qmd)
+
+::: {#bts1-systemes}
+:::
+::::
+
+:::: {.carte}
 ## [BTS CIEL 2](bts2/index.qmd)
 
-BTS Cybersécurité, informatique et réseaux, électronique, deuxième année.
-Les annales de l'épreuve E4 sont classées par thème dans la page
-[Examen](bts2/examen/index.qmd).
+Cybersécurité, informatique et réseaux, électronique, deuxième année.
 
+### [Réseaux](bts2/reseaux/index.qmd)
+
+::: {#bts2-reseaux}
+:::
+
+### [Programmation](bts2/programmation/index.qmd)
+
+::: {#bts2-programmation}
+:::
+
+### [Examen](bts2/examen/index.qmd)
+
+Les annales de l'épreuve E4, classées par thème.
+::::
+
+:::: {.carte}
 ## [Outils](outils/index.qmd)
 
-Des outils à utiliser dans le navigateur, sans compte ni installation :
-un jeu de programmation, un éditeur Python et un laboratoire de
-cybersécurité.
+À utiliser dans le navigateur, sans compte ni installation.
+
+::: {#liste-outils}
+:::
+::::
+
+:::::

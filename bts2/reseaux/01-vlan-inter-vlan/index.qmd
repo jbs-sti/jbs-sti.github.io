@@ -10,6 +10,7 @@ listing:
       - "cours-vlan*/index.qmd"
       - "tp-vlan*/index.qmd"
       - "exercices-vlan*/index.qmd"
+      - "exercices-qcm-*/index.qmd"
     type: grid
     sort: "order"
     fields: [title, description]
