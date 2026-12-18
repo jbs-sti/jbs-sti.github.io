@@ -1,5 +1,6 @@
 ---
 title: "04 — Révision"
+order: 4
 description: "Fiches de révision du programme de SNT."
 format:
   html: default

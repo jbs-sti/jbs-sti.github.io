@@ -1,5 +1,8 @@
 ---
 title: "08 — DNS"
+# Brouillon tant que le chapitre n'a aucune ressource publiée (sinon page vide).
+# À passer à false en publiant sa première ressource.
+draft: true
 description: "Le protocole DNS : retrouver l'adresse IP qui correspond à un nom."
 format:
   html: default

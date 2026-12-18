@@ -1,5 +1,6 @@
 ---
 title: "Programmation"
+order: 20
 description: "Ressources du domaine programmation pour la deuxième année de BTS CIEL."
 format:
   html: default

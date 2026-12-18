@@ -4,11 +4,14 @@ format:
   html: default
 ---
 
-Ce site rassemble les ressources de cours pour trois formations.
+Ce site rassemble les ressources de cours pour trois formations. La page de
+chaque formation liste ses cours, fiches, exercices et TP, dans l'ordre
+des chapitres.
 
 ## [SNT](snt/index.qmd)
 
 Sciences numériques et technologie, classe de seconde.
+Les notes d'évaluation se consultent dans la page [Évaluation](snt/evaluation/index.qmd).
 
 ## [BTS CIEL 1](bts1/index.qmd)
 
@@ -17,3 +20,11 @@ BTS Cybersécurité, informatique et réseaux, électronique, première année.
 ## [BTS CIEL 2](bts2/index.qmd)
 
 BTS Cybersécurité, informatique et réseaux, électronique, deuxième année.
+Les annales de l'épreuve E4 sont classées par thème dans la page
+[Examen](bts2/examen/index.qmd).
+
+## [Outils](outils/index.qmd)
+
+Des outils à utiliser dans le navigateur, sans compte ni installation :
+un jeu de programmation, un éditeur Python et un laboratoire de
+cybersécurité.
