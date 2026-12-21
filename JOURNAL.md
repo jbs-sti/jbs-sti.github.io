@@ -489,10 +489,19 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   subnetting et VLSM par Codex.
 - Les ancres (tests, schéma, scripts de vérification, CI) ne sont jamais
   modifiées par un agent.
-- Progression BTS2 réseaux, validée par l'enseignant : 01 VLAN et inter-VLAN
-  (fait en classe), 02 VLSM, 03 routage dynamique (OSPF monozone), 04 ACL,
-  05 NAT/PAT, 06 pare-feu et DMZ, 07 VPN, 08 redondance, 09 supervision,
-  10 IPv6. Le routage statique est fait en classe. Plateforme : Packet Tracer.
+- Progression BTS2 réseaux, fixée par l'enseignant le 2026-12-21 (dossiers
+  renommés, anciennes adresses en `aliases:`) : 01 VLAN, 02 routage statique,
+  03 routage inter-VLAN, 04 subnetting et VLSM, 05 routage dynamique (OSPF
+  monozone), 06 protocoles, 07 redondance, 08 ACL, 09 NAT/PAT, 10 pare-feu et
+  DMZ, 11 VPN, 12 supervision, 13 IPv6. Un chapitre sans ressource n'a pas de
+  dossier (02 existe, en `draft: true`, pour le TP 3 Lumitech). Plateforme :
+  Packet Tracer.
+- Modèle des TP (décision de l'enseignant, 2026-12-21) : tous les TP du site
+  reprennent le fond et la forme de ses TP 3 « Routage statique » et TP 4
+  « Routage inter-VLAN » Lumitech (mission, 4 pages 01 à 04 en étapes A/B/C,
+  modèle → bloc à trous → autonomie, tests OK/KO, échec provoqué, Q1 à Q3,
+  présentation au professeur). Source LaTeX du TP 3 fournie (TikZ en
+  coordonnées absolues, XeLaTeX) ; celle du TP 4 reste à fournir.
 - Référentiel BTS CIEL (arrêté du 25 janvier 2023) consulté le 2026-10-24 sur
   le PDF Eduscol (referentiels-professionnels.eduscol.education.fr) : ACL et
   pare-feu en C06 (p. 38) et C09 (p. 40), niveau 3 ; NAT/PAT et VPN en C09.
@@ -514,6 +523,33 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-21 — BTS2 réseaux : chapitres réorganisés en 13
+
+Demande de l'enseignant : ranger BTS CIEL 2 réseaux dans l'ordre 01 VLAN,
+02 routage statique, 03 routage inter-VLAN, 04 subnetting et VLSM, 05 OSPF,
+06 protocoles, 07 redondance, 08 ACL, 09 NAT/PAT, 10 pare-feu et DMZ,
+11 VPN, 12 supervision, 13 IPv6 ; accord (« Oui, après la #178 ») sur le
+plan. La PR #178 a été fusionnée par Claude Code à la demande explicite de
+l'enseignant (« fusionne pour moi stp »). Branche
+`infra/bts2-reseaux-reorganisation`.
+
+- `01-vlan-inter-vlan` scindé : `01-vlan` (cours, cours animé, deux QCM,
+  deux TP) et `03-routage-inter-vlan` (cours, TP, fiche commune).
+- Renommés : `02-subnetting-vlsm` → `04-…`, `03-routage-dynamique` → `05-…`,
+  `04-acl` → `08-acl`, `05-nat-pat` → `09-nat-pat` ; `06-protocoles` inchangé.
+- `02-routage-statique` créé vide, en `draft: true` ; chapitres 07 et 10 à
+  13 non créés tant qu'ils n'ont pas de ressource.
+- Dans chaque ressource et index déplacé : `chapitre:` et titre mis à jour,
+  ancienne adresse en `aliases:` (aucun lien élève cassé). Liens relatifs
+  corrigés (VLAN ↔ inter-VLAN, TP DHCP, ACL ↔ NAT, TP OSPF) et adresse de
+  l'animation VLAN dans les cours animés BTS1 et BTS2.
+- Titres de ressources inchangés (« TP 2 », « TP 4 »…) : à revoir avec la
+  réécriture des TP selon le modèle Lumitech.
+- Contrôles : liens relatifs tous résolus ; `verifier_sources.py` sans erreur
+  sur BTS2 (4 erreurs sur des dossiers BTS1 vides non suivis, présents
+  seulement sur le poste) ; rendu HTML local ; PDF non construit en local
+  (`rsvg-convert` absent), la CI fait foi.
 
 ## 2026-12-18 — Navigation, étape 2 : accueil en cartes, menu, Précédent / Suivant
 

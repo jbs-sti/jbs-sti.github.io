@@ -1,0 +1,28 @@
+---
+title: "Cours — Comprendre le routage dynamique : du routage statique à RIP et OSPF"
+description: "Diaporama : comment un routeur trouve son chemin, du routage statique aux protocoles RIP et OSPF."
+type: cours
+domaine: reseaux
+chapitre: "05 — Routage dynamique"
+categories: [cours, reseaux]
+mots-cles: [routage statique, routage dynamique, RIP, OSPF]
+objectifs:
+  - "Expliquer comment un routeur trouve son chemin."
+  - "Situer RIP et OSPF par rapport au routage statique."
+prerequis:
+  - "Routage statique : table de routage et commande ip route"
+duree: "1 h"
+order: 10
+date-modified: 2026-11-02
+draft: true
+lang: fr
+# Ancienne adresse, avant la réorganisation des chapitres (2026-12-21).
+aliases:
+  - /bts2/reseaux/03-routage-dynamique/cours-diaporama-routage-dynamique/index.html
+---
+
+## Document
+
+Le diaporama du cours, tel que l'enseignant l'a écrit, est à télécharger en PDF :
+
+**[Télécharger le diaporama (PDF)](fichiers/routage-dynamique-bts-ciel.pdf)**

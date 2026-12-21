@@ -1,0 +1,35 @@
+---
+title: "02 — Routage statique"
+# Brouillon tant que le chapitre n'a aucune ressource publiée (sinon page vide).
+# À passer à false en publiant sa première ressource.
+draft: true
+description: "Ressources du chapitre : table de routage, route statique et prochain saut."
+format:
+  html: default
+# Une liste par type de ressource, dans l'ordre : cours, TP.
+listing:
+  - id: cours
+    contents: "*/index.qmd"
+    include:
+      type: cours
+    type: grid
+    sort: "order"
+    fields: [title, description]
+  - id: tp
+    contents: "*/index.qmd"
+    include:
+      type: tp
+    type: grid
+    sort: "order"
+    fields: [title, description]
+---
+
+## Cours
+
+::: {#cours}
+:::
+
+## Travaux pratiques
+
+::: {#tp}
+:::
