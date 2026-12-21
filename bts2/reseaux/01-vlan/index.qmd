@@ -1,0 +1,47 @@
+---
+title: "01 — VLAN"
+description: "Ressources du chapitre : VLAN, ports d’accès et trunk 802.1Q."
+format:
+  html: default
+# Une liste par type de ressource, dans l'ordre : cours, exercices, TP.
+listing:
+  - id: cours
+    contents: "*/index.qmd"
+    include:
+      type: cours
+    type: grid
+    sort: "order"
+    fields: [title, description]
+  - id: exercices
+    contents: "*/index.qmd"
+    include:
+      type: exercices
+    type: grid
+    sort: "order"
+    fields: [title, description]
+  - id: tp
+    contents: "*/index.qmd"
+    include:
+      type: tp
+    type: grid
+    sort: "order"
+    fields: [title, description]
+# Ancienne adresse, avant la réorganisation des chapitres (2026-12-21).
+aliases:
+  - /bts2/reseaux/01-vlan-inter-vlan/index.html
+---
+
+## Cours
+
+::: {#cours}
+:::
+
+## Exercices et QCM
+
+::: {#exercices}
+:::
+
+## Travaux pratiques
+
+::: {#tp}
+:::

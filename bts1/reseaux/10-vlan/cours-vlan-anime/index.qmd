@@ -60,7 +60,7 @@ La figure montre le résultat final : deux étages, trois VLAN, un routeur.
 
 ::: {.content-visible unless-format="html"}
 
-**Animation en ligne :** <https://jbs-sti.github.io/bts2/reseaux/01-vlan-inter-vlan/cours-vlan-anime/fichiers/animation-vlan.html>. La suite de ce document en reprend toutes les étapes.
+**Animation en ligne :** <https://jbs-sti.github.io/bts2/reseaux/01-vlan/cours-vlan-anime/fichiers/animation-vlan.html>. La suite de ce document en reprend toutes les étapes.
 
 :::
 

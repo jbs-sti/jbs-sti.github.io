@@ -1,0 +1,44 @@
+---
+title: "03 — Routage inter-VLAN"
+description: "Ressources du chapitre : faire communiquer des VLAN avec un routeur et des sous-interfaces."
+format:
+  html: default
+# Une liste par type de ressource, dans l'ordre : cours, fiches, TP.
+listing:
+  - id: cours
+    contents: "*/index.qmd"
+    include:
+      type: cours
+    type: grid
+    sort: "order"
+    fields: [title, description]
+  - id: fiche
+    contents: "*/index.qmd"
+    include:
+      type: fiche
+    type: grid
+    sort: "order"
+    fields: [title, description]
+  - id: tp
+    contents: "*/index.qmd"
+    include:
+      type: tp
+    type: grid
+    sort: "order"
+    fields: [title, description]
+---
+
+## Cours
+
+::: {#cours}
+:::
+
+## Fiches
+
+::: {#fiche}
+:::
+
+## Travaux pratiques
+
+::: {#tp}
+:::

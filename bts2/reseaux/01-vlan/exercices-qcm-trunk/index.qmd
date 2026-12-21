@@ -1,0 +1,39 @@
+---
+title: "QCM 02 — Le trunk et la norme 802.1Q"
+description: "QCM de 5 questions sur le trunk et la norme 802.1Q : besoin, identification du VLAN, structure de la trame, trajet d’une trame, diagnostic."
+type: exercices
+domaine: reseaux
+chapitre: "01 — VLAN"
+categories: [exercices, reseaux]
+mots-cles: [QCM, trunk, 802.1Q, VLAN]
+objectifs:
+  - "Répondre à un QCM de 5 questions sur le trunk et le tag 802.1Q."
+prerequis:
+  - "Cours animé « Les VLAN »"
+duree: "15 min"
+order: 31
+date-modified: 2026-12-15
+draft: false
+lang: fr
+resources:
+  - fichiers/
+# Ancienne adresse, avant la réorganisation des chapitres (2026-12-21).
+aliases:
+  - /bts2/reseaux/01-vlan-inter-vlan/exercices-qcm-trunk/index.html
+---
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/qcm-02-trunk.pdf" title="QCM 02 — Le trunk et la norme 802.1Q (PDF)" style="width:100%;height:90vh;border:2px solid #16150F;border-radius:12px"></iframe>
+```
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+Le sujet est celui du fichier `fichiers/qcm-02-trunk.pdf`, disponible sur la page web de cette ressource.
+
+:::
+
+[Télécharger le QCM (PDF)](fichiers/qcm-02-trunk.pdf){target="_blank"}
