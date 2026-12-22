@@ -3,7 +3,7 @@ title: "Cours — Le routage dynamique avec OSPF"
 description: "Passez du routage statique à RIPv2, puis à OSPF pour apprendre les routes et adapter les chemins après une panne."
 type: cours
 domaine: reseaux
-chapitre: "05 — Routage dynamique"
+chapitre: "05 — Routage dynamique (OSPF)"
 categories: [cours, reseaux]
 mots-cles: [routage statique, RIPv2, OSPF, sauts, convergence, coût, Hello, router-id, masque générique, interface passive, route par défaut]
 objectifs:

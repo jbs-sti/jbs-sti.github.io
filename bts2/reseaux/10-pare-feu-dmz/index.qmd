@@ -1,0 +1,11 @@
+---
+title: "10 — Pare-feu et DMZ"
+order: 10
+description: "Filtrer les échanges entre Internet, le réseau interne et une zone démilitarisée (DMZ)."
+format:
+  html: default
+# Aucune ressource publiée. À la première : remplacer « À venir » par des
+# listes (`listing:`), sur le modèle de `04-subnetting-vlsm/index.qmd`.
+---
+
+**À venir** : les ressources de ce chapitre ne sont pas encore en ligne.

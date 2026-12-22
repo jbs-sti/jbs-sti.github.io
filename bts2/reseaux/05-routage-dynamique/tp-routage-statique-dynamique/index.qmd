@@ -3,7 +3,7 @@ title: "TP — Du routage statique au routage dynamique"
 description: "Cinq séances Packet Tracer sur le réseau HexaTech : routes statiques, limites du statique, RIPv2, redondance et convergence, puis OSPF et coût des liaisons."
 type: tp
 domaine: reseaux
-chapitre: "05 — Routage dynamique"
+chapitre: "05 — Routage dynamique (OSPF)"
 categories: [tp, reseaux]
 mots-cles: [routage statique, routage dynamique, RIPv2, OSPF, métrique, distance administrative, convergence, redondance, coût OSPF, Packet Tracer]
 objectifs:

@@ -1,0 +1,11 @@
+---
+title: "13 — IPv6"
+order: 13
+description: "Adresser et relier un réseau en IPv6."
+format:
+  html: default
+# Aucune ressource publiée. À la première : remplacer « À venir » par des
+# listes (`listing:`), sur le modèle de `04-subnetting-vlsm/index.qmd`.
+---
+
+**À venir** : les ressources de ce chapitre ne sont pas encore en ligne.

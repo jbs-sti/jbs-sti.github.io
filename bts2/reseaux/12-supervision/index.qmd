@@ -1,0 +1,11 @@
+---
+title: "12 — Supervision"
+order: 12
+description: "Surveiller l’état des équipements et des services d’un réseau."
+format:
+  html: default
+# Aucune ressource publiée. À la première : remplacer « À venir » par des
+# listes (`listing:`), sur le modèle de `04-subnetting-vlsm/index.qmd`.
+---
+
+**À venir** : les ressources de ce chapitre ne sont pas encore en ligne.

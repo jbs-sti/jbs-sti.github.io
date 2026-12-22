@@ -3,7 +3,7 @@ title: "TP Wireshark : analyse de trames"
 description: "Capturer et filtrer du trafic avec Wireshark, observer un ping et une page web, puis comparer HTTP et HTTPS."
 type: tp
 domaine: reseaux
-chapitre: "06 — Protocoles"
+chapitre: "06 — Protocoles (TCP/UDP, DNS, HTTP)"
 categories: [tp, reseaux]
 mots-cles: [Wireshark, trame Ethernet, filtre d’affichage, ping, HTTP, HTTPS, capture]
 objectifs:

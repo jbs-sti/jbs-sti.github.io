@@ -3,7 +3,7 @@ title: "HTTP, le protocole du Web"
 description: "Les trois piliers du Web, puis observation des requêtes, des réponses, des codes d’état et des méthodes HTTP."
 type: tp
 domaine: reseaux
-chapitre: "06 — Protocoles"
+chapitre: "06 — Protocoles (TCP/UDP, DNS, HTTP)"
 categories: [tp, reseaux]
 mots-cles: [HTTP, HTTPS, URL, HTML, code d’état, GET, POST]
 objectifs:

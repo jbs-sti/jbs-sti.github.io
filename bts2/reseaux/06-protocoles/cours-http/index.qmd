@@ -3,7 +3,7 @@ title: "La requête HTTP"
 description: "Une présentation animée : la requête, la réponse, GET et POST, HTTPS et les codes de statut."
 type: cours
 domaine: reseaux
-chapitre: "06 — Protocoles"
+chapitre: "06 — Protocoles (TCP/UDP, DNS, HTTP)"
 categories: [cours, reseaux]
 mots-cles: [HTTP, HTTPS, requête, réponse, GET, POST, en-têtes, cookie, code de statut]
 objectifs:

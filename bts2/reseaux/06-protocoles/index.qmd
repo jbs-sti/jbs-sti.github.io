@@ -1,5 +1,6 @@
 ---
-title: "06 — Protocoles"
+title: "06 — Protocoles (TCP/UDP, DNS, HTTP)"
+order: 6
 description: "Ressources du chapitre : modèles OSI et TCP/IP, HTTP, DNS, TCP et UDP."
 format:
   html: default

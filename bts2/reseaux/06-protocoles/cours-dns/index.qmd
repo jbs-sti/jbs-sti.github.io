@@ -3,7 +3,7 @@ title: "La résolution DNS"
 description: "Une présentation animée : de la saisie d’un nom à son adresse IP, entre caches, résolveur, racine, TLD et serveur faisant autorité."
 type: cours
 domaine: reseaux
-chapitre: "06 — Protocoles"
+chapitre: "06 — Protocoles (TCP/UDP, DNS, HTTP)"
 categories: [cours, reseaux]
 mots-cles: [DNS, résolveur, serveur racine, TLD, autorité, cache, TTL, récursif, itératif]
 objectifs:

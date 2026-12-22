@@ -3,7 +3,7 @@ title: "TCP et UDP"
 description: "Une présentation animée de la couche transport : ports, connexion TCP, retransmission, UDP et choix du protocole."
 type: cours
 domaine: reseaux
-chapitre: "06 — Protocoles"
+chapitre: "06 — Protocoles (TCP/UDP, DNS, HTTP)"
 categories: [cours, reseaux]
 mots-cles: [TCP, UDP, port, socket, poignée de main, accusé de réception, retransmission, datagramme, segment]
 objectifs:
