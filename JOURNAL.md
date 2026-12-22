@@ -53,6 +53,18 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- BTS CIEL 2, chapitre 09 NAT/PAT (demande du 2026-12-22 : « On passe au
+  NAT/PAT », puis « Le cours d'abord ») : refonte aux règles actuelles, une
+  ressource à la fois. (1) `cours-nat-pat-anime`, animation de 36 écrans et
+  page courte : branche `cours/bts2-nat-pat-anime`, PR ouverte, brouillon.
+  **À faire** ensuite : (2) TP « NAT et PAT » au modèle Lumitech, 4 pages,
+  indépendant, avec un vrai routeur FAI (échec sans NAT, statique, pool de
+  2 adresses pour 3 PC, PAT) ; (3) fiche et exercices alignés sur le cours
+  animé (la fiche cite l'ancien cours, le cours ACL en brouillon et un pool
+  de 3 adresses, le cours animé un pool de 2).
+  **À trancher** : sort des anciens brouillons `cours-nat-pat` et
+  `tp-nat-pat`, conservés.
+
 - BTS CIEL 1 et 2, TP « Analyse de trames » (demande du 2026-12-17) : lien
   HTTP remplacé par `http://testasp.vulnweb.com/Login.asp` dans les deux TP
   (BTS2 : PR #170, fusionnée ; BTS1 : branche `cours/bts1-trames-lien-http`).
@@ -526,6 +538,25 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-22 — BTS2 : cours animé NAT/PAT (brouillon)
+
+Demandes de l'enseignant : « On passe au NAT/PAT », puis « Le cours d'abord »
+sur le plan proposé. Branche `cours/bts2-nat-pat-anime`.
+
+- `09-nat-pat/cours-nat-pat-anime/` (order 11, `draft: true`) : animation et
+  page écrites par Claude Code avec le skill `animation-cours` (sans Codex,
+  comme les autres cours animés). Sept parties : problème, traduire,
+  vocabulaire, statique, dynamique, PAT, vérifier. Adresses et deux schémas
+  repris de l'ancien `cours-nat-pat`, qui n'est pas modifié.
+- Contrôles : 36 écrans joués dans Chromium (pause, retour, saut d'étape,
+  débordements, aucune requête externe) ; syntaxe des commandes NAT présente
+  dans l'aide de Packet Tracer 9.0.1 (2911) ; `verifier_sources.py` sans
+  erreur sur cette ressource ; rendu HTML local. PDF vu en local dans un
+  aperçu XeLaTeX (`rsvg-convert` absent, erreur de police LuaLaTeX) : la CI
+  fait foi.
+- **Incertain** : commandes non essayées dans Packet Tracer ; port 1024 donné
+  comme exemple ; durée d'une heure estimée.
 
 ## 2026-12-22 — BTS2 : publication du TP ACL Lumitech (draft: false)
 
