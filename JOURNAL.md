@@ -123,14 +123,13 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   `fiche-adressage-ip` reste en brouillon, telle quelle (demande de
   l'enseignant).
 
-- BTS CIEL 1, réseaux (demande du 2026-12-02, branche
-  `infra/bts1-reorganisation`, PR ouverte) : HTTP passe en chapitre 05, TCP
-  et UDP en 06, DHCP en 07 ; pages BTS1 avec listes « Cours » et « Travaux
-  pratiques » séparées ; TP HTTP autonome (sans DHCP). Les PR #105 à #109
-  utilisent les anciens numéros et ne sont pas touchées (le FTP, #105, n'est
-  pas sur le site). `cours-http-anime` ajouté dans `05-http`
-  (branche `cours/bts1-http-anime`, PR ouverte, brouillon) : copie du cours
-  animé HTTP de BTS2, à corriger aux deux endroits si besoin.
+- BTS CIEL 1, réseaux (demande du 2026-12-02) : PR #138 (HTTP en 05, TCP et
+  UDP en 06, DHCP en 07) et #139 (`cours-http-anime`) fusionnées. Mise en
+  ligne de `cours-http-anime` : branche `cours/bts1-http-anime-publier-2`,
+  PR ouverte, qui remplace la #140 (en conflit). Ce cours copie le cours
+  animé HTTP de BTS2 : corriger aux deux endroits si besoin.
+  **À trancher** : les PR #105 à #109, en conflit, utilisent les anciens
+  numéros (le FTP, #105, n'est pas sur le site).
 
 - SNT « 02 — Le Web » : quatre animations (`cours-anime-*`), fusionnées et
   publiées le 2026-12-01 (PR #134 et #135).
@@ -523,6 +522,18 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-22 — BTS1 : publication du cours animé HTTP (draft: false)
+
+Demande de l'enseignant : « Oui, refais-la », à propos de la PR #140
+(publication demandée le 2026-12-02), en conflit avec `main`. Branche
+`cours/bts1-http-anime-publier-2`, créée depuis `main` à jour.
+
+- `bts1/reseaux/05-http/cours-http-anime` : `draft: false` ; aucune autre
+  ressource modifiée. Sa PR de contenu (#139) est fusionnée.
+- Contrôles : `verifier_sources.py` sans erreur sur cette ressource ; rendu
+  HTML local ; PDF non construit en local (`rsvg-convert` absent), la CI
+  fait foi.
 
 ## 2026-12-21 — BTS2 réseaux : chapitres réorganisés en 13
 
