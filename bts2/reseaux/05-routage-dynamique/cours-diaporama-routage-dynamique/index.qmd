@@ -3,7 +3,7 @@ title: "Cours — Comprendre le routage dynamique : du routage statique à RIP e
 description: "Diaporama : comment un routeur trouve son chemin, du routage statique aux protocoles RIP et OSPF."
 type: cours
 domaine: reseaux
-chapitre: "05 — Routage dynamique"
+chapitre: "05 — Routage dynamique (OSPF)"
 categories: [cours, reseaux]
 mots-cles: [routage statique, routage dynamique, RIP, OSPF]
 objectifs:

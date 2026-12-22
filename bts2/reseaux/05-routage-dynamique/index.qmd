@@ -1,5 +1,6 @@
 ---
-title: "05 — Routage dynamique"
+title: "05 — Routage dynamique (OSPF)"
+order: 5
 description: "Ressources du chapitre : routage dynamique, RIP en survol et OSPF en une seule zone."
 format:
   html: default

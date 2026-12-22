@@ -1,5 +1,6 @@
 ---
 title: "01 — VLAN"
+order: 1
 description: "Ressources du chapitre : VLAN, ports d’accès et trunk 802.1Q."
 format:
   html: default

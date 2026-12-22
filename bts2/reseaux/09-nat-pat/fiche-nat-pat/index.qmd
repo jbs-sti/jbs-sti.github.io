@@ -3,7 +3,7 @@ title: "Le NAT et le PAT : la méthode pas à pas"
 description: "Choisir le bon mode de traduction, configurer un NAT statique, une redirection de port, un NAT dynamique ou un PAT sur un routeur Cisco en quatre étapes, puis vérifier et dépanner avec une check-list."
 type: fiche
 domaine: reseaux
-chapitre: "09 — Traduction d'adresses (NAT et PAT)"
+chapitre: "09 — NAT/PAT"
 categories: [fiche, reseaux]
 mots-cles: [NAT, PAT, NAT overload, NAT statique, NAT dynamique, redirection de port, pool NAT, inside local, inside global, RFC 1918, masque générique, table NAT, Packet Tracer]
 objectifs:

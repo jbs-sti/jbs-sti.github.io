@@ -3,7 +3,7 @@ title: "Cours — La traduction d'adresses : NAT et PAT"
 description: "Comprendre pourquoi un routeur traduit les adresses IPv4 privées en adresses publiques, configurer un NAT statique, un NAT dynamique et un PAT sur un routeur Cisco, puis vérifier et dépanner la traduction sous Packet Tracer."
 type: cours
 domaine: reseaux
-chapitre: "09 — Traduction d'adresses (NAT et PAT)"
+chapitre: "09 — NAT/PAT"
 categories: [cours, reseaux]
 mots-cles: [NAT, PAT, NAT overload, NAPT, traduction d'adresses, adresse privée, adresse publique, RFC 1918, NAT statique, NAT dynamique, pool NAT, redirection de port, inside local, inside global, table NAT, IPv6, Packet Tracer]
 objectifs:

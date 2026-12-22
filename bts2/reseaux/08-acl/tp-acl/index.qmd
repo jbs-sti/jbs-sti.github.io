@@ -3,7 +3,7 @@ title: "TP 6 — Filtrer le trafic du fil rouge avec des ACL"
 description: "Appliquer une politique de sécurité au réseau fil rouge dans Packet Tracer : SSH réservé à l'administration, ACL standard et étendue, modification par numéros de séquence et diagnostic d'une ACL qui coupe OSPF."
 type: tp
 domaine: reseaux
-chapitre: "08 — Listes de contrôle d'accès (ACL)"
+chapitre: "08 — ACL"
 categories: [tp, reseaux]
 mots-cles: [ACL, ACL standard, ACL étendue, ACL nommée, numéro de séquence, access-group, access-class, SSH, Telnet, refus implicite, filtrage sans état, DHCP, OSPF, matrice de recette, Packet Tracer]
 objectifs:

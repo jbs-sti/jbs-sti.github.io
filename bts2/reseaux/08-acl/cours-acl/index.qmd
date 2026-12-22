@@ -3,7 +3,7 @@ title: "Cours — Les listes de contrôle d'accès (ACL)"
 description: "Filtrer le trafic IPv4 avec des ACL standard et étendues sur un routeur Cisco, les placer au bon endroit, protéger l'accès SSH et diagnostiquer les erreurs classiques sous Packet Tracer."
 type: cours
 domaine: reseaux
-chapitre: "08 — Listes de contrôle d'accès (ACL)"
+chapitre: "08 — ACL"
 categories: [cours, reseaux]
 mots-cles: [ACL, liste de contrôle d'accès, filtrage de paquets, filtrage sans état, refus implicite, masque générique, ACL standard, ACL étendue, ACL nommée, numéro de séquence, access-group, access-class, SSH, Telnet, Packet Tracer]
 objectifs:

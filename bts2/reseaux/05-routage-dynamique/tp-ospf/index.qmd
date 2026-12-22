@@ -3,7 +3,7 @@ title: "TP 5 — Router le fil rouge avec OSPF"
 description: "Remplacer le routage statique du réseau fil rouge par OSPF en zone 0 dans Packet Tracer, puis observer la convergence et l'effet du coût."
 type: tp
 domaine: reseaux
-chapitre: "05 — Routage dynamique"
+chapitre: "05 — Routage dynamique (OSPF)"
 categories: [tp, reseaux]
 mots-cles: [OSPF, routage dynamique, zone 0, router-id, masque générique, interface passive, route par défaut, convergence, coût OSPF, DR, BDR, Packet Tracer]
 objectifs:

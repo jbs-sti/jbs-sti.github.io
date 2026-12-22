@@ -1,5 +1,6 @@
 ---
 title: "03 — Routage inter-VLAN"
+order: 3
 description: "Ressources du chapitre : faire communiquer des VLAN avec un routeur et des sous-interfaces."
 format:
   html: default

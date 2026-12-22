@@ -3,7 +3,7 @@ title: "NAT et PAT : exercices"
 description: "Huit exercices progressifs sur la traduction d'adresses : classer des adresses, lire une table NAT, choisir un mode, écrire l'ACL, compléter puis dépanner une configuration Cisco."
 type: exercices
 domaine: reseaux
-chapitre: "09 — Traduction d'adresses (NAT et PAT)"
+chapitre: "09 — NAT/PAT"
 categories: [exercices, reseaux]
 mots-cles: [NAT, PAT, NAT overload, adresse privée, adresse publique, RFC 1918, inside local, inside global, outside local, outside global, table NAT, NAT statique, NAT dynamique, pool NAT, redirection de port, masque générique, ACL, dépannage, Packet Tracer]
 objectifs:

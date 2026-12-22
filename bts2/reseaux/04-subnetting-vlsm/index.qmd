@@ -1,5 +1,6 @@
 ---
 title: "04 — Subnetting et VLSM"
+order: 4
 description: "Ressources du chapitre : binaire, masque, taille de bloc, découpage en sous-réseaux et VLSM."
 format:
   html: default

@@ -491,8 +491,9 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   renommés, anciennes adresses en `aliases:`) : 01 VLAN, 02 routage statique,
   03 routage inter-VLAN, 04 subnetting et VLSM, 05 routage dynamique (OSPF
   monozone), 06 protocoles, 07 redondance, 08 ACL, 09 NAT/PAT, 10 pare-feu et
-  DMZ, 11 VPN, 12 supervision, 13 IPv6. Un chapitre sans ressource n'a pas de
-  dossier (02 existe, en `draft: true`, pour le TP 3 Lumitech). Plateforme :
+  DMZ, 11 VPN, 12 supervision, 13 IPv6. Les 13 chapitres
+  sont toujours visibles dans le menu ; sans ressource en ligne, la page dit
+  « À venir » (décision du 2026-12-22). Plateforme :
   Packet Tracer.
 - Modèle des TP (décision de l'enseignant, 2026-12-21) : tous les TP du site
   reprennent le fond et la forme de ses TP 3 « Routage statique » et TP 4
@@ -521,6 +522,24 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-22 — BTS2 réseaux : les 13 chapitres visibles
+
+Demande de l'enseignant : le menu ne montrait que 5 chapitres (« tu n'as pas
+organisé la partie réseaux de BTS ciel 2 comme je le veux »), puis accord
+(« Oui, les 13 »). Branche `infra/bts2-reseaux-13-chapitres`.
+
+- Chapitres 07 et 10 à 13 créés ; 02, 08 et 09 ne sont plus en brouillon.
+  Ces huit pages disent « À venir » ; à la première ressource publiée, les
+  remplacer par des listes (modèle : `04-subnetting-vlsm/index.qmd`).
+- Titres de l'enseignant : « Routage dynamique (OSPF) », « Protocoles
+  (TCP/UDP, DNS, HTTP) », « ACL », « NAT/PAT » ; `chapitre:` aligné dans les
+  ressources. `order:` ajouté aux index : sans lui, Quarto place les
+  chapitres sans ressource avant les autres. Adresses inchangées.
+- Les ressources ACL et NAT/PAT restent en brouillon.
+- Contrôles : rendu HTML, menu et accueil dans l'ordre, 184 liens
+  « Précédent / Suivant » sans page vide ; `verifier_sources.py` sans erreur
+  sur BTS2 ; PDF non construits en local, la CI fait foi.
 
 ## 2026-12-22 — Navigation : « Précédent / Suivant » sans les brouillons
 

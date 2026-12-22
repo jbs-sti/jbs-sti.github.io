@@ -1,38 +1,14 @@
 ---
-title: "08 — Listes de contrôle d'accès (ACL)"
-# Brouillon tant que le chapitre n'a aucune ressource publiée (sinon page vide).
-# À passer à false en publiant sa première ressource.
-draft: true
-description: "Ressources du chapitre : filtrage du trafic avec les ACL standard et étendues sur routeur Cisco."
+title: "08 — ACL"
+order: 8
+description: "Filtrer le trafic avec les listes de contrôle d’accès (ACL) sur un routeur Cisco."
 format:
   html: default
-# Une liste par type de ressource, dans l'ordre : cours, fiches, exercices, TP.
-listing:
-  - id: cours
-    contents: "*/index.qmd"
-    include:
-      type: cours
-    type: grid
-    sort: "order"
-    fields: [title, description]
-  - id: tp
-    contents: "*/index.qmd"
-    include:
-      type: tp
-    type: grid
-    sort: "order"
-    fields: [title, description]
+# Aucune ressource publiée. À la première : remplacer « À venir » par des
+# listes (`listing:`), sur le modèle de `04-subnetting-vlsm/index.qmd`.
 # Ancienne adresse, avant la réorganisation des chapitres (2026-12-21).
 aliases:
   - /bts2/reseaux/04-acl/index.html
 ---
 
-## Cours
-
-::: {#cours}
-:::
-
-## Travaux pratiques
-
-::: {#tp}
-:::
+**À venir** : les ressources de ce chapitre ne sont pas encore en ligne.

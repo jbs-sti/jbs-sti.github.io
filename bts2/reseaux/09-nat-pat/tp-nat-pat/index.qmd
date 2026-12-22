@@ -3,7 +3,7 @@ title: "TP 7 — Relier le fil rouge à Internet avec le NAT et le PAT"
 description: "Raccorder le réseau fil rouge à un fournisseur d'accès simulé dans Packet Tracer, puis configurer sur FW un NAT statique, un NAT dynamique, un PAT et une redirection de port, avec vérification et dépannage."
 type: tp
 domaine: reseaux
-chapitre: "09 — Traduction d'adresses (NAT et PAT)"
+chapitre: "09 — NAT/PAT"
 categories: [tp, reseaux]
 mots-cles: [NAT, PAT, NAT overload, NAT statique, NAT dynamique, pool NAT, redirection de port, inside, outside, table NAT, show ip nat translations, show ip nat statistics, route par défaut, OSPF, ACL, Packet Tracer]
 objectifs:
