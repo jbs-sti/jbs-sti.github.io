@@ -499,8 +499,12 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   reprennent le fond et la forme de ses TP 3 « Routage statique » et TP 4
   « Routage inter-VLAN » Lumitech (mission, 4 pages 01 à 04 en étapes A/B/C,
   modèle → bloc à trous → autonomie, tests OK/KO, échec provoqué, Q1 à Q3,
-  présentation au professeur). Source LaTeX du TP 3 fournie (TikZ en
-  coordonnées absolues, XeLaTeX) ; celle du TP 4 reste à fournir.
+  présentation au professeur). Précisions du 2026-12-22 : les nouveaux
+  TP sont des **PDF LaTeX** (TikZ en coordonnées absolues, XeLaTeX) qui
+  ressemblent au TP 4, contenu et style ; ils sont **indépendants les uns des
+  autres** (fichier Packet Tracer vierge, configuration de départ fournie).
+  Sur le site : page courte + PDF et `.tex` dans `fichiers/`. Modèle :
+  `08-acl/tp-acl-lumitech/`.
 - Référentiel BTS CIEL (arrêté du 25 janvier 2023) consulté le 2026-10-24 sur
   le PDF Eduscol (referentiels-professionnels.eduscol.education.fr) : ACL et
   pare-feu en C06 (p. 38) et C09 (p. 40), niveau 3 ; NAT/PAT et VPN en C09.
@@ -509,7 +513,7 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   (2911 : `2900_universal_base_15.1.html`). Les sous-interfaces,
   `encapsulation dot1q <1-1005> [native]` et `passive-interface` sur une
   sous-interface sont documentés dans l'aide générale `CLI_routerIOS15.htm`.
-- Les TP BTS2 durent 4 h, suivent le réseau fil rouge du TP 4 et demandent un
+- Les **anciens** TP BTS2 durent 4 h, suivent le réseau fil rouge du TP 4 et demandent un
   compte rendu (questions et captures) ; aucun corrigé n'est publié.
 - Pare-feu des TP : ASA 5506-X dans Packet Tracer.
 - Les séries d'exercices gardent un corrigé (décision de l'enseignant,
@@ -522,6 +526,21 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-22 — BTS2 : TP ACL au modèle Lumitech (brouillon)
+
+Demandes de l'enseignant : « TP ACL », « les tps sont indépendants les uns des
+autres », puis « Oui, ajoute-le ». Branche `cours/bts2-tp-acl-lumitech`.
+
+- `08-acl/tp-acl-lumitech/` (order 20, `draft: true`) : page courte, sujet de
+  4 pages en PDF et sa source `.tex`, écrits par Claude Code (le sous-agent
+  `redacteur` n'existe plus). Trois règles : ACL standard, ACL étendue à
+  trous, ACL étendue en autonomie ; refus implicite découvert par un test.
+- Résultats attendus vérifiés par une simulation de la logique des ACL, pas
+  dans Packet Tracer : à essayer par l'enseignant avant publication.
+- **À trancher** : sort de l'ancien brouillon `tp-acl` (fil rouge, 4 h, SSH),
+  conservé ; durée (2 h, estimée) ; numéro « TP 6 ». À la publication,
+  remplacer « À venir » dans `08-acl/index.qmd`.
 
 ## 2026-12-22 — BTS2 réseaux : les 13 chapitres visibles
 

@@ -1,0 +1,272 @@
+% Compiler deux fois avec XeLaTeX. Dessins vectoriels intégrés, aucune image externe.
+% Polices : Nunito (Regular et Bold) et DejaVu Sans (flèches dans le texte).
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=0mm]{geometry}
+\usepackage{fontspec,tikz}
+\usetikzlibrary{arrows.meta}
+\IfFontExistsTF{Nunito}{\setmainfont{Nunito}}{\setmainfont{TeX Gyre Heros}}
+\setmonofont{Latin Modern Mono}
+\newfontfamily\symboles{DejaVu Sans}
+\pagestyle{empty}
+% ---------- À changer pour un autre TP ----------
+\newcommand{\tpnumero}{6}
+\newcommand{\tptheme}{LISTES DE CONTRÔLE D’ACCÈS}
+\newcommand{\tppages}{04}
+% ---------- Couleurs ----------
+\definecolor{ink}{HTML}{172838}
+\definecolor{mut}{HTML}{455969}
+\definecolor{sea}{HTML}{006660}
+\definecolor{sky}{HTML}{255190}
+\definecolor{rust}{HTML}{924012}
+\definecolor{wash}{HTML}{F1F4F6}
+\definecolor{line}{HTML}{B2BFC5}
+\definecolor{mint}{HTML}{E6F3EF}
+\definecolor{ice}{HTML}{EAF0FA}
+\definecolor{sand}{HTML}{FCF0E2}
+\definecolor{bleuPT}{HTML}{157EA9}
+\definecolor{marinePT}{HTML}{083D60}
+\definecolor{azurPT}{HTML}{56B6D7}
+% ---------- Textes et blocs (coordonnées en mm depuis le coin haut gauche) ----------
+\newcommand{\sz}[1]{\fontsize{#1}{\fpeval{#1*1.28}}\selectfont}
+\newcommand{\fl}[1]{{\symboles #1}}
+\tikzset{every node/.style={inner sep=0pt,outer sep=0pt,text=ink},
+  wire/.style={line width=1.1pt,rounded corners=1.2mm},
+  trame/.style={line width=.8pt,-{Stealth[length=2mm]}},
+  retour/.style={trame,dashed}}
+\newcommand{\atx}[3]{\node[anchor=west] at (#1,#2){#3};}
+\newcommand{\midtxt}[3]{\node at (#1,#2){#3};}
+% \para{x}{y}{largeur}{texte}
+\newcommand{\para}[4]{\node[anchor=north west,text width=#3mm,align=left] at (#1,#2){\sz{10.5}#4};}
+\newcommand{\txt}[2]{\para{10}{#1}{190}{#2}}
+\newcommand{\head}[3]{\atx{10}{#1}{\sz{12.5}\bfseries\color{sea}#2\quad\color{ink}#3}}
+% \bloc{x1}{y1}{x2}{y2}{couleur}
+\newcommand{\bloc}[5]{\fill[#5,rounded corners=1.8mm] (#1,#2) rectangle (#3,#4);}
+\newcommand{\cmd}[3]{\node[anchor=north west,align=left,font=\ttfamily\sz{10.5}] at (#1,#2){#3};}
+\newcommand{\blank}[1]{\rule{#1mm}{.4pt}}
+\newcommand{\barline}[1]{\draw[line,line width=.45pt] (10,#1)--(200,#1);}
+% Question suivie de deux lignes de réponse : \qline{y}{numéro}{question}{y ligne 1}
+\newcommand{\qline}[4]{\txt{#1}{\bfseries\color{sea}Q#2\quad\color{ink}#3}\barline{#4}\barline{#4+6}}
+% Ligne de test : \rowtest{y}{trajet}{adresse}
+\newcommand{\rowtest}[3]{\rowlibre{#1}{#2}{\ttfamily ping #3}}
+\newcommand{\rowlibre}[3]{\atx{13}{#1}{\sz{10.5}\bfseries #2}\atx{60}{#1}{\sz{10.5}#3}
+\foreach \x/\lab in {165.07/OK,177/KO}{
+\draw[mut] (\x,#1-1.8) rectangle ++(2.8,2.8);
+\atx{\x+3.45}{#1+.6}{\sz{10}\lab}}
+\barline{#1+4.5}}
+% Ligne de commande : \clirow{rang}{invite}{commande}{effet}
+\newcommand{\clirow}[4]{
+\ifodd#1\fill[wash] (10,62+#1*5.7) rectangle ++(190,5.7);\fi
+\node[anchor=east] at (54,64.85+#1*5.7){\ttfamily\sz{9.1}\color{mut}#2};
+\atx{57}{64.85+#1*5.7}{\ttfamily\sz{10}#3}
+\atx{145}{64.85+#1*5.7}{\sz{9.1}#4}}
+\newcommand{\pageopen}[3]{\noindent\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+\atx{10}{8.55}{\sz{9}\bfseries\color{sea}BTS CIEL\quad /\quad TP \tpnumero\quad /\quad \tptheme}
+\node[anchor=east] at (200,9){\sz{9}\color{mut}LUMITECH · PACKET TRACER};
+\barline{13}
+\fill[ink,rounded corners=1.5mm] (10,16) rectangle (22,28);
+\midtxt{16}{22}{\bfseries\sz{14}\color{white}#1}
+\atx{26}{22}{\bfseries\sz{17}#2}
+\barline{283}\atx{10}{288}{\sz{8.8}\color{mut}#3}
+\node[anchor=east] at (200,288){\sz{10}\bfseries #1\quad /\quad \tppages};}
+\newcommand{\pageend}{\end{scope}\end{tikzpicture}\null\newpage}
+% ---------- Symboles réseau vectoriels, vus en perspective ----------
+\newcommand{\router}[3]{\begin{scope}[shift={(#1,#2)}]
+\fill[ink!12] (1,5) ellipse (14 and 4);
+\draw[marinePT,fill=marinePT] (-14,-3)--(-14,4) .. controls (-14,9.3) and (14,9.3) .. (14,4)--(14,-3)--cycle;
+\draw[marinePT,top color=azurPT,bottom color=bleuPT] (0,-3) ellipse (14 and 5);
+\foreach \s in {-1,1}{
+\draw[white,line width=1.1pt,-{Stealth[length=2.3mm]}] (\s*1.6,-3.55)--(\s*9,-5.7);
+\draw[white,line width=1.1pt,-{Stealth[length=2.3mm]}] (\s*9,-.3)--(\s*1.6,-2.45);}
+\midtxt{0}{4.6}{\bfseries\sz{10}\color{white}#3}
+\end{scope}}
+\newcommand{\switch}[3]{\begin{scope}[shift={(#1,#2)}]
+\fill[ink!12] (-37,5) rectangle (38,8);
+\draw[marinePT,fill=marinePT] (37,0)--(43,-7)--(43,-1)--(37,6)--cycle;
+\draw[marinePT,top color=azurPT,bottom color=bleuPT] (-37,0)--(-31,-7)--(43,-7)--(37,0)--cycle;
+\draw[marinePT,fill=marinePT] (-37,0) rectangle (37,6);
+\atx{-34}{3}{\sz{9}\bfseries\color{white}#3}
+\foreach \i in {0,...,11}{\foreach \j in {0,1}{
+\fill[white!78!azurPT] (-13+\i*3.1,.85+\j*2.35) rectangle ++(2.2,1.9);
+\fill[ink] (-12.7+\i*3.1,1.15+\j*2.35) rectangle ++(1.6,1.3);}}
+\foreach \i in {0,1}{\draw[white] (27+\i*3,1.5) rectangle ++(2.6,2.6);}
+\end{scope}}
+% \pc{x}{y}{numéro}{couleur}{légende}
+\newcommand{\pc}[5]{\begin{scope}[shift={(#1,#2)},draw=ink]
+\fill[ink!13] (0,5) ellipse (10 and 1.2);
+% Tour
+\draw[fill=wash] (4,-5) rectangle (8,4);
+\draw[fill=mut!55] (8,-5)--(9.5,-6.5)--(9.5,2.5)--(8,4)--cycle;
+\draw[fill=white] (4,-5)--(5.5,-6.5)--(9.5,-6.5)--(8,-5)--cycle;
+\fill[mut] (5,-3.5) rectangle ++(2,.7);
+\fill[sea] (6,2) circle (.5);
+% Écran, socle et clavier
+\draw[fill=mut!65] (-3,1) rectangle (0,4);
+\draw[fill=wash] (-8,4) rectangle (3,5);
+\draw[fill=white,rounded corners=.5mm] (-9,-6) rectangle (3,2);
+\draw[fill=#4!80!ink,rounded corners=.3mm] (-8,-5) rectangle (2,1);
+\midtxt{-3}{-2}{\sz{8.5}\bfseries\color{white}PC#3}
+\draw[fill=wash] (-8,5.5)--(2,5.5)--(.5,7)--(-9.5,7)--cycle;
+\midtxt{0}{11.5}{\sz{9}\bfseries #5}
+\end{scope}}
+% Configuration fournie, en petits caractères : \code{x}{y}{lignes}
+\newcommand{\code}[3]{\node[anchor=north west,align=left,font=\ttfamily\fontsize{9.3}{11.3}\selectfont] at (#1,#2){#3};}
+% \srv{x}{y}{légende} : serveur tour
+\newcommand{\srv}[3]{\begin{scope}[shift={(#1,#2)},draw=ink]
+\fill[ink!13] (0,6.7) ellipse (8 and 1);
+\draw[fill=wash] (-5,-5) rectangle (3,6.5);
+\draw[fill=mut!55] (3,-5)--(5,-6.5)--(5,5)--(3,6.5)--cycle;
+\draw[fill=white] (-5,-5)--(-3,-6.5)--(5,-6.5)--(3,-5)--cycle;
+\draw[fill=sea!80!ink,rounded corners=.3mm] (-4.4,-4.2) rectangle (2.4,-.4);
+\midtxt{-1}{-2.3}{\sz{7.5}\bfseries\color{white}SRV}
+\foreach \y in {.8,2.2,3.6}{\fill[mut] (-4,\y) rectangle ++(6,.7);}
+\fill[sea] (1.5,5.4) circle (.5);
+\midtxt{0}{11.5}{\sz{9}\bfseries #3}
+\end{scope}}
+% \refus{x}{y} : croix de blocage
+\newcommand{\refus}[2]{\begin{scope}[shift={(#1,#2)}]
+\fill[white] (0,0) circle (3);\draw[rust,line width=1.2pt] (0,0) circle (3);
+\draw[rust,line width=1.6pt] (-1.5,-1.5)--(1.5,1.5) (-1.5,1.5)--(1.5,-1.5);\end{scope}}
+% \champ{x}{y}{largeur}{fond}{nom}{valeur} : un morceau de commande expliqué
+\newcommand{\champ}[6]{\fill[#4,rounded corners=1mm] (#1,#2) rectangle ++(#3,17);
+\midtxt{#1+#3/2}{#2+5}{\sz{9.5}\bfseries #5}\midtxt{#1+#3/2}{#2+12}{\sz{10.5}\ttfamily #6}}
+\hyphenpenalty=10000
+\begin{document}
+% ==================== PAGE 1 ====================
+\pageopen{01}{Construire le réseau à protéger}{Travail individuel · Fichier vierge · Enregistrez sous TP6\_ACL\_NOM.pkt.}
+\atx{10}{36}{Nom et prénom\quad\blank{86}\qquad Classe\quad\blank{30}}
+\bloc{10}{42}{200}{60}{mint}
+\atx{14}{47}{\sz{9}\bfseries\color{sea}MISSION}
+\para{14}{50}{182}{Les trois services de Lumitech communiquent sans aucune limite. La direction impose trois règles : filtrez le trafic sur R1 avec des \textbf{listes de contrôle d’accès} (ACL).}
+\head{68}{A}{Construire la topologie}
+\txt{73}{Placez un routeur \textbf{2911}, un switch \textbf{2960-24TT}, quatre \textbf{PC-PT} et un \textbf{Server-PT}. Reliez-les avec des câbles cuivre droits (port Fa0 des PC et de SRV). Renommez-les comme sur le schéma.}
+\draw[wire,mut] (105,95)--(105,116);
+\router{105}{93}{R1}
+\atx{108}{104.5}{\sz{9}R1 : Gi0/0}
+\node[anchor=east] at (102,104.5){\sz{9}SW1 : Gi0/1};
+\foreach \x/\w/\v/\nom/\bg/\fg in {10/64/10/ADMINISTRATION/mint/sea,78/64/20/ATELIER/ice/sky,146/54/30/BUREAU D’ÉTUDES/sand/rust}{
+\bloc{\x}{137}{\x+\w}{170}{\bg}
+\midtxt{\x+\w/2}{166}{\sz{9}\bfseries\color{\fg}VLAN \v\quad \nom}}
+\foreach \px/\s/\port/\fg in {27/76/1/sea,57/86/2/sea,95/100/3/sky,125/110/4/sky,173/130/5/rust}{
+\draw[wire,\fg] (\s,120)--(\s,125)--(\px,134)--(\px,149);
+\node[fill=white,inner sep=.65mm,rounded corners=.5mm] at (\px,138){\sz{8.5}Fa0/\port};}
+\foreach \px/\id/\ip/\fg in {27/1/10.11/sea,95/2/20.11/sky,125/3/20.12/sky,173/4/30.11/rust}{
+\pc{\px}{148.5}{\id}{\fg}{192.168.\ip}}
+\srv{57}{148.5}{192.168.10.20}
+\switch{105}{115}{SW1}
+\head{178}{B}{Saisir la configuration de départ}
+\bloc{10}{184}{107}{231}{wash}
+\atx{14}{188.5}{\sz{9}\bfseries\color{sea}SUR SW1\quad ·\quad deux colonnes, l’une après l’autre}
+\code{14}{192.5}{enable\\configure terminal\\hostname SW1\\vlan 10\\vlan 20\\vlan 30\\interface range fa0/1 - 2\\switchport mode access\\switchport access vlan 10}
+\code{61}{192.5}{interface range fa0/3 - 4\\switchport mode access\\switchport access vlan 20\\interface fa0/5\\switchport mode access\\switchport access vlan 30\\interface gi0/1\\switchport mode trunk\\end}
+\bloc{111}{184}{200}{254}{wash}
+\atx{115}{188.5}{\sz{9}\bfseries\color{sea}SUR R1\quad ·\quad répondez no au dialogue initial}
+\code{115}{192.5}{enable\\configure terminal\\hostname R1\\interface gi0/0\\no shutdown\\interface gi0/0.10\\encapsulation dot1Q 10\\ip address 192.168.10.1 255.255.255.0\\interface gi0/0.20\\encapsulation dot1Q 20\\ip address 192.168.20.1 255.255.255.0\\interface gi0/0.30\\encapsulation dot1Q 30\\ip address 192.168.30.1 255.255.255.0\\end}
+\atx{10}{236}{\sz{10.5}\bfseries Adresser les quatre PC et SRV}
+\para{10}{239}{98}{\textbf{Desktop > IP Configuration} : adresses du schéma, masque 255.255.255.0. Passerelle : 192.168.10.1, 192.168.20.1 ou 192.168.30.1 selon le VLAN.}
+\head{260}{C}{Tester avant de filtrer}
+\atx{84}{260}{\sz{10}Test web : \textbf{Desktop > Web Browser} sur PC4.}
+\rowtest{268}{PC2 vers PC1}{192.168.10.11}
+\rowlibre{277.5}{PC4 vers SRV}{\ttfamily http://192.168.10.20}
+\pageend
+% ==================== PAGE 2 ====================
+\pageopen{02}{Règle 1 : bloquer l’atelier}{Une ACL ne filtre rien tant qu’elle n’est pas appliquée à une interface avec ip access-group.}
+\head{36}{A}{Écrire une ACL standard en suivant le modèle}
+\txt{42}{L’atelier ne doit plus joindre l’administration. Une \textbf{ACL standard} ne regarde que l’adresse source : on la place près de la destination, ici à la sortie de R1 vers le VLAN 10.}
+\bloc{10}{54}{200}{62}{mint}
+\foreach \x/\lab in {13/Le routeur affiche,57/Vous tapez,145/Effet de la commande}{\atx{\x}{58}{\sz{9.5}\bfseries\color{sea}\lab}}
+\clirow{0}{R1>}{enable}{Mode privilégié.}
+\clirow{1}{R1\#}{configure terminal}{Configuration globale.}
+\clirow{2}{R1(config)\#}{access-list 20 deny 192.168.20.0 0.0.0.255}{Refuser la source VLAN 20.}
+\clirow{3}{R1(config)\#}{interface gi0/0.10}{Choisir la passerelle VLAN 10.}
+\clirow{4}{R1(config-subif)\#}{ip access-group 20 out}{Filtrer ce qui sort de R1.}
+\clirow{5}{R1(config-subif)\#}{end}{Mode privilégié.}
+\clirow{6}{R1\#}{show access-lists}{Afficher les ACL.}
+\champ{10}{107}{48}{wash}{Liste numéro 20}{access-list 20}
+\champ{60}{107}{34}{sand}{Action}{deny}
+\champ{96}{107}{51}{ice}{Réseau source}{192.168.20.0}
+\champ{149}{107}{51}{ice}{Masque générique}{0.0.0.255}
+\atx{10}{129}{\sz{10}Masque générique : \textbf{0} = cet octet doit être identique ; \textbf{255} = cet octet peut prendre toutes les valeurs.}
+\head{139}{B}{Tester la règle}
+\txt{145}{Effectuez les trois tests dans l’ordre. Notez le résultat réel, même s’il vous surprend.}
+\rowtest{157}{PC2 vers PC1}{192.168.10.11}
+\rowtest{168}{PC4 vers PC1}{192.168.10.11}
+\rowtest{179}{PC2 vers PC4}{192.168.30.11}
+\qline{188}{1}{La règle ne vise que l’atelier. Pourquoi PC4 ne joint-il plus PC1 ?}{203}
+\head{218}{C}{Compléter l’ACL, puis tester de nouveau}
+\bloc{10}{225}{104}{251}{ice}
+\cmd{14}{228}{configure terminal\\access-list 20 \blank{24} any\\end\\show access-lists}
+\para{112}{227}{86}{La nouvelle ligne s’ajoute \textbf{à la fin} de la liste. R1 lit la liste de haut en bas et s’arrête à la première ligne qui correspond au paquet.}
+\rowtest{260}{PC2 vers PC1}{192.168.10.11}
+\rowtest{271}{PC4 vers PC1}{192.168.10.11}
+\pageend
+% ==================== PAGE 3 ====================
+\pageopen{03}{Règle 2 : n’autoriser que le site web}{En entrée (in) ou en sortie (out) : le sens se lit toujours depuis le routeur.}
+\head{36}{A}{Lire une ligne d’ACL étendue (exemple, à ne pas saisir)}
+\txt{42}{Le bureau d’études ne doit accéder qu’au site web de SRV dans le VLAN 10. Une \textbf{ACL étendue} regarde aussi le protocole, la destination et le port : on la place près de la source, à l’entrée de R1.}
+\champ{10}{54}{24}{sand}{Action}{permit}
+\champ{36}{54}{24}{wash}{Protocole}{tcp}
+\champ{62}{54}{55}{ice}{Source}{192.168.20.0 0.0.0.255}
+\champ{119}{54}{53}{ice}{Destination}{host 192.168.30.11}
+\champ{174}{54}{26}{wash}{Port}{eq 443}
+\bloc{10}{76}{200}{121}{wash}
+\atx{14}{81}{\sz{9}\bfseries\color{sea}VUE LOGIQUE DE LA RÈGLE 2}
+\atx{66}{81}{\sz{9}\color{mut}SW1 n’est pas représenté.}
+\pc{29}{99}{4}{rust}{VLAN 30}
+\router{105}{98}{R1}
+\srv{183}{98}{VLAN 10}
+\draw[trame,sea] (41,95)--(89,95);
+\draw[trame,sea] (121,95)--(174,95);
+\midtxt{65}{91.5}{\sz{9}\bfseries\color{sea}Web : port 80}
+\midtxt{147}{91.5}{\sz{9}\bfseries\color{sea}Web : port 80}
+\draw[retour,rust] (41,103)--(81,103);
+\refus{85}{103}
+\midtxt{62}{107}{\sz{9}\bfseries\color{rust}Ping (ICMP)}
+\atx{74}{112}{\sz{9}ETUDES-IN, en entrée sur Gi0/0.30}
+\head{130}{B}{Compléter l’ACL étendue}
+\bloc{10}{136}{144}{183}{ice}
+\cmd{13}{138}{configure terminal\\ip access-list extended ETUDES-IN\\permit \blank{12} 192.168.30.0 0.0.0.255 host \blank{28} eq \blank{8}\\deny ip 192.168.30.0 0.0.0.255 \blank{30} 0.0.0.255\\permit ip any any\\exit\\interface gi0/0.\blank{10}\\ip access-group ETUDES-IN \blank{12}\\end}
+\atx{149}{140}{\sz{10.5}\bfseries Rôle des trois lignes}
+\para{149}{144}{51}{1. Autoriser le web (HTTP : TCP, port 80) vers SRV.\\2. Refuser tout le reste vers le VLAN 10.\\3. Autoriser les autres destinations.}
+\head{192}{C}{Tester la règle}
+\txt{198}{Une page déjà ouverte peut rester affichée : fermez Web Browser, puis rouvrez-le avant le test.}
+\rowlibre{210}{PC4 vers SRV}{\ttfamily http://192.168.10.20}
+\rowtest{221}{PC4 vers SRV}{192.168.10.20}
+\rowtest{232}{PC4 vers PC1}{192.168.10.11}
+\rowtest{243}{PC4 vers PC2}{192.168.20.11}
+\qline{252}{2}{Que se passerait-il si la ligne deny était placée avant la ligne permit tcp ?}{267}
+\pageend
+% ==================== PAGE 4 ====================
+\pageopen{04}{Règle 3 et suivi d’un paquet refusé}{Enregistrez le .pkt · Présentez show access-lists et vos tests, puis rappelez la règle que chaque ACL applique.}
+\head{36}{A}{Écrire une ACL étendue en autonomie}
+\txt{42}{Dans l’atelier, seul PC2 peut joindre le bureau d’études. Écrivez les trois lignes de l’ACL sur R1, puis appliquez cette liste au trafic qui entre depuis le VLAN 20.}
+\bloc{10}{54}{137}{107}{sand}
+\cmd{14}{56}{configure terminal\\ip access-list extended ATELIER-IN}
+\foreach \y in {70,77,84,100}{\draw[ink] (14,\y)--(133,\y);}
+\cmd{14}{85.5}{exit\\interface \blank{30}}
+\cmd{14}{101}{end}
+\atx{143}{58}{\sz{10.5}\bfseries Aide}
+\para{143}{62}{57}{\texttt{host 192.168.20.11} désigne PC2 seul.\\Commencez par le cas le plus précis.\\Le trafic vers les autres réseaux doit rester autorisé.}
+\rowtest{114}{PC2 vers PC4}{192.168.30.11}
+\rowtest{125}{PC3 vers PC4}{192.168.30.11}
+\rowtest{136}{PC3 vers PC2}{192.168.20.11}
+\head{150}{B}{Suivre le paquet refusé dans Packet Tracer}
+\txt{156}{En \textbf{Simulation}, filtrez ICMP. Depuis PC3, lancez \texttt{ping 192.168.30.11}. Avec Capture/Forward, suivez l’Echo Request. Cliquez sur l’enveloppe arrivée sur R1 et lisez l’explication du refus.}
+\bloc{10}{169}{200}{217}{wash}
+\router{105}{178}{R1}
+\switch{105}{200}{SW1}
+\pc{27}{198}{3}{sky}{VLAN 20}
+\begin{scope}[opacity=.35,text opacity=.35]\pc{183}{198}{4}{rust}{VLAN 30}\end{scope}
+\draw[trame,sky] (38,196)--(66,196);
+\draw[trame,sky] (99,193)--(99,186);
+\refus{88}{186}
+\atx{38}{183}{\sz{9}\bfseries\color{rust}Refus par ATELIER-IN}
+\atx{122}{183}{\sz{9}\color{mut}L’Echo Request n’atteint pas PC4.}
+\midtxt{105}{212.5}{\sz{9.3}Aller (trait plein) : PC3 \fl{→} SW1 \fl{→} R1, puis refus}
+\qline{221}{3}{Pourquoi les ACL de R1 ne peuvent-elles pas filtrer le ping de PC3 vers PC2 ?}{236}
+\head{251}{C}{Lire les compteurs}
+\txt{256}{Tapez \texttt{show access-lists}. Pour chaque ligne \textbf{deny}, relevez le nombre de paquets comptés (\texttt{match}).}
+\foreach \x/\nom/\bg in {10/ACL 20/ice,74/ETUDES-IN/sand,138/ATELIER-IN/ice}{
+\bloc{\x}{265}{\x+62}{278}{\bg}\atx{\x+4}{271.5}{\sz{10}\bfseries \nom\quad\blank{24}}}
+\pageend
+\end{document}
