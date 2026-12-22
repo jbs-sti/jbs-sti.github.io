@@ -1,0 +1,37 @@
+---
+title: "TP 7 — NAT et PAT (Lumitech)"
+description: "Relier un réseau privé à Internet dans Packet Tracer, publier un serveur avec un NAT statique, épuiser un pool en NAT dynamique, puis faire sortir tous les postes avec le PAT."
+type: tp
+domaine: reseaux
+chapitre: "09 — NAT/PAT"
+categories: [tp, reseaux]
+mots-cles: [NAT, PAT, NAT statique, NAT dynamique, pool, overload, inside local, inside global, table NAT, adresse privée, Packet Tracer]
+objectifs:
+  - "Expliquer, à partir d'un test qui échoue, pourquoi une adresse privée doit être traduite."
+  - "Publier un serveur interne avec un NAT statique."
+  - "Configurer un NAT dynamique et constater l'épuisement du pool."
+  - "Configurer un PAT et lire les ports dans la table NAT."
+  - "Suivre les adresses d'un paquet à l'aller et au retour en mode Simulation."
+prerequis:
+  - "Adressage IPv4 et masques"
+  - "Passerelle et route par défaut"
+  - "Masque générique"
+duree: "2 h"
+order: 20
+date-modified: 2026-12-22
+draft: true
+lang: fr
+resources:
+  - fichiers/
+---
+
+*Plateforme : Cisco Packet Tracer, routeurs 2911 et switch 2960-24TT.*
+
+Ce TP est indépendant des autres. Il part d'un fichier Packet Tracer vierge :
+la configuration de départ est donnée dans le sujet.
+
+## Document
+
+Le sujet du TP (4 pages) est à télécharger en PDF :
+
+**[Télécharger le sujet (PDF)](fichiers/tp-nat-pat-lumitech.pdf)**

@@ -57,9 +57,10 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   NAT/PAT », puis « Le cours d'abord ») : refonte aux règles actuelles, une
   ressource à la fois. (1) `cours-nat-pat-anime`, animation de 36 écrans et
   page courte : branche `cours/bts2-nat-pat-anime`, PR ouverte, brouillon.
-  **À faire** ensuite : (2) TP « NAT et PAT » au modèle Lumitech, 4 pages,
-  indépendant, avec un vrai routeur FAI (échec sans NAT, statique, pool de
-  2 adresses pour 3 PC, PAT) ; (3) fiche et exercices alignés sur le cours
+  (2) `tp-nat-pat-lumitech`, TP 7 au modèle Lumitech : branche
+  `cours/bts2-tp-nat-pat-lumitech`, empilée sur la précédente, PR ouverte,
+  brouillon. **À faire** : essayer le TP dans Packet Tracer avant
+  publication ; (3) fiche et exercices alignés sur le cours
   animé (la fiche cite l'ancien cours, le cours ACL en brouillon et un pool
   de 3 adresses, le cours animé un pool de 2).
   **À trancher** : sort des anciens brouillons `cours-nat-pat` et
@@ -538,6 +539,25 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-22 — BTS2 : TP NAT et PAT au modèle Lumitech (brouillon)
+
+Demande de l'enseignant : « Oui, le TP ». Branche
+`cours/bts2-tp-nat-pat-lumitech`, créée depuis `cours/bts2-nat-pat-anime`
+(PR #185 pas encore fusionnée) : fusionner la #185 d'abord.
+
+- `09-nat-pat/tp-nat-pat-lumitech/` (order 20, `draft: true`) : page courte,
+  sujet de 4 pages en PDF et sa source `.tex`, écrits par Claude Code (le
+  sous-agent `redacteur` n'existe plus), d'après le TP ACL Lumitech et la
+  progression du `TP2_NAT_eleve.pdf` de l'enseignant.
+- Réseau : R1 et FAI (2911), SW1, trois PC, SRV et WEB. Échec sans NAT, NAT
+  statique (modèle), pool de 2 adresses pour 3 PC (à trous), PAT (autonomie).
+- Contrôles : résultats attendus vérifiés par un petit modèle de routage et de
+  NAT ; syntaxe NAT dans l'aide de Packet Tracer 9.0.1 ; chaque page vue en
+  image ; `verifier_sources.py` sans erreur sur cette ressource ; rendu HTML.
+- **Incertain** : TP non essayé dans Packet Tracer, surtout le blocage de PC3
+  (page 3) et les lignes tcp de la table NAT (page 4). Durée de 2 h et numéro
+  « TP 7 » à confirmer. L'ancien `tp-nat-pat` (fil rouge, 4 h) est conservé.
 
 ## 2026-12-22 — BTS2 : cours animé NAT/PAT (brouillon)
 
