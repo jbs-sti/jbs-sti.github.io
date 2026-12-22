@@ -1,0 +1,33 @@
+---
+title: "TP 6 — Filtrer le trafic avec des ACL (Lumitech)"
+description: "Construire un réseau de trois VLAN dans Packet Tracer, puis filtrer le trafic sur le routeur avec une ACL standard et deux ACL étendues."
+type: tp
+domaine: reseaux
+chapitre: "08 — ACL"
+categories: [tp, reseaux]
+mots-cles: [ACL, ACL standard, ACL étendue, masque générique, refus implicite, access-group, VLAN, Packet Tracer]
+objectifs:
+  - "Écrire une ACL standard et l'appliquer dans le bon sens sur une sous-interface."
+  - "Expliquer le refus implicite et l'importance de l'ordre des lignes."
+  - "Écrire une ACL étendue qui n'autorise qu'un service vers un serveur."
+  - "Vérifier un filtrage par des tests, le mode Simulation et les compteurs."
+prerequis:
+  - "Adressage IPv4"
+  - "Notions de VLAN et de passerelle"
+duree: "2 h"
+order: 20
+date-modified: 2026-12-22
+draft: true
+lang: fr
+---
+
+*Plateforme : Cisco Packet Tracer, routeur 2911 et switch 2960-24TT.*
+
+Ce TP est indépendant des autres. Il part d'un fichier Packet Tracer vierge :
+la configuration de départ est donnée dans le sujet.
+
+## Document
+
+Le sujet du TP (4 pages) est à télécharger en PDF :
+
+**[Télécharger le sujet (PDF)](fichiers/tp-acl-lumitech.pdf)**
