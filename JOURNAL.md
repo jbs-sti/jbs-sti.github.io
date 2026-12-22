@@ -527,6 +527,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 ## Historique
 
+## 2026-12-22 — BTS2 : publication du TP ACL Lumitech (draft: false)
+
+Demande de l'enseignant : « fusionne pour moi et publie sur le site ».
+Branche `cours/bts2-tp-acl-lumitech-publier`, après fusion de la PR #183.
+
+- `08-acl/tp-acl-lumitech/` : `draft: false` ; `08-acl/index.qmd` : « À venir »
+  remplacé par la liste des TP. L'ancien `tp-acl` et le cours ACL restent en
+  brouillon.
+- TP non essayé dans Packet Tracer par Claude Code (signalé à l'enseignant).
+
 ## 2026-12-22 — BTS2 : TP ACL au modèle Lumitech (brouillon)
 
 Demandes de l'enseignant : « TP ACL », « les tps sont indépendants les uns des

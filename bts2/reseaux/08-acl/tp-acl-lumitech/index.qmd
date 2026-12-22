@@ -17,7 +17,7 @@ prerequis:
 duree: "2 h"
 order: 20
 date-modified: 2026-12-22
-draft: true
+draft: false
 lang: fr
 ---
 
