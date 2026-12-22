@@ -7,6 +7,8 @@ project:
   render:
     - "*.qmd"
     - "**/*.qmd"
+  # Retire les brouillons des liens « Précédent / Suivant ».
+  post-render: scripts/navigation.py
 
 # Langue de toute l'interface : Quarto traduit en français ses propres
 # libellés (« Sur cette page », « Retour au sommet », « Catégories »,

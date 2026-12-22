@@ -124,9 +124,8 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   l'enseignant).
 
 - BTS CIEL 1, réseaux (demande du 2026-12-02) : PR #138 (HTTP en 05, TCP et
-  UDP en 06, DHCP en 07) et #139 (`cours-http-anime`) fusionnées. Mise en
-  ligne de `cours-http-anime` : branche `cours/bts1-http-anime-publier-2`,
-  PR ouverte, qui remplace la #140 (en conflit). Ce cours copie le cours
+  UDP en 06, DHCP en 07) et #139 (`cours-http-anime`) fusionnées. `cours-http-anime`
+  publié (PR #180 fusionnée, qui remplace la #140, fermée). Ce cours copie le cours
   animé HTTP de BTS2 : corriger aux deux endroits si besoin.
   **À trancher** : les PR #105 à #109, en conflit, utilisent les anciens
   numéros (le FTP, #105, n'est pas sur le site).
@@ -522,6 +521,21 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-22 — Navigation : « Précédent / Suivant » sans les brouillons
+
+Demande de l'enseignant : « Oui, corrige », après un contrôle du site en
+ligne : sur 21 pages, un de ces liens (ajoutés par la PR #178) menait à un
+brouillon, donc à une page blanche. Branche `infra/navigation-brouillons`.
+
+- Quarto 1.10.19 retire les brouillons du menu, pas de ces liens, et n'a pas
+  d'option pour le faire. `scripts/navigation.py` (bibliothèque standard),
+  lancé par `post-render` dans `_quarto.yml`, les recalcule d'après le menu
+  rendu. Rien à faire à la publication d'une ressource : elle entre dans le
+  menu, donc dans les liens.
+- Contrôles : rendu HTML du site entier ; 87 pages, 168 liens suivis, aucun
+  vers une page vide ; 20 tests OK ; PDF non construits en local, la CI fait
+  foi. Pas de test ajouté : `scripts/tests/` est réservé à l'enseignant.
 
 ## 2026-12-22 — BTS1 : publication du cours animé HTTP (draft: false)
 
