@@ -1,0 +1,494 @@
+---
+title: "Pare-feu et DMZ : exercices"
+description: "Sept exercices progressifs : placer des machines, prévoir ce qu'un pare-feu laisse passer, lire une table de connexions, compléter puis dépanner une configuration Cisco ASA."
+type: exercices
+domaine: reseaux
+chapitre: "10 — Pare-feu et DMZ"
+categories: [exercices, reseaux]
+mots-cles: [pare-feu, DMZ, zone démilitarisée, ASA, niveau de sécurité, security-level, pare-feu à états, table des connexions, ACL, NAT statique, PAT, dépannage]
+objectifs:
+  - "Placer une machine dans la bonne zone et justifier ce choix."
+  - "Prévoir ce qu'un pare-feu ASA laisse passer d'après les niveaux de sécurité."
+  - "Décider du sort d'un paquet à partir de la table des connexions."
+  - "Lire, compléter puis dépanner la configuration d'un pare-feu ASA."
+prerequis:
+  - "Cours animé « Pare-feu et DMZ »"
+  - "Fiche « Pare-feu et DMZ : la méthode pas à pas »"
+duree: "1 h 30"
+order: 30
+date-modified: 2026-12-23
+draft: true
+lang: fr
+---
+
+## Objectifs et prérequis
+
+Cette série vous entraîne à protéger un réseau avec un **pare-feu** et une
+**DMZ**. Les exercices vont du choix d'une zone au dépannage complet :
+faites-les dans l'ordre.
+
+Vous devez connaître le
+[cours animé « Pare-feu et DMZ »](../cours-pare-feu-dmz-anime/index.qmd).
+
+Les configurations visent le pare-feu **Cisco ASA 5506-X** de **Packet
+Tracer**. Ces exercices se font **sur papier**.
+
+::: {.callout-tip}
+## Support autorisé
+
+Gardez sous les yeux la fiche
+[« Pare-feu et DMZ : la méthode pas à pas »](../fiche-pare-feu-dmz/index.qmd).
+:::
+
+| Exercice | Compétence | Durée indicative |
+|:-:|:---|:-:|
+| 1 | Placer des machines | 10 min |
+| 2 | Prévoir ce qui passe | 15 min |
+| 3 | Lire une table de connexions | 10 min |
+| 4 | Lire une configuration | 15 min |
+| 5 | Compléter une configuration | 15 min |
+| 6 | Dépanner une configuration | 15 min |
+| 7 | Justifier un choix par écrit | 10 min |
+| | **Total** | **1 h 30** |
+
+## Situation de départ
+
+Vous êtes en stage chez **Armor Réseaux Services**, un prestataire qui gère les
+réseaux de plusieurs clients. Chaque client possède un pare-feu ASA 5506-X.
+
+| Client | Réseau interne | DMZ | Bloc public | Exercices |
+|:---|:---|:---|:---|:-:|
+| Librairie des Quais | — | — | — | 1 |
+| Hôtel du Phare | — | — | — | 2 |
+| Mutuelle Ar Mor | `10.40.0.0/24` | `172.20.0.0/24` | — | 3 |
+| Brasserie du Bourg | `10.50.0.0/22` | `172.22.8.0/28` | `198.51.100.16/29` | 4 |
+| Cabinet Le Roux | `192.168.60.0/24` | `192.168.61.0/24` | `203.0.113.40/29` | 5 |
+| Garage Morvan | `10.70.0.0/24` | `10.71.0.0/24` | `192.0.2.72/29` | 6 |
+
+Un tiret signale une information inutile pour l'exercice. Les adresses publiques
+appartiennent aux plages de documentation de la RFC 5737.
+
+## Exercices
+
+### Exercice 1 — Quelle zone ?
+
+La Librairie des Quais installe un pare-feu avec une DMZ.
+
+**1.1** Placez chaque machine dans la **DMZ** ou dans le **réseau interne**.
+Justifiez en quelques mots.
+
+| Cas | Machine | Zone | Justification |
+|:-:|:---|:---|:---|
+| a | Site de vente en ligne | | |
+| b | Base de données des clients | | |
+| c | Relais qui reçoit le courrier venu d'Internet | | |
+| d | Imprimante du bureau | | |
+| e | Serveur DNS public de la librairie | | |
+| f | Serveur de fichiers de la comptabilité | | |
+
+**1.2** Le site de vente (a) doit lire la base de données (b). Un collègue
+propose de mettre la base dans la DMZ. Quel est le risque ?
+
+**1.3** Vous gardez la base dans le réseau interne. Quelle autorisation, la plus
+petite possible, faut-il ajouter sur le pare-feu ? Répondez avec une phrase, sans
+commande.
+
+### Exercice 2 — Passe ou ne passe pas ?
+
+L'Hôtel du Phare possède quatre zones. La zone `wifi` accueille les clients de
+l'hôtel.
+
+| Zone | `inside` | `dmz` | `wifi` | `outside` |
+|:---|:-:|:-:|:-:|:-:|
+| Niveau | 100 | 50 | 30 | 0 |
+
+Aucune ACL n'est configurée. Le NAT et les routes sont corrects. Toutes les
+demandes utilisent TCP.
+
+**2.1** Pour chaque demande, écrivez les niveaux traversés, puis **permis** ou
+**refusé**.
+
+| Cas | Demande | Niveaux | Décision |
+|:-:|:---|:-:|:---|
+| a | Un poste interne ouvre un site d'Internet | | |
+| b | Un internaute ouvre le site de la DMZ | | |
+| c | Un client du wifi ouvre un site d'Internet | | |
+| d | Un client du wifi ouvre le site de la DMZ | | |
+| e | Un client du wifi vise un poste interne | | |
+| f | Le serveur de la DMZ vise un appareil du wifi | | |
+| g | Le serveur de la DMZ vise un poste interne | | |
+
+**2.2** En a, la réponse du site va de 0 vers 100. Est-elle refusée ? Pourquoi ?
+
+**2.3** L'hôtel veut que les internautes ouvrent le site de la DMZ. Sur quelle
+interface faut-il appliquer l'ACL ? Dans quel sens, `in` ou `out` ?
+
+::: {.callout-note}
+## Coup de pouce
+
+Seul compte celui qui **ouvre** la connexion. Comparez son niveau à celui de la
+destination : descendre est permis, monter est refusé.
+:::
+
+### Exercice 3 — La table des connexions
+
+Le pare-feu de la Mutuelle Ar Mor a noté trois connexions ouvertes. Son ACL
+n'autorise qu'une chose depuis Internet : TCP port 443 vers le serveur
+`172.20.0.10`.
+
+| N° | Qui a ouvert | Vers qui |
+|:-:|:---|:---|
+| 1 | `10.40.0.21:50112` | `203.0.113.80:443` |
+| 2 | `10.40.0.22:50388` | `198.51.100.7:80` |
+| 3 | `192.0.2.150:41020` | `172.20.0.10:443` |
+
+Pour simplifier, on écrit partout les adresses réelles : le NAT n'apparaît pas.
+
+**3.1** Ces paquets TCP arrivent d'Internet. Lesquels passent ? Justifiez.
+
+| Cas | Source | Destination | Décision et raison |
+|:-:|:---|:---|:---|
+| a | `203.0.113.80:443` | `10.40.0.21:50112` | |
+| b | `203.0.113.80:443` | `10.40.0.22:50388` | |
+| c | `198.51.100.7:8080` | `10.40.0.22:50388` | |
+| d | `192.0.2.150:41020` | `172.20.0.10:443` | |
+| e | `192.0.2.150:41021` | `172.20.0.10:22` | |
+| f | `192.0.2.99:60000` | `172.20.0.10:443` | |
+
+**3.2** La connexion 1 se ferme. Le paquet a arrive de nouveau. Que fait le
+pare-feu ?
+
+**3.3** Quelle est la différence avec une ACL simple, sur un routeur, qui
+autoriserait « tout paquet TCP venant du port 443 » ?
+
+### Exercice 4 — Lire une configuration
+
+Voici un extrait de la configuration du pare-feu de la Brasserie du Bourg.
+
+```text
+interface GigabitEthernet1/1
+ nameif outside
+ security-level 0
+ ip address 198.51.100.18 255.255.255.248
+interface GigabitEthernet1/2
+ nameif inside
+ security-level 100
+ ip address 10.50.0.1 255.255.252.0
+interface GigabitEthernet1/3
+ nameif dmz
+ security-level 50
+ ip address 172.22.8.1 255.255.255.240
+object network BUREAUX
+ subnet 10.50.0.0 255.255.252.0
+ nat (inside,outside) dynamic interface
+object network BOUTIQUE
+ host 172.22.8.5
+ nat (dmz,outside) static 198.51.100.20
+access-list PUBLIC extended permit tcp any host 172.22.8.5 eq 80
+access-list PUBLIC extended permit tcp any host 172.22.8.5 eq 443
+access-group PUBLIC in interface outside
+route outside 0.0.0.0 0.0.0.0 198.51.100.17
+```
+
+**4.1** Quelle passerelle configurez-vous sur un poste ? Et sur le serveur ?
+
+**4.2** Un poste a l'adresse `10.50.3.40`. Est-il traduit pour aller sur
+Internet ? Avec quelle adresse publique ?
+
+**4.3** Quelle adresse un internaute doit-il viser pour ouvrir la boutique ? Avec
+quels services ?
+
+**4.4** Un internaute lance un ping vers cette adresse. Obtient-il une réponse ?
+Pourquoi ?
+
+**4.5** Pourquoi l'ACL contient-elle `172.22.8.5` et non `198.51.100.20` ?
+
+**4.6** La brasserie veut ajouter des serveurs dans la DMZ. Combien de machines
+peut-elle encore y placer ?
+
+### Exercice 5 — Compléter une configuration
+
+Le Cabinet Le Roux ouvre un site en **HTTPS seulement**. Le cahier des charges :
+
+- `outside`, Gi1/1 : `203.0.113.42/29` ; le FAI a l'adresse `203.0.113.41` ;
+- `inside`, Gi1/2 : `192.168.60.1/24` ;
+- `dmz`, Gi1/3 : `192.168.61.1/24` ;
+- le serveur `192.168.61.10` est publié avec l'adresse `203.0.113.43` ;
+- les postes sortent avec l'adresse de l'ASA.
+
+**5.1** Complétez les douze trous. Les commandes `no shutdown` sont déjà faites.
+
+```text
+interface GigabitEthernet1/1
+ nameif outside
+ security-level ____(1)
+ ip address 203.0.113.42 ____(2)
+interface GigabitEthernet1/2
+ nameif inside
+ security-level ____(3)
+ ip address 192.168.60.1 255.255.255.0
+interface GigabitEthernet1/3
+ nameif dmz
+ security-level 50
+ ip address ____(4) 255.255.255.0
+object network POSTES
+ subnet 192.168.60.0 ____(5)
+ nat (____(6),outside) dynamic ____(7)
+object network SITE
+ host ____(8)
+ nat (____(9),outside) static ____(10)
+access-list WEB extended permit tcp any host 192.168.61.10 eq ____(11)
+access-group WEB in interface ____(12)
+route outside 0.0.0.0 0.0.0.0 203.0.113.41
+```
+
+**5.2** Le niveau de la DMZ pourrait-il être 30 ou 70 ? Que faut-il respecter ?
+
+**5.3** Le cabinet ajoute un relais de messagerie : `192.168.61.20`, publié avec
+l'adresse `203.0.113.44`, port TCP 25. Écrivez les commandes à ajouter.
+
+### Exercice 6 — Dépanner une configuration
+
+Au Garage Morvan, plus rien ne fonctionne comme prévu :
+
+- les postes n'ont pas accès à Internet ;
+- les postes n'ouvrent pas le site de la DMZ ;
+- les internautes n'ouvrent pas le site ;
+- pire, le serveur de la DMZ peut joindre les postes.
+
+Voici ce qui était prévu : FAI `192.0.2.73`, ASA `192.0.2.74`, serveur
+`10.71.0.10` publié avec l'adresse `192.0.2.75`, port 80. Le stagiaire précédent a
+écrit cette configuration.
+
+```text
+interface GigabitEthernet1/1
+ nameif outside
+ security-level 0
+ ip address 192.0.2.74 255.255.255.248
+interface GigabitEthernet1/2
+ nameif inside
+ security-level 50
+ ip address 10.70.0.1 255.255.255.0
+interface GigabitEthernet1/3
+ nameif dmz
+ security-level 100
+ ip address 10.71.0.1 255.255.255.0
+object network POSTES
+ subnet 10.70.0.0 0.0.0.255
+ nat (inside,outside) dynamic interface
+object network SITE
+ host 10.71.0.10
+ nat (outside,dmz) static 192.0.2.75
+access-list WEB extended permit tcp any host 192.0.2.75 eq 80
+access-group WEB in interface inside
+route outside 0.0.0.0 0.0.0.0 192.0.2.74
+```
+
+**6.1** Trouvez les **six erreurs**. Pour chacune, écrivez la ligne corrigée.
+Les deux niveaux inversés comptent pour une seule erreur.
+
+**6.2** Quelle erreur explique que le serveur puisse joindre les postes ?
+
+**6.3** Donnez deux tests qui prouvent que la configuration corrigée fait son
+travail : un qui doit réussir, un qui doit échouer.
+
+::: {.callout-note}
+## Coup de pouce
+
+Suivez la check-list de la fiche : interfaces, route par défaut, NAT, puis ACL.
+Un vrai ASA refuserait certaines de ces lignes dès la saisie.
+:::
+
+### Exercice 7 — Justifier par écrit
+
+Un client a placé son serveur web dans le réseau interne, avec les postes. Une
+redirection de port envoie le port 80 vers ce serveur.
+
+**7.1** En quatre à six lignes, expliquez-lui pourquoi il faut une DMZ. Employez
+les mots **serveur**, **faille**, **postes** et **pare-feu**.
+
+**7.2** Le client demande : « Avec une DMZ, mon site ne pourra plus être piraté ? »
+Répondez-lui en deux phrases.
+
+**7.3** Après l'installation, le client lance un ping vers l'adresse publique du
+site. Il n'obtient aucune réponse et croit à une panne. Que lui répondez-vous ?
+Quel test lui proposez-vous ?
+
+## Corrigé
+
+### Exercice 1
+
+**1.1** On se demande si un inconnu, sur Internet, doit pouvoir ouvrir une
+connexion vers la machine.
+
+| Cas | Zone | Justification |
+|:-:|:---|:---|
+| a | DMZ | les clients y accèdent depuis Internet |
+| b | Réseau interne | seul le site en a besoin, pas les internautes |
+| c | DMZ | les serveurs de messagerie d'Internet s'y connectent |
+| d | Réseau interne | usage interne |
+| e | DMZ | il répond aux questions venues d'Internet |
+| f | Réseau interne | données internes et sensibles |
+
+**1.2** La base serait dans le même réseau que le site. Si un pirate prend le
+contrôle du site, il atteint directement les données des clients : dans une même
+zone, le pare-feu ne filtre rien.
+
+**1.3** Autoriser **seulement** le serveur du site, dans la DMZ, à joindre la base
+de données, sur le **seul port** de cette base. Tout le reste demeure refusé de la
+DMZ vers le réseau interne.
+
+### Exercice 2
+
+**2.1**
+
+| Cas | Niveaux | Décision |
+|:-:|:-:|:---|
+| a | 100 vers 0 | permis |
+| b | 0 vers 50 | refusé |
+| c | 30 vers 0 | permis |
+| d | 30 vers 50 | refusé |
+| e | 30 vers 100 | refusé |
+| f | 50 vers 30 | permis |
+| g | 50 vers 100 | refusé |
+
+**2.2** Non. Le poste interne a ouvert la connexion et l'ASA l'a notée dans sa
+table. Il reconnaît la réponse et la laisse passer.
+
+**2.3** Sur l'interface `outside`, en entrée (`in`) : c'est par là que la demande
+entre dans le pare-feu.
+
+### Exercice 3
+
+**3.1** On cherche d'abord la connexion dans la table : les deux adresses **et**
+les deux ports doivent correspondre. Sinon, c'est une nouvelle demande : on lit
+l'ACL.
+
+| Cas | Décision | Raison |
+|:-:|:---|:---|
+| a | passe | réponse de la connexion 1 |
+| b | refusé | ce poste n'a rien ouvert vers `203.0.113.80` |
+| c | refusé | la connexion 2 utilise le port 80, pas 8080 |
+| d | passe | suite de la connexion 3 |
+| e | refusé | port source inconnu et port 22 absent de l'ACL |
+| f | passe | nouvelle demande, autorisée par l'ACL (port 443) |
+
+**3.2** Il refuse le paquet : la connexion n'est plus dans la table, et l'ACL
+n'autorise rien vers `10.40.0.21`.
+
+**3.3** L'ACL simple juge chaque paquet seul. Un pirate n'aurait qu'à envoyer ses
+paquets **depuis** le port 443 pour entrer. Le pare-feu à états vérifie, lui, que
+la connexion a bien été ouverte de l'intérieur.
+
+### Exercice 4
+
+**4.1** L'adresse de l'ASA dans la zone de la machine : `10.50.0.1` pour un poste,
+`172.22.8.1` pour le serveur.
+
+**4.2** Oui. Le masque `255.255.252.0` (/22) couvre `10.50.0.0` à `10.50.3.255`.
+Le poste sort avec l'adresse de l'interface `outside` : `198.51.100.18`.
+
+**4.3** `198.51.100.20`, en HTTP (port 80) ou en HTTPS (port 443).
+
+**4.4** Non. L'ACL n'autorise que TCP, ports 80 et 443. Le ping utilise ICMP : il
+monte de 0 vers 50 sans autorisation, il est donc refusé.
+
+**4.5** Sur l'ASA, l'ACL cite toujours la **vraie adresse** du serveur, même si
+l'internaute vise l'adresse publique.
+
+**4.6** Un /28 contient 16 adresses, dont 14 utilisables. L'ASA en prend une et le
+serveur une autre : il en reste **12**.
+
+### Exercice 5
+
+**5.1**
+
+| Trou | Réponse | Trou | Réponse |
+|:-:|:---|:-:|:---|
+| 1 | `0` | 7 | `interface` |
+| 2 | `255.255.255.248` | 8 | `192.168.61.10` |
+| 3 | `100` | 9 | `dmz` |
+| 4 | `192.168.61.1` | 10 | `203.0.113.43` |
+| 5 | `255.255.255.0` | 11 | `443` |
+| 6 | `inside` | 12 | `outside` |
+
+**5.2** Oui, les deux conviennent. Le niveau de la DMZ doit rester **entre** celui
+de `outside` (0) et celui de `inside` (100).
+
+**5.3**
+
+```text
+object network MAIL
+ host 192.168.61.20
+ nat (dmz,outside) static 203.0.113.44
+ exit
+access-list WEB extended permit tcp any host 192.168.61.20 eq 25
+```
+
+L'ACL `WEB` est déjà appliquée sur `outside` : `access-group` n'est pas à refaire.
+
+### Exercice 6
+
+**6.1**
+
+| N° | Erreur | Correction |
+|:-:|:---|:---|
+| 1 | Niveaux inversés | `security-level 100` pour `inside`, `security-level 50` pour `dmz` |
+| 2 | Masque générique dans l'objet `POSTES` | `subnet 10.70.0.0 255.255.255.0` |
+| 3 | Zones inversées dans le NAT du serveur | `nat (dmz,outside) static 192.0.2.75` |
+| 4 | Adresse publique dans l'ACL | `access-list WEB extended permit tcp any host 10.71.0.10 eq 80` |
+| 5 | ACL appliquée sur la mauvaise interface | `access-group WEB in interface outside` |
+| 6 | Route par défaut vers l'ASA lui-même | `route outside 0.0.0.0 0.0.0.0 192.0.2.73` |
+
+**6.2** L'erreur 1. Avec `dmz` à 100 et `inside` à 50, le serveur **descend** vers
+les postes : c'est permis.
+
+**6.3** Par exemple :
+
+- doit réussir : depuis Internet, ouvrir `http://192.0.2.75` ;
+- doit échouer : depuis le serveur, un ping vers un poste de `10.70.0.0/24`.
+
+### Exercice 7
+
+**7.1** Exemple de réponse :
+
+> Votre serveur est joignable par tout Internet : c'est la première cible d'un
+> pirate. S'il exploite une faille du site, il prend le contrôle du serveur. Comme
+> les postes sont dans le même réseau, il peut alors les attaquer directement, sans
+> passer par le pare-feu. Dans une DMZ, le serveur est séparé des postes. Le
+> pare-feu refuse les connexions du serveur vers le réseau interne.
+
+**7.2** Si : la DMZ ne corrige pas les failles du site, il faut donc continuer à
+le mettre à jour. Mais elle limite les dégâts, car le pirate n'atteint pas les
+postes.
+
+**7.3** Ce n'est pas forcément une panne : le pare-feu n'autorise que le web, donc
+il refuse le ping. Le bon test est d'ouvrir le site dans un navigateur, depuis
+Internet.
+
+## Synthèse
+
+| Erreur fréquente | Le bon réflexe |
+|:---|:---|
+| Mettre une base de données dans la DMZ | Seules les machines jointes depuis Internet y vont. |
+| Juger la réponse comme une demande | Regardez **qui ouvre** la connexion. |
+| Écrire un masque générique sur l'ASA | L'objet réseau attend un masque normal. |
+| Écrire l'adresse publique dans l'ACL | L'ACL cite la vraie adresse du serveur. |
+| Ne tester que ce qui doit passer | Testez aussi ce qui doit être refusé. |
+
+## Pour aller plus loin
+
+**Question supplémentaire.** À l'Hôtel du Phare (exercice 2), le site de la DMZ
+est maintenant publié. Le serveur est piraté. Quelles zones le pirate peut-il
+viser depuis ce serveur ? Que proposez-vous ?
+
+**Réponse.** Il descend vers `wifi` (30) et `outside` (0) : c'est permis. Il ne
+peut pas monter vers `inside` (100). On peut ajouter une ACL sur l'interface `dmz`
+pour interdire au serveur d'ouvrir des connexions vers `wifi`.
+
+Le [TP 8 « Pare-feu et DMZ »](../tp-pare-feu-dmz-lumitech/index.qmd) met ces
+configurations en pratique dans Packet Tracer.
+
+- [RFC 5737, adresses réservées à la documentation](https://www.rfc-editor.org/rfc/rfc5737.html),
+  comme les adresses publiques de cette série
+- L'aide de Packet Tracer (menu *Help*), pour les commandes de l'ASA 5506-X
