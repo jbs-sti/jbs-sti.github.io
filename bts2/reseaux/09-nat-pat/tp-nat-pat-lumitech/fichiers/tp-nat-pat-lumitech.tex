@@ -1,0 +1,278 @@
+% Compiler deux fois avec XeLaTeX. Dessins vectoriels intégrés, aucune image externe.
+% Polices : Nunito (Regular et Bold) et DejaVu Sans (flèches dans le texte).
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=0mm]{geometry}
+\usepackage{fontspec,tikz}
+\usetikzlibrary{arrows.meta}
+\IfFontExistsTF{Nunito}{\setmainfont{Nunito}}{\setmainfont{TeX Gyre Heros}}
+\setmonofont{Latin Modern Mono}
+\newfontfamily\symboles{DejaVu Sans}
+\pagestyle{empty}
+% ---------- À changer pour un autre TP ----------
+\newcommand{\tpnumero}{7}
+\newcommand{\tptheme}{NAT ET PAT}
+\newcommand{\tppages}{04}
+% ---------- Couleurs ----------
+\definecolor{ink}{HTML}{172838}
+\definecolor{mut}{HTML}{455969}
+\definecolor{sea}{HTML}{006660}
+\definecolor{sky}{HTML}{255190}
+\definecolor{rust}{HTML}{924012}
+\definecolor{wash}{HTML}{F1F4F6}
+\definecolor{line}{HTML}{B2BFC5}
+\definecolor{mint}{HTML}{E6F3EF}
+\definecolor{ice}{HTML}{EAF0FA}
+\definecolor{sand}{HTML}{FCF0E2}
+\definecolor{bleuPT}{HTML}{157EA9}
+\definecolor{marinePT}{HTML}{083D60}
+\definecolor{azurPT}{HTML}{56B6D7}
+% ---------- Textes et blocs (coordonnées en mm depuis le coin haut gauche) ----------
+\newcommand{\sz}[1]{\fontsize{#1}{\fpeval{#1*1.28}}\selectfont}
+\newcommand{\fl}[1]{{\symboles #1}}
+\tikzset{every node/.style={inner sep=0pt,outer sep=0pt,text=ink},
+  wire/.style={line width=1.1pt,rounded corners=1.2mm},
+  trame/.style={line width=.8pt,-{Stealth[length=2mm]}},
+  retour/.style={trame,dashed}}
+\newcommand{\atx}[3]{\node[anchor=west] at (#1,#2){#3};}
+\newcommand{\midtxt}[3]{\node at (#1,#2){#3};}
+% \para{x}{y}{largeur}{texte}
+\newcommand{\para}[4]{\node[anchor=north west,text width=#3mm,align=left] at (#1,#2){\sz{10.5}#4};}
+\newcommand{\txt}[2]{\para{10}{#1}{190}{#2}}
+\newcommand{\head}[3]{\atx{10}{#1}{\sz{12.5}\bfseries\color{sea}#2\quad\color{ink}#3}}
+% \bloc{x1}{y1}{x2}{y2}{couleur}
+\newcommand{\bloc}[5]{\fill[#5,rounded corners=1.8mm] (#1,#2) rectangle (#3,#4);}
+\newcommand{\cmd}[3]{\node[anchor=north west,align=left,font=\ttfamily\sz{10.5}] at (#1,#2){#3};}
+\newcommand{\blank}[1]{\rule{#1mm}{.4pt}}
+\newcommand{\barline}[1]{\draw[line,line width=.45pt] (10,#1)--(200,#1);}
+% Question suivie de deux lignes de réponse : \qline{y}{numéro}{question}{y ligne 1}
+\newcommand{\qline}[4]{\txt{#1}{\bfseries\color{sea}Q#2\quad\color{ink}#3}\barline{#4}\barline{#4+6}}
+% Ligne de test : \rowtest{y}{trajet}{adresse}
+\newcommand{\rowtest}[3]{\rowlibre{#1}{#2}{\ttfamily ping #3}}
+\newcommand{\rowlibre}[3]{\atx{13}{#1}{\sz{10.5}\bfseries #2}\atx{60}{#1}{\sz{10.5}#3}
+\foreach \x/\lab in {165.07/OK,177/KO}{
+\draw[mut] (\x,#1-1.8) rectangle ++(2.8,2.8);
+\atx{\x+3.45}{#1+.6}{\sz{10}\lab}}
+\barline{#1+4.5}}
+% Ligne de commande : \clirow{rang}{invite}{commande}{effet}
+\newcommand{\clirow}[4]{
+\ifodd#1\fill[wash] (10,87+#1*5.7) rectangle ++(190,5.7);\fi
+\node[anchor=east] at (54,89.85+#1*5.7){\ttfamily\sz{9.1}\color{mut}#2};
+\atx{57}{89.85+#1*5.7}{\ttfamily\fontsize{8.9}{11.4}\selectfont#3}
+\atx{146}{89.85+#1*5.7}{\sz{9.1}#4}}
+\newcommand{\pageopen}[3]{\noindent\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+\atx{10}{8.55}{\sz{9}\bfseries\color{sea}BTS CIEL\quad /\quad TP \tpnumero\quad /\quad \tptheme}
+\node[anchor=east] at (200,9){\sz{9}\color{mut}LUMITECH · PACKET TRACER};
+\barline{13}
+\fill[ink,rounded corners=1.5mm] (10,16) rectangle (22,28);
+\midtxt{16}{22}{\bfseries\sz{14}\color{white}#1}
+\atx{26}{22}{\bfseries\sz{17}#2}
+\barline{283}\atx{10}{288}{\sz{8.8}\color{mut}#3}
+\node[anchor=east] at (200,288){\sz{10}\bfseries #1\quad /\quad \tppages};}
+\newcommand{\pageend}{\end{scope}\end{tikzpicture}\null\newpage}
+% ---------- Symboles réseau vectoriels, vus en perspective ----------
+\newcommand{\router}[3]{\begin{scope}[shift={(#1,#2)}]
+\fill[ink!12] (1,5) ellipse (14 and 4);
+\draw[marinePT,fill=marinePT] (-14,-3)--(-14,4) .. controls (-14,9.3) and (14,9.3) .. (14,4)--(14,-3)--cycle;
+\draw[marinePT,top color=azurPT,bottom color=bleuPT] (0,-3) ellipse (14 and 5);
+\foreach \s in {-1,1}{
+\draw[white,line width=1.1pt,-{Stealth[length=2.3mm]}] (\s*1.6,-3.55)--(\s*9,-5.7);
+\draw[white,line width=1.1pt,-{Stealth[length=2.3mm]}] (\s*9,-.3)--(\s*1.6,-2.45);}
+\midtxt{0}{4.6}{\bfseries\sz{10}\color{white}#3}
+\end{scope}}
+\newcommand{\switch}[3]{\begin{scope}[shift={(#1,#2)}]
+\fill[ink!12] (-37,5) rectangle (38,8);
+\draw[marinePT,fill=marinePT] (37,0)--(43,-7)--(43,-1)--(37,6)--cycle;
+\draw[marinePT,top color=azurPT,bottom color=bleuPT] (-37,0)--(-31,-7)--(43,-7)--(37,0)--cycle;
+\draw[marinePT,fill=marinePT] (-37,0) rectangle (37,6);
+\atx{-34}{3}{\sz{9}\bfseries\color{white}#3}
+\foreach \i in {0,...,11}{\foreach \j in {0,1}{
+\fill[white!78!azurPT] (-13+\i*3.1,.85+\j*2.35) rectangle ++(2.2,1.9);
+\fill[ink] (-12.7+\i*3.1,1.15+\j*2.35) rectangle ++(1.6,1.3);}}
+\foreach \i in {0,1}{\draw[white] (27+\i*3,1.5) rectangle ++(2.6,2.6);}
+\end{scope}}
+% \pc{x}{y}{numéro}{couleur}{légende}
+\newcommand{\pc}[5]{\begin{scope}[shift={(#1,#2)},draw=ink]
+\fill[ink!13] (0,5) ellipse (10 and 1.2);
+% Tour
+\draw[fill=wash] (4,-5) rectangle (8,4);
+\draw[fill=mut!55] (8,-5)--(9.5,-6.5)--(9.5,2.5)--(8,4)--cycle;
+\draw[fill=white] (4,-5)--(5.5,-6.5)--(9.5,-6.5)--(8,-5)--cycle;
+\fill[mut] (5,-3.5) rectangle ++(2,.7);
+\fill[sea] (6,2) circle (.5);
+% Écran, socle et clavier
+\draw[fill=mut!65] (-3,1) rectangle (0,4);
+\draw[fill=wash] (-8,4) rectangle (3,5);
+\draw[fill=white,rounded corners=.5mm] (-9,-6) rectangle (3,2);
+\draw[fill=#4!80!ink,rounded corners=.3mm] (-8,-5) rectangle (2,1);
+\midtxt{-3}{-2}{\sz{8.5}\bfseries\color{white}PC#3}
+\draw[fill=wash] (-8,5.5)--(2,5.5)--(.5,7)--(-9.5,7)--cycle;
+\midtxt{0}{11.5}{\sz{9}\bfseries #5}
+\end{scope}}
+% Configuration fournie, en petits caractères : \code{x}{y}{lignes}
+\newcommand{\code}[3]{\node[anchor=north west,align=left,font=\ttfamily\fontsize{9.3}{11.3}\selectfont] at (#1,#2){#3};}
+% \serveur{x}{y}{couleur}{nom}{légende} : serveur tour
+\newcommand{\serveur}[5]{\begin{scope}[shift={(#1,#2)},draw=ink]
+\fill[ink!13] (0,6.7) ellipse (8 and 1);
+\draw[fill=wash] (-5,-5) rectangle (3,6.5);
+\draw[fill=mut!55] (3,-5)--(5,-6.5)--(5,5)--(3,6.5)--cycle;
+\draw[fill=white] (-5,-5)--(-3,-6.5)--(5,-6.5)--(3,-5)--cycle;
+\draw[fill=#3!80!ink,rounded corners=.3mm] (-4.4,-4.2) rectangle (2.4,-.4);
+\midtxt{-1}{-2.3}{\sz{7.5}\bfseries\color{white}#4}
+\foreach \y in {.8,2.2,3.6}{\fill[mut] (-4,\y) rectangle ++(6,.7);}
+\fill[sea] (1.5,5.4) circle (.5);
+\midtxt{0}{11.5}{\sz{9}\bfseries #5}
+\end{scope}}
+% \champ{x}{y}{largeur}{fond}{nom}{valeur} : un morceau de commande expliqué
+\newcommand{\champ}[6]{\fill[#4,rounded corners=1mm] (#1,#2) rectangle ++(#3,17);
+\midtxt{#1+#3/2}{#2+5}{\sz{9.5}\bfseries #5}\midtxt{#1+#3/2}{#2+12}{\sz{10.5}\ttfamily #6}}
+\hyphenpenalty=10000
+\begin{document}
+% ==================== PAGE 1 ====================
+\pageopen{01}{Construire le réseau et son accès Internet}{Travail individuel · Fichier vierge · Enregistrez sous TP7\_NAT\_NOM.pkt.}
+\atx{10}{36}{Nom et prénom\quad\blank{86}\qquad Classe\quad\blank{30}}
+\bloc{10}{42}{200}{60}{mint}
+\atx{14}{47}{\sz{9}\bfseries\color{sea}MISSION}
+\para{14}{50}{182}{Lumitech s’abonne à Internet. Ses postes ont des adresses privées : configurez R1 pour qu’il les \textbf{traduise} en adresses publiques (NAT et PAT), et rendez le serveur SRV joignable depuis Internet.}
+\head{67}{A}{Construire la topologie}
+\txt{72}{Placez deux routeurs \textbf{2911}, un switch \textbf{2960-24TT}, trois \textbf{PC-PT} et deux \textbf{Server-PT}. Câbles cuivre \textbf{droits} vers SW1. Câbles cuivre \textbf{croisés} entre R1 et FAI, puis entre FAI et WEB. Renommez-les.}
+\bloc{10}{86}{112}{164}{mint}
+\atx{14}{91}{\sz{9}\bfseries\color{sea}RÉSEAU PRIVÉ LUMITECH\quad 192.168.10.0/24}
+\bloc{160}{120}{200}{164}{sand}
+\midtxt{180}{160}{\sz{9}\bfseries\color{rust}INTERNET}
+\draw[wire,mut] (100,103)--(121,100);
+\draw[wire,mut] (149,100)--(171,100);
+\draw[wire,rust] (194,104)--(194,126)--(180,133)--(180,136);
+\router{135}{100}{R1}
+\router{183}{100}{FAI}
+\midtxt{159}{90}{\sz{9}\bfseries 203.0.113.0/29}
+\atx{118}{112}{\sz{8.8}Gi0/0 : 192.168.10.1}
+\atx{118}{116}{\sz{8.8}Gi0/1 : 203.0.113.2}
+\node[anchor=west,fill=white,inner sep=.5mm] at (160,112){\sz{8.8}Gi0/0 : 203.0.113.1};
+\node[anchor=west,fill=white,inner sep=.5mm] at (160,116){\sz{8.8}Gi0/1 : 198.51.100.1};
+\foreach \px/\s/\port in {24/33/1,49/50/2,74/67/3,99/84/4}{
+\draw[wire,sea] (\s,112)--(\s,117)--(\px,125)--(\px,139);
+\node[fill=white,inner sep=.65mm,rounded corners=.5mm] at (\px,130){\sz{8.5}Fa0/\port};}
+\foreach \px/\id in {24/1,49/2,74/3}{\pc{\px}{141.5}{\id}{sea}{192.168.10.1\id}}
+\serveur{99}{141.5}{sea}{SRV}{192.168.10.20}
+\serveur{180}{141.5}{rust}{WEB}{198.51.100.10}
+\switch{57}{106}{SW1}
+\atx{101}{98}{\sz{8.5}Gi0/1}
+\head{171}{B}{Saisir la configuration de départ}
+\bloc{10}{176}{103}{233}{wash}
+\atx{14}{180.5}{\sz{9}\bfseries\color{sea}SUR R1\quad ·\quad répondez no au dialogue initial}
+\code{14}{183.5}{enable\\configure terminal\\hostname R1\\interface gi0/0\\ip address 192.168.10.1 255.255.255.0\\no shutdown\\interface gi0/1\\ip address 203.0.113.2 255.255.255.248\\no shutdown\\exit\\ip route 0.0.0.0 0.0.0.0 203.0.113.1\\end}
+\bloc{107}{176}{200}{233}{wash}
+\atx{111}{180.5}{\sz{9}\bfseries\color{sea}SUR FAI\quad ·\quad le routeur du fournisseur d’accès}
+\code{111}{183.5}{enable\\configure terminal\\hostname FAI\\interface gi0/0\\ip address 203.0.113.1 255.255.255.248\\no shutdown\\interface gi0/1\\ip address 198.51.100.1 255.255.255.0\\no shutdown\\end}
+\txt{236}{\textbf{PC et serveurs}, dans Desktop > IP Configuration : adresses du schéma, masque 255.255.255.0. Passerelle des PC et de SRV : 192.168.10.1. Passerelle de WEB : 198.51.100.1. SW1 garde sa configuration d’usine.}
+\head{253}{C}{Tester avant de traduire}
+\rowtest{260.5}{PC1 vers SRV}{192.168.10.20}
+\rowtest{269}{PC1 vers R1, côté FAI}{203.0.113.2}
+\rowtest{278}{PC1 vers WEB}{198.51.100.10}
+\pageend
+% ==================== PAGE 2 ====================
+\pageopen{02}{NAT statique : publier le serveur}{L’adresse privée d’abord, l’adresse publique ensuite : c’est l’ordre de la commande ip nat inside source static.}
+\qline{34}{1}{Tapez show ip route sur FAI. Pourquoi la réponse de WEB ne revient-elle pas à PC1 ?}{48}
+\head{63}{A}{Configurer R1 en suivant le modèle}
+\txt{68.5}{Une seule adresse publique, \textbf{203.0.113.3}, sera réservée à SRV en permanence. R1 doit aussi savoir où est le réseau privé (\textbf{inside}) et où est Internet (\textbf{outside}).}
+\bloc{10}{80}{200}{87}{mint}
+\foreach \x/\lab in {13/Le routeur affiche,57/Vous tapez,146/Effet de la commande}{\atx{\x}{83.5}{\sz{9.5}\bfseries\color{sea}\lab}}
+\clirow{0}{R1\#}{configure terminal}{Configuration globale.}
+\clirow{1}{R1(config)\#}{interface gi0/0}{Port vers SW1.}
+\clirow{2}{R1(config-if)\#}{ip nat inside}{Côté réseau privé.}
+\clirow{3}{R1(config-if)\#}{interface gi0/1}{Port vers FAI.}
+\clirow{4}{R1(config-if)\#}{ip nat outside}{Côté Internet.}
+\clirow{5}{R1(config-if)\#}{exit}{Configuration globale.}
+\clirow{6}{R1(config)\#}{ip nat inside source static 192.168.10.20 203.0.113.3}{Lier les deux adresses.}
+\clirow{7}{R1(config)\#}{end}{Mode privilégié.}
+\clirow{8}{R1\#}{show ip nat translations}{Afficher la table NAT.}
+\champ{10}{142}{93}{mint}{Inside local : la vraie adresse de SRV}{192.168.10.20}
+\champ{107}{142}{93}{sand}{Inside global : SRV vu d’Internet}{203.0.113.3}
+\head{168}{B}{Tester la publication}
+\atx{84}{168}{\sz{10}Sur WEB : \textbf{Desktop > Command Prompt}.}
+\rowtest{177}{WEB vers SRV, publique}{203.0.113.3}
+\rowtest{187}{WEB vers SRV, privée}{192.168.10.20}
+\rowtest{197}{SRV vers WEB}{198.51.100.10}
+\rowtest{207}{PC1 vers WEB}{198.51.100.10}
+\head{220}{C}{Suivre la traduction}
+\txt{225.5}{En \textbf{Simulation}, filtrez ICMP. Depuis WEB, lancez \texttt{ping 203.0.113.3}. Avec Capture/Forward, avancez pas à pas. Cliquez sur chaque enveloppe et relevez les adresses IP. Entourez celle que R1 a changée.}
+\bloc{10}{239}{200}{246}{mint}
+\foreach \x/\lab in {13/Trajet du paquet,84/IP source,146/IP destination}{\atx{\x}{242.5}{\sz{9.5}\bfseries\color{sea}\lab}}
+\foreach \y/\lab in {251/{Aller : FAI \fl{→} R1},259.5/{Aller : R1 \fl{→} SRV},268/{Retour : SRV \fl{→} R1},276.5/{Retour : R1 \fl{→} FAI}}{
+\atx{13}{\y}{\sz{10.5}\bfseries \lab}\barline{\y+4.2}}
+\draw[line] (80,246)--(80,280.7) (142,246)--(142,280.7);
+\pageend
+% ==================== PAGE 3 ====================
+\pageopen{03}{NAT dynamique : partager deux adresses}{L’ACL du NAT ne bloque rien : elle désigne les adresses à traduire.}
+\head{36}{A}{Lire deux commandes (exemple, à ne pas saisir)}
+\txt{41.5}{Un \textbf{pool} est une réserve d’adresses publiques. Une \textbf{ACL} désigne les postes qui ont le droit de s’en servir.}
+\champ{10}{49}{50}{wash}{Nom du pool}{ip nat pool AGENCE}
+\champ{62}{49}{44}{sand}{Première adresse}{198.18.5.65}
+\champ{108}{49}{44}{sand}{Dernière adresse}{198.18.5.70}
+\champ{154}{49}{46}{ice}{Masque du réseau}{255.255.255.248}
+\champ{10}{69}{50}{wash}{Numéro de l’ACL}{access-list 5}
+\champ{62}{69}{44}{sand}{Action}{permit}
+\champ{108}{69}{44}{ice}{Réseau privé}{172.16.0.0}
+\champ{154}{69}{46}{ice}{Masque générique}{0.0.255.255}
+\head{95}{B}{Compléter la configuration de R1}
+\bloc{10}{101}{144}{133}{ice}
+\cmd{14}{104}{configure terminal\\ip nat pool PUBLIC 203.0.113.4 \blank{25} netmask \blank{25}\\access-list 1 permit \blank{25} \blank{25}\\ip nat inside source list \blank{8} pool \blank{20}\\end}
+\para{149}{102}{51}{\textbf{Valeurs du TP}\\Pool : de 203.0.113.4 à 203.0.113.5, masque /29.\\Postes : 192.168.10.0/24.\\La dernière commande lie l’ACL 1 au pool PUBLIC.}
+\head{143}{C}{Épuiser le pool}
+\txt{148.5}{Sur PC1, puis PC2, lancez \texttt{ping -t 198.51.100.10} et \textbf{laissez-les tourner}. Lancez ensuite le ping de PC3.}
+\bloc{10}{161}{200}{202}{wash}
+\pc{25}{173}{1}{sea}{.11}
+\pc{53}{173}{2}{sky}{.12}
+\pc{81}{173}{3}{rust}{.13}
+\foreach \px/\fg in {25/sea,53/sky,81/rust}{\draw[wire,\fg] (\px,187)--(\px,193);}
+\draw[wire,mut] (25,193)--(120,193)--(120,183);
+\router{120}{175}{R1}
+\bloc{143}{165}{195}{198}{white}
+\atx{147}{170}{\sz{9}\bfseries\color{sea}POOL PUBLIC}
+\atx{147}{178}{\sz{9.5}203.0.113.4 \fl{→} PC\,\blank{12}}
+\atx{147}{186}{\sz{9.5}203.0.113.5 \fl{→} PC\,\blank{12}}
+\atx{147}{194}{\sz{9.5}Adresses libres : \blank{12}}
+\draw[wire,mut] (134,176)--(143,176);
+\rowtest{210}{PC1 vers WEB}{-t 198.51.100.10}
+\rowtest{220}{PC2 vers WEB}{-t 198.51.100.10}
+\rowtest{230}{PC3 vers WEB}{198.51.100.10}
+\txt{238}{Sur R1, tapez \texttt{show ip nat translations}, puis complétez le schéma. Arrêtez les deux pings (Ctrl~+~C).}
+\qline{253}{2}{Combien d’adresses publiques faudrait-il pour que 30 postes sortent en même temps ? Pourquoi ?}{270}
+\pageend
+% ==================== PAGE 4 ====================
+\pageopen{04}{PAT : une seule adresse pour tous}{Enregistrez le .pkt · Présentez show ip nat translations et vos tests, puis expliquez le rôle du mot overload.}
+\head{36}{A}{Remplacer le pool par l’adresse de R1}
+\bloc{10}{42}{102}{64}{wash}
+\atx{14}{46.5}{\sz{9}\bfseries\color{sea}1. RETIRER LE NAT DYNAMIQUE}
+\code{14}{49}{clear ip nat translation *\\configure terminal\\no ip nat inside source list 1 pool PUBLIC}
+\bloc{106}{42}{200}{64}{sand}
+\atx{110}{46.5}{\sz{9}\bfseries\color{rust}2. ÉCRIRE LA COMMANDE DU PAT}
+\draw[ink] (110,57)--(196,57);
+\code{110}{59}{end}
+\txt{67}{\textbf{Aide.} L’ACL 1 et les deux interfaces sont déjà prêtes. La commande lie la \textbf{liste} 1 à l’\textbf{interface} gi0/1 et finit par \texttt{overload}. Si R1 refuse la ligne « no », arrêtez les pings, videz la table et recommencez.}
+\atx{10}{83}{\sz{10}Test web : \textbf{Desktop > Web Browser}.}
+\rowlibre{91}{PC1 vers WEB}{\ttfamily http://198.51.100.10}
+\rowlibre{100}{PC2 vers WEB}{\ttfamily http://198.51.100.10}
+\rowlibre{109}{PC3 vers WEB}{\ttfamily http://198.51.100.10}
+\rowtest{118}{WEB vers SRV}{203.0.113.3}
+\head{131}{B}{Lire la table NAT}
+\txt{136.5}{Juste après les tests, tapez \texttt{show ip nat translations} sur R1. Pour chaque PC, relevez l’\textbf{inside global} d’une ligne tcp : l’adresse, puis le port après les deux-points.}
+\foreach \x/\nom/\bg/\fg in {10/PC1/mint/sea,74/PC2/ice/sky,138/PC3/sand/rust}{
+\bloc{\x}{149}{\x+62}{168}{\bg}\atx{\x+4}{154}{\sz{10}\bfseries\color{\fg}\nom}
+\atx{\x+4}{162.5}{\sz{10}\blank{32}\ \bfseries :\ \mdseries\blank{14}}}
+\head{178}{C}{Suivre l’aller et le retour de PC2}
+\txt{183.5}{En \textbf{Simulation}, filtrez ICMP. Depuis PC2, lancez \texttt{ping 198.51.100.10}. Suivez l’enveloppe et complétez les quatre adresses.}
+\bloc{10}{196}{200}{246}{wash}
+\pc{25}{218}{2}{sky}{192.168.10.12}
+\router{105}{219}{R1}
+\serveur{185}{218}{rust}{WEB}{198.51.100.10}
+\draw[trame,sky] (39,212)--(89,212);
+\draw[trame,sky] (121,212)--(174,212);
+\draw[retour,rust] (174,226)--(121,226);
+\draw[retour,rust] (89,226)--(39,226);
+\foreach \x/\y/\lab in {64/206/Source,147/206/Source,64/232/Destination,147/232/Destination}{\midtxt{\x}{\y}{\sz{9}\bfseries \lab\ \blank{26}}}
+\midtxt{105}{241}{\sz{9.3}Aller (trait plein) : PC2 \fl{→} R1 \fl{→} FAI \fl{→} WEB\qquad Retour (pointillés) : WEB \fl{→} FAI \fl{→} R1 \fl{→} PC2}
+\qline{253}{3}{Les trois PC sortent avec la même adresse. Comment R1 sait-il à quel PC remettre chaque réponse ?}{270}
+\pageend
+\end{document}
