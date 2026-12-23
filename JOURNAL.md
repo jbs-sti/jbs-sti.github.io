@@ -54,9 +54,10 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 **En cours**
 
 - BTS CIEL 2, chapitre 10 pare-feu et DMZ (demande du 2026-12-23 : « On passe
-  au chapitre suivant, pare-feu et DMZ ») : cours animé en brouillon, branche
-  `cours/bts2-pare-feu-dmz-anime`, PR ouverte. À faire, une PR chacun : fiche
-  méthode, TP 8 Lumitech, exercices corrigés.
+  au chapitre suivant, pare-feu et DMZ ») : cours animé en brouillon (PR #190),
+  fiche en brouillon (branche `cours/bts2-pare-feu-dmz-fiche`, PR ouverte, à
+  fusionner après la #190). À faire, une PR chacun : TP 8 Lumitech, exercices
+  corrigés.
   **À essayer dans Packet Tracer** : la configuration ASA du cours (commandes
   relevées dans l'aide de Packet Tracer 9.0.1, pas encore exécutées).
 
@@ -540,6 +541,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-23 — BTS2 : fiche méthode pare-feu et DMZ (brouillon)
+
+Demande de l'enseignant : « Oui, la fiche ». Branche
+`cours/bts2-pare-feu-dmz-fiche`, créée depuis celle du cours animé (PR #190).
+
+- `10-pare-feu-dmz/fiche-pare-feu-dmz` : choisir la zone, cinq étapes ASA,
+  tableau de tests, check-list, pièges, un exercice corrigé. `draft: true`.
+- Mêmes noms, adresses et commandes que le cours. Commandes non exécutées dans
+  Packet Tracer. HTML et PDF (4 pages) rendus, PDF relu.
 
 ## 2026-12-23 — BTS2 : cours animé pare-feu et DMZ (brouillon)
 
