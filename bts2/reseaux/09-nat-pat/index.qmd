@@ -4,8 +4,7 @@ order: 9
 description: "Traduire les adresses privées et publiques avec NAT et PAT sur un routeur Cisco."
 format:
   html: default
-# Une liste par type de ressource publiée. À la publication des exercices et du
-# TP, ajouter leurs listes (modèle : `04-subnetting-vlsm/index.qmd`).
+# Une liste par type de ressource, dans l'ordre : cours, fiches, exercices, TP.
 listing:
   - id: cours
     contents: "*/index.qmd"
@@ -18,6 +17,20 @@ listing:
     contents: "*/index.qmd"
     include:
       type: fiche
+    type: grid
+    sort: "order"
+    fields: [title, description]
+  - id: exercices
+    contents: "*/index.qmd"
+    include:
+      type: exercices
+    type: grid
+    sort: "order"
+    fields: [title, description]
+  - id: tp
+    contents: "*/index.qmd"
+    include:
+      type: tp
     type: grid
     sort: "order"
     fields: [title, description]
@@ -34,4 +47,14 @@ aliases:
 ## Fiches
 
 ::: {#fiche}
+:::
+
+## Exercices
+
+::: {#exercices}
+:::
+
+## Travaux pratiques
+
+::: {#tp}
 :::

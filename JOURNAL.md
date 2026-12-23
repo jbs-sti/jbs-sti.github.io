@@ -54,13 +54,11 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 **En cours**
 
 - BTS CIEL 2, chapitre 09 NAT/PAT (demande du 2026-12-22 : « On passe au
-  NAT/PAT ») : cours animé, fiche, TP 7 Lumitech et exercices fusionnés
-  (PR #185 à #187). Publication en deux temps : (1) cours animé et fiche,
-  branche `cours/bts2-nat-pat-publier`, PR ouverte ; (2) **à faire**, TP 7 et
-  exercices, après essai du TP dans Packet Tracer par l'enseignant : ajouter
-  alors leurs listes à l'index du chapitre.
+  NAT/PAT ») : cours animé et fiche en ligne (PR #188) ; TP 7 Lumitech et
+  exercices, branche `cours/bts2-tp-nat-pat-publier`, PR ouverte.
   **À trancher** : sort des anciens brouillons `cours-nat-pat` et
-  `tp-nat-pat`, conservés.
+  `tp-nat-pat`, conservés ; PDF et fichiers des brouillons accessibles en ligne
+  à qui connaît leur adresse (seule la page HTML est vidée).
 
 - BTS CIEL 1 et 2, TP « Analyse de trames » (demande du 2026-12-17) : lien
   HTTP remplacé par `http://testasp.vulnweb.com/Login.asp` dans les deux TP
@@ -535,6 +533,18 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-23 — BTS2 : publication du TP 7 et des exercices NAT/PAT
+
+Demande de l'enseignant : « Tout est bon, publie le TP et les exercices », après
+son essai du TP dans Packet Tracer. Branche `cours/bts2-tp-nat-pat-publier`,
+après fusion de la PR #188.
+
+- `tp-nat-pat-lumitech` et `exercices-nat-pat` : `draft: false`.
+- `09-nat-pat/index.qmd` : listes des exercices et des TP ajoutées.
+- Essai du TP par Claude Code commencé dans Packet Tracer, puis interrompu
+  avant toute configuration : la validation est celle de l'enseignant. Les
+  configurations des exercices n'ont pas été essayées séparément.
 
 ## 2026-12-23 — BTS2 : publication du cours animé et de la fiche NAT/PAT
 
