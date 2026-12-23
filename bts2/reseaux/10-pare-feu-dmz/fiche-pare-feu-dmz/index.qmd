@@ -1,0 +1,237 @@
+---
+title: "Pare-feu et DMZ : la méthode pas à pas"
+description: "Placer un serveur dans la bonne zone, configurer un pare-feu Cisco ASA en cinq étapes, puis vérifier et dépanner avec une check-list."
+type: fiche
+domaine: reseaux
+chapitre: "10 — Pare-feu et DMZ"
+categories: [fiche, reseaux]
+mots-cles: [pare-feu, DMZ, zone démilitarisée, ASA, niveau de sécurité, security-level, nameif, pare-feu à états, ACL, NAT statique, PAT, inspection ICMP, Packet Tracer]
+objectifs:
+  - "Choisir la zone d'une machine et prévoir ce que l'ASA laisse passer."
+  - "Configurer trois zones et publier un serveur en suivant cinq étapes."
+  - "Vérifier le résultat et trouver une panne avec la check-list."
+prerequis:
+  - "Cours animé « Pare-feu et DMZ »"
+  - "NAT statique et PAT"
+  - "ACL étendues"
+duree: "20 min"
+order: 15
+date-modified: 2026-12-23
+draft: true
+lang: fr
+---
+
+## Objectifs et prérequis
+
+Cette fiche résume la méthode du
+[cours animé « Pare-feu et DMZ »](../cours-pare-feu-dmz-anime/index.qmd).
+Gardez-la sous les yeux pour configurer ou dépanner un pare-feu.
+
+**Plateforme : Cisco Packet Tracer, pare-feu ASA 5506-X.**
+
+## Situation de départ
+
+Le réseau est celui du cours.
+
+| Zone | Niveau | Interface de l'ASA | Adresse de l'ASA | Machine |
+|:---|:---|:---|:---|:---|
+| `outside` | 0 | GigabitEthernet1/1 | `203.0.113.1/24` | Internet |
+| `inside` | 100 | GigabitEthernet1/2 | `192.168.1.1/24` | PC1 : `192.168.1.10` |
+| `dmz` | 50 | GigabitEthernet1/3 | `172.16.1.1/24` | serveur web : `172.16.1.10` |
+
+Le routeur du fournisseur d'accès (FAI) a l'adresse `203.0.113.254`. Le serveur
+web est publié avec l'adresse `203.0.113.10`.
+
+## Notions essentielles
+
+### Quelle zone pour quelle machine ?
+
+Posez une seule question : **un inconnu, sur Internet, doit-il pouvoir ouvrir
+une connexion vers cette machine ?**
+
+| Réponse | Zone | Exemples |
+|:---|:---|:---|
+| Oui | **DMZ** | site web, relais de messagerie, DNS public |
+| Non | **Réseau interne** | postes, fichiers, base de données, imprimantes |
+
+### Qu'est-ce qui passe ?
+
+Sans ACL, l'ASA compare les niveaux : **descendre est permis, monter est
+refusé**.
+
+| De ↓ vers → | `inside` (100) | `dmz` (50) | `outside` (0) |
+|:---|:---|:---|:---|
+| `inside` (100) | — | permis | permis |
+| `dmz` (50) | refusé | — | permis |
+| `outside` (0) | refusé | refusé, sauf ACL | — |
+
+Ce tableau concerne la machine qui **ouvre** la connexion. L'ASA est un pare-feu
+**à états** : il note la connexion, puis laisse revenir la réponse.
+
+## Méthode et exemple
+
+Partez du mode de configuration globale.
+
+### Étape 1 : créer les trois zones
+
+Chaque interface reçoit un nom, un niveau et une adresse.
+
+```text
+interface GigabitEthernet1/1
+ nameif outside
+ security-level 0
+ ip address 203.0.113.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet1/2
+ nameif inside
+ security-level 100
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet1/3
+ nameif dmz
+ security-level 50
+ ip address 172.16.1.1 255.255.255.0
+ no shutdown
+ exit
+```
+
+Sur chaque machine, la passerelle est l'adresse de l'ASA **dans sa zone** :
+`192.168.1.1` pour PC1, `172.16.1.1` pour le serveur.
+
+### Étape 2 : écrire la route par défaut
+
+L'ASA doit savoir où envoyer les paquets destinés à Internet.
+
+```text
+route outside 0.0.0.0 0.0.0.0 203.0.113.254
+```
+
+### Étape 3 : faire sortir les postes
+
+C'est un PAT : tous les postes sortent avec l'adresse de l'interface `outside`.
+
+```text
+object network POSTES
+ subnet 192.168.1.0 255.255.255.0
+ nat (inside,outside) dynamic interface
+ exit
+```
+
+### Étape 4 : publier le serveur
+
+Il faut **deux choses** : une adresse publique et une autorisation.
+
+```text
+object network SITE
+ host 172.16.1.10
+ nat (dmz,outside) static 203.0.113.10
+ exit
+access-list WEB-DMZ extended permit tcp any host 172.16.1.10 eq 80
+access-group WEB-DMZ in interface outside
+```
+
+Pour publier aussi le HTTPS, ajoutez une seconde ligne à la même ACL :
+
+```text
+access-list WEB-DMZ extended permit tcp any host 172.16.1.10 eq 443
+```
+
+::: {.callout-important}
+## L'ACL cite la vraie adresse du serveur
+
+Écrivez `172.16.1.10`, l'adresse du serveur dans la DMZ, et non
+`203.0.113.10`, son adresse publique.
+:::
+
+### Étape 5 : suivre le ping
+
+Par défaut, l'ASA ne suit pas le ping (ICMP) : la réponse est refusée au retour.
+Demandez-lui de l'inspecter.
+
+```text
+class-map inspection_default
+ match default-inspection-traffic
+policy-map global_policy
+ class inspection_default
+  inspect icmp
+service-policy global_policy global
+```
+
+### Tester
+
+Un bon test vérifie ce qui doit passer **et** ce qui doit être refusé.
+
+| Depuis | Test | Résultat attendu |
+|:---|:---|:---|
+| PC1 | ping vers une machine d'Internet | réponse |
+| PC1 | navigateur : `http://172.16.1.10` | page affichée |
+| Client d'Internet | navigateur : `http://203.0.113.10` | page affichée |
+| Client d'Internet | ping `203.0.113.10` | aucune réponse : l'ACL n'autorise que le web |
+| Serveur de la DMZ | ping `192.168.1.10` | aucune réponse : 50 vers 100 |
+
+Lisez ensuite l'état de l'ASA, en mode privilégié :
+
+| Commande | Utilité |
+|:---|:---|
+| `show interface ip brief` | voir les adresses et l'état des interfaces |
+| `show route` | contrôler la route par défaut |
+| `show xlate` | lire les traductions NAT |
+| `show access-list` | lire les règles et leurs compteurs |
+| `show running-config` | relire les noms, les niveaux et les règles |
+
+### À vous
+
+L'entreprise ajoute un relais de messagerie : `172.16.1.20` dans la DMZ,
+`203.0.113.20` sur Internet, port TCP 25. L'ACL `WEB-DMZ` est déjà appliquée.
+Quelles lignes ajoutez-vous ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+Un objet avec son NAT statique, puis une ligne dans la même ACL :
+
+```text
+object network MAIL
+ host 172.16.1.20
+ nat (dmz,outside) static 203.0.113.20
+ exit
+access-list WEB-DMZ extended permit tcp any host 172.16.1.20 eq 25
+```
+
+La commande `access-group` n'est pas à refaire : l'ACL est déjà appliquée.
+:::
+
+## Points de vigilance
+
+### Check-list de dépannage
+
+Contrôlez dans cet ordre.
+
+- [ ] **Interfaces** : le bon nom, le bon niveau, `no shutdown`.
+- [ ] **Passerelles** : chaque machine utilise l'adresse de l'ASA dans sa zone.
+- [ ] **Route par défaut** vers le FAI.
+- [ ] **NAT** : `(inside,outside)` pour les postes, `(dmz,outside)` pour le
+  serveur.
+- [ ] **ACL** : la vraie adresse, le bon port, appliquée avec `access-group`.
+
+### Les pièges
+
+| Piège | Le bon réflexe |
+|:---|:---|
+| Écrire un masque générique | L'ASA attend un masque **normal** : `255.255.255.0`. |
+| Prendre un ping sans réponse pour une panne | Vérifiez l'étape 5, puis testez avec un navigateur. |
+| Créer l'ACL sans l'appliquer | Ajoutez `access-group`. |
+| Autoriser `ip any any` pour « que ça marche » | N'ouvrez qu'un serveur et un port. |
+| Autoriser la DMZ vers le réseau interne | Évitez-le : chaque exception rouvre une porte vers les postes. |
+
+## Synthèse
+
+1. Trois zones : `outside` 0, `dmz` 50, `inside` 100.
+2. Une route par défaut vers le FAI.
+3. Un **PAT** pour faire sortir les postes.
+4. Un **NAT statique** et une **ACL** pour publier le serveur.
+5. L'inspection ICMP, puis les tests : ce qui passe et ce qui est refusé.
+
+## Pour aller plus loin
+
+- [RFC 5737, adresses réservées à la documentation](https://www.rfc-editor.org/rfc/rfc5737.html),
+  comme les adresses publiques de cette fiche
+- L'aide de Packet Tracer (menu *Help*), pour les commandes de l'ASA 5506-X
