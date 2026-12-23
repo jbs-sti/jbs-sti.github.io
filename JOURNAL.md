@@ -54,17 +54,11 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 **En cours**
 
 - BTS CIEL 2, chapitre 09 NAT/PAT (demande du 2026-12-22 : « On passe au
-  NAT/PAT », puis « Le cours d'abord ») : refonte aux règles actuelles, une
-  ressource à la fois. (1) `cours-nat-pat-anime`, animation de 36 écrans et
-  page courte : branche `cours/bts2-nat-pat-anime`, PR ouverte, brouillon.
-  (2) `tp-nat-pat-lumitech`, TP 7 au modèle Lumitech : branche
-  `cours/bts2-tp-nat-pat-lumitech`, empilée sur la précédente, PR ouverte,
-  brouillon. **À faire** : essayer le TP dans Packet Tracer avant
-  publication ; (3) fiche et exercices alignés sur le cours : branche
-  `cours/bts2-nat-pat-fiche-exercices`, empilée sur la précédente, PR ouverte,
-  brouillons
-  animé (la fiche cite l'ancien cours, le cours ACL en brouillon et un pool
-  de 3 adresses, le cours animé un pool de 2).
+  NAT/PAT ») : cours animé, fiche, TP 7 Lumitech et exercices fusionnés
+  (PR #185 à #187). Publication en deux temps : (1) cours animé et fiche,
+  branche `cours/bts2-nat-pat-publier`, PR ouverte ; (2) **à faire**, TP 7 et
+  exercices, après essai du TP dans Packet Tracer par l'enseignant : ajouter
+  alors leurs listes à l'index du chapitre.
   **À trancher** : sort des anciens brouillons `cours-nat-pat` et
   `tp-nat-pat`, conservés.
 
@@ -541,6 +535,20 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-23 — BTS2 : publication du cours animé et de la fiche NAT/PAT
+
+Autorisation de l'enseignant : « Oui, prépare-la », en réponse à « Je prépare
+la PR qui publie le cours animé et la fiche NAT/PAT ? ». Branche
+`cours/bts2-nat-pat-publier`, après fusion des PR #185, #186 et #187.
+
+- `cours-nat-pat-anime` et `fiche-nat-pat` : `draft: false`.
+- `09-nat-pat/index.qmd` : « À venir » remplacé par les listes des cours et des
+  fiches, comme pour les ACL.
+- TP 7 et exercices restent en brouillon : le TP n'est pas encore essayé dans
+  Packet Tracer, et les exercices renvoient au TP.
+- Commandes du cours et de la fiche non essayées dans Packet Tracer par Claude
+  Code ; syntaxe NAT présente dans l'aide de la version 9.0.1.
 
 ## 2026-12-23 — BTS2 : fiche et exercices NAT/PAT alignés (brouillons)
 
