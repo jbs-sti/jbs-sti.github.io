@@ -53,9 +53,16 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 **En cours**
 
+- BTS CIEL 2, chapitre 10 pare-feu et DMZ (demande du 2026-12-23 : « On passe
+  au chapitre suivant, pare-feu et DMZ ») : cours animé en brouillon, branche
+  `cours/bts2-pare-feu-dmz-anime`, PR ouverte. À faire, une PR chacun : fiche
+  méthode, TP 8 Lumitech, exercices corrigés.
+  **À essayer dans Packet Tracer** : la configuration ASA du cours (commandes
+  relevées dans l'aide de Packet Tracer 9.0.1, pas encore exécutées).
+
 - BTS CIEL 2, chapitre 09 NAT/PAT (demande du 2026-12-22 : « On passe au
-  NAT/PAT ») : cours animé et fiche en ligne (PR #188) ; TP 7 Lumitech et
-  exercices, branche `cours/bts2-tp-nat-pat-publier`, PR ouverte.
+  NAT/PAT ») : cours animé et fiche (PR #188), TP 7 Lumitech et exercices
+  (PR #189), publiés.
   **À trancher** : sort des anciens brouillons `cours-nat-pat` et
   `tp-nat-pat`, conservés ; PDF et fichiers des brouillons accessibles en ligne
   à qui connaît leur adresse (seule la page HTML est vidée).
@@ -533,6 +540,19 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-23 — BTS2 : cours animé pare-feu et DMZ (brouillon)
+
+Accord de l'enseignant : « Oui, le cours d'abord ». Branche
+`cours/bts2-pare-feu-dmz-anime`. Aucune source fournie.
+
+- `10-pare-feu-dmz/cours-pare-feu-dmz-anime` : animation de 36 écrans (moteur
+  du cours NAT/PAT), page imprimable, deux schémas SVG. `draft: true`.
+- Fil : un serveur web piraté dans le réseau interne, puis dans la DMZ ;
+  niveaux de sécurité, pare-feu à états, publication, configuration ASA 5506-X.
+- Contrôles : tous les écrans, retours, pause, aucune requête externe ; HTML et
+  PDF rendus et relus. `show conn` écarté : absent de l'aide de Packet Tracer.
+- `10-pare-feu-dmz/index.qmd` inchangé (« À venir ») jusqu'à la publication.
 
 ## 2026-12-23 — BTS2 : publication du TP 7 et des exercices NAT/PAT
 
