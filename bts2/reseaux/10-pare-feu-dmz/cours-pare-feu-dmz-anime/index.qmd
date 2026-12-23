@@ -1,0 +1,249 @@
+---
+title: "Cours animé — Pare-feu et DMZ"
+description: "Une présentation animée : où placer un serveur public, zones et niveaux de sécurité, pare-feu à états et commandes Cisco ASA, un clic par étape."
+type: cours
+domaine: reseaux
+chapitre: "10 — Pare-feu et DMZ"
+categories: [cours, reseaux]
+mots-cles: [pare-feu, firewall, DMZ, zone démilitarisée, ASA, niveau de sécurité, security-level, pare-feu à états, ACL, NAT statique, inside, outside, Packet Tracer]
+objectifs:
+  - "Justifier le placement d’un serveur dans une DMZ."
+  - "Prévoir ce qu’un pare-feu ASA laisse passer, d’après ses niveaux de sécurité."
+  - "Expliquer comment un pare-feu à états reconnaît une réponse."
+  - "Reconnaître les commandes qui publient un serveur de la DMZ."
+prerequis:
+  - "Adressage IPv4 et route par défaut"
+  - "Ports TCP et UDP"
+  - "ACL étendues"
+  - "NAT statique et PAT"
+duree: "1 h"
+order: 10
+date-modified: 2026-12-23
+draft: true
+lang: fr
+resources:
+  - fichiers/
+---
+
+## Objectifs et prérequis
+
+Vous allez apprendre à ouvrir un serveur au public **sans exposer les postes** de
+l’entreprise. Vous devez connaître les ports TCP, les ACL, le NAT statique et le
+PAT.
+
+## Situation de départ
+
+Une entreprise héberge son site web. Tout Internet doit pouvoir l’ouvrir. Où
+placer le serveur ?
+
+**Première idée : dans le réseau interne**, à côté des postes. Le site
+fonctionne. Mais un pirate exploite une faille du site et prend le contrôle du
+serveur. Il attaque alors les postes voisins. Le routeur ne voit rien : entre
+deux machines du même réseau, le trafic ne passe pas par lui.
+
+Le serveur et les postes ne doivent donc pas être dans le même réseau.
+
+## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/pare-feu-dmz.html" title="Présentation animée : pare-feu et DMZ"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir la présentation en grand](fichiers/pare-feu-dmz.html){target="_blank"}
+
+Cliquez dans la présentation, puis avancez avec la flèche droite.
+La touche **F** met en plein écran et la touche **P** met en pause.
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+La présentation animée est en ligne :
+<https://jbs-sti.github.io/bts2/reseaux/10-pare-feu-dmz/cours-pare-feu-dmz-anime/fichiers/pare-feu-dmz.html>.
+Les sections suivantes en reprennent le contenu.
+
+:::
+
+### La DMZ, une zone à part
+
+Un **pare-feu** est un équipement qui contrôle le trafic entre plusieurs réseaux.
+Il laisse passer ce qui est autorisé et refuse le reste.
+
+La **DMZ** (*demilitarized zone*, zone démilitarisée) est un réseau séparé, relié
+au pare-feu. On y place les machines qu’un inconnu, sur Internet, doit pouvoir
+joindre : site web, relais de messagerie, DNS public. Les postes, les fichiers et
+la base de données restent dans le réseau interne.
+
+![Les trois zones du pare-feu ASA et leur niveau de sécurité.](img/zones-asa.svg){fig-alt="Le pare-feu ASA relie trois zones. À gauche, inside, niveau 100 : le réseau interne 192.168.1.0/24, avec PC1 en 192.168.1.10, relié à GigabitEthernet1/2, d’adresse 192.168.1.1. En haut, dmz, niveau 50 : le réseau 172.16.1.0/24, avec le serveur en 172.16.1.10, relié à GigabitEthernet1/3, d’adresse 172.16.1.1. À droite, outside, niveau 0 : Internet, avec les clients et les pirates, relié à GigabitEthernet1/1, d’adresse 203.0.113.1." width=68%}
+
+### Les niveaux de sécurité
+
+Le pare-feu Cisco **ASA** donne à chaque zone un nom et un **niveau de
+sécurité**, de 0 (aucune confiance) à 100 (confiance totale). Sans ACL, deux
+règles suffisent :
+
+- **descendre** est permis : de 100 vers 50, par exemple ;
+- **monter** est refusé : de 0 vers 100, par exemple.
+
+### Le pare-feu à états
+
+PC1 ouvre un site sur Internet : il descend, c’est permis. Mais la réponse, elle,
+monte de 0 vers 100. Pourquoi passe-t-elle ?
+
+1. Quand PC1 ouvre la connexion, l’ASA la **note** dans une table : adresses et
+   ports.
+2. La réponse arrive. L’ASA cherche la connexion dans sa table.
+3. Elle y est : la réponse passe. Un paquet inconnu est refusé.
+
+C’est un pare-feu **à états** : il se souvient des connexions ouvertes.
+
+| | ACL simple d’un routeur | Pare-feu à états |
+|:---|:---|:---|
+| Ce qu’il examine | chaque paquet, seul | la connexion entière |
+| Mémoire | aucune | une table des connexions |
+| Réponses | il faut prévoir une règle | reconnues automatiquement |
+
+### Publier le serveur
+
+Un client d’Internet veut ouvrir notre site : il monte de 0 vers 50. C’est refusé
+par défaut. Il faut **deux choses** :
+
+1. une **adresse publique** : un NAT statique lie `203.0.113.10` à `172.16.1.10` ;
+2. une **autorisation** : une ACL sur `outside`, pour le port TCP 80 seulement.
+
+Et si le pirate prend le contrôle du site ? Il veut aller vers les postes : il
+monte de 50 vers 100, c’est refusé. La DMZ n’empêche pas le piratage du serveur ;
+elle **limite les dégâts**.
+
+![Quatre trajets et la décision du pare-feu.](img/trajets.svg){fig-alt="Quatre trajets. De PC1, inside 100, vers un site web, outside 0 : permis car on descend, et la réponse revient. D’un client, outside 0, vers le port 80 du serveur, dmz 50 : permis par l’ACL, et seulement ce port. D’un pirate, outside 0, vers PC1, inside 100 : refusé car on monte. Du serveur piraté, dmz 50, vers PC1, inside 100 : refusé car on monte." width=68%}
+
+## Observer et appliquer
+
+**Plateforme : Cisco Packet Tracer, pare-feu ASA 5506-X.** Les commandes se
+saisissent en mode de configuration globale.
+
+**1. Déclarer les trois zones.** Chaque interface reçoit un nom, un niveau et une
+adresse.
+
+```text
+interface GigabitEthernet1/1
+ nameif outside
+ security-level 0
+ ip address 203.0.113.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet1/2
+ nameif inside
+ security-level 100
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet1/3
+ nameif dmz
+ security-level 50
+ ip address 172.16.1.1 255.255.255.0
+ no shutdown
+ exit
+```
+
+**2. Faire sortir les postes.** Sur l’ASA, un **objet réseau** porte la règle NAT.
+Le masque est normal, pas générique. La dernière ligne est la route par défaut
+vers le fournisseur d’accès.
+
+```text
+object network POSTES
+ subnet 192.168.1.0 255.255.255.0
+ nat (inside,outside) dynamic interface
+ exit
+route outside 0.0.0.0 0.0.0.0 203.0.113.254
+```
+
+**3. Publier le serveur.** Le NAT statique, puis l’ACL et son application.
+
+```text
+object network SITE
+ host 172.16.1.10
+ nat (dmz,outside) static 203.0.113.10
+ exit
+access-list WEB-DMZ extended permit tcp any host 172.16.1.10 eq 80
+access-group WEB-DMZ in interface outside
+```
+
+Le piège : l’ACL cite la **vraie adresse** du serveur, `172.16.1.10`, et non son
+adresse publique.
+
+**4. Suivre aussi le ping.** Par défaut, l’ASA ne suit pas le ping (protocole
+ICMP) : la demande sort, mais la réponse est refusée. On lui demande de
+l’**inspecter**.
+
+```text
+class-map inspection_default
+ match default-inspection-traffic
+policy-map global_policy
+ class inspection_default
+  inspect icmp
+service-policy global_policy global
+```
+
+**Vérifier**, en mode privilégié, après avoir ouvert le site depuis un client :
+
+```text
+show interface ip brief
+show xlate
+show access-list
+show running-config
+```
+
+Le site est inaccessible ? Contrôlez dans l’ordre :
+
+1. les interfaces : nom, niveau, `no shutdown` ;
+2. le NAT : `(dmz,outside)`, dans cet ordre, et les adresses ;
+3. l’ACL : vraie adresse, bon port, appliquée avec `access-group` ;
+4. les routes : route par défaut de l’ASA, passerelle du serveur.
+
+## Exercices de vérification
+
+1. Une entreprise possède un site web public, un serveur de fichiers pour ses
+   employés et une imprimante. Que place-t-elle dans la DMZ ? Pourquoi ?
+2. Sans aucune ACL, que fait l’ASA de ces demandes : `inside` vers `dmz`,
+   `dmz` vers `outside`, `dmz` vers `inside` ?
+3. PC1 reçoit la page d’un site d’Internet, alors qu’aucune ACL n’autorise
+   `outside` vers `inside`. Expliquez.
+4. Un collègue écrit la ligne suivante, et le site reste inaccessible. Corrigez-la.
+
+   ```text
+   access-list WEB-DMZ extended permit tcp any host 203.0.113.10 eq 80
+   ```
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+1. Seulement le site web : lui seul doit être joignable depuis Internet. Les
+   deux autres restent dans le réseau interne.
+2. `inside` vers `dmz` (100 vers 50) : permis. `dmz` vers `outside` (50 vers 0) :
+   permis. `dmz` vers `inside` (50 vers 100) : refusé.
+3. PC1 a ouvert la connexion. L’ASA l’a notée dans sa table : il reconnaît la
+   réponse et la laisse passer.
+4. L’ACL doit citer la vraie adresse du serveur :
+   `access-list WEB-DMZ extended permit tcp any host 172.16.1.10 eq 80`.
+:::
+
+## Synthèse
+
+- Un serveur joignable depuis Internet se place dans une **DMZ**.
+- Sur l’ASA, **descendre** d’un niveau est permis, **monter** est refusé.
+- Un pare-feu **à états** laisse revenir les réponses aux connexions ouvertes.
+- Publier un serveur : un **NAT statique** et une **ACL**.
+- La DMZ protège les **postes** ; elle ne corrige pas la faille du site.
+
+## Pour aller plus loin
+
+L’animation simplifie : la table des connexions d’un ASA contient d’autres
+informations, comme l’état de la connexion et sa durée. Les numéros de port des
+clients sont des exemples.
+
+Un vrai site utilise HTTPS : on autorise alors le port 443, souvent avec le
+port 80.
+
+- [RFC 5737, adresses réservées à la documentation](https://www.rfc-editor.org/rfc/rfc5737.html),
+  comme les adresses publiques de ce cours

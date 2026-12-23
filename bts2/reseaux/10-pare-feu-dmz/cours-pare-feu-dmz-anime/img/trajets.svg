@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-labelledby="title desc">
+<title id="title">Ce que le pare-feu laisse passer</title>
+<desc id="desc">Quatre trajets. Inside vers outside : permis, la réponse revient. Outside vers dmz, port 80 : permis par l’ACL. Outside vers inside : refusé. Dmz vers inside : refusé.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs>
+<rect width="900" height="400" fill="white"/>
+<text x="20" y="34" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">Trajet demandé</text>
+<text x="620" y="34" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">Décision du pare-feu</text>
+<path d="M20 48H880" fill="none" stroke="#111" stroke-width="2"/>
+<rect x="20" y="64" width="160" height="60" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+<text x="100" y="89" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">PC1</text>
+<text x="100" y="110" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">inside · 100</text>
+<rect x="410" y="64" width="180" height="60" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+<text x="500" y="89" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">Site web</text>
+<text x="500" y="110" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">outside · 0</text>
+<path d="M182 84H406" fill="none" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M408 106H186" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+<text x="620" y="89" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">PERMIS : on descend</text>
+<text x="620" y="110" font-family="sans-serif" font-size="14" text-anchor="start" fill="#111">la réponse revient (connexion connue)</text>
+<rect x="20" y="148" width="160" height="60" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+<text x="100" y="173" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">Client</text>
+<text x="100" y="194" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">outside · 0</text>
+<rect x="410" y="148" width="180" height="60" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+<text x="500" y="173" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">Serveur, port 80</text>
+<text x="500" y="194" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">dmz · 50</text>
+<path d="M182 168H406" fill="none" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M408 190H186" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+<text x="620" y="173" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">PERMIS par l’ACL</text>
+<text x="620" y="194" font-family="sans-serif" font-size="14" text-anchor="start" fill="#111">et seulement ce port</text>
+<rect x="20" y="232" width="160" height="60" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+<text x="100" y="257" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">Pirate</text>
+<text x="100" y="278" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">outside · 0</text>
+<rect x="410" y="232" width="180" height="60" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+<text x="500" y="257" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">PC1</text>
+<text x="500" y="278" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">inside · 100</text>
+<path d="M182 262H284" fill="none" stroke="#111" stroke-width="3"/>
+<path d="M282 248L310 276M310 248L282 276" fill="none" stroke="#111" stroke-width="5"/>
+<text x="620" y="257" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">REFUSÉ : on monte</text>
+<text x="620" y="278" font-family="sans-serif" font-size="14" text-anchor="start" fill="#111">aucune ACL ne l’autorise</text>
+<rect x="20" y="316" width="160" height="60" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+<text x="100" y="341" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">Serveur piraté</text>
+<text x="100" y="362" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">dmz · 50</text>
+<rect x="410" y="316" width="180" height="60" rx="8" fill="#f2f2f2" stroke="#111" stroke-width="2"/>
+<text x="500" y="341" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#111">PC1</text>
+<text x="500" y="362" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#111">inside · 100</text>
+<path d="M182 346H284" fill="none" stroke="#111" stroke-width="3"/>
+<path d="M282 332L310 360M310 332L282 360" fill="none" stroke="#111" stroke-width="5"/>
+<text x="620" y="341" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">REFUSÉ : on monte</text>
+<text x="620" y="362" font-family="sans-serif" font-size="14" text-anchor="start" fill="#111">les postes sont protégés</text>
+</svg>

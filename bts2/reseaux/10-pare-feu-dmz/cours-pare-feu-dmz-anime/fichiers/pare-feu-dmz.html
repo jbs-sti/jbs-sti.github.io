@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protéger un serveur public : pare-feu et DMZ — animation</title>
+<style>
+@font-face{font-family:Nunito;src:url(Nunito-VF.ttf) format("truetype");font-weight:200 1000}
+:root{--paper:#F4F2EC;--paper2:#ECE9E0;--ink:#16150F;--ink2:#4A4840;--ink3:#6E6B62;--line:#8C8980;--yel:#F6D77A;--gold:#D9A21B;--blue:#9CC3E6;--red:#C8372D;--green:#2F6B4F;--g1:#cfe6d6;--r1:#f3d2cd;--b1:#d3e5f4;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--paper);user-select:none}
+.instant,.instant *{transition:none!important}
+.mono{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.eyebrow{position:absolute;left:40px;top:20px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--ink3)}
+h1{position:absolute;left:40px;top:40px;margin:0;font-weight:1000;font-size:46px;line-height:1;text-transform:uppercase}
+.legend{position:absolute;right:40px;top:38px;display:flex;gap:12px}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:900;font-size:16px;background:#fff;white-space:nowrap}
+.pill.rq{background:var(--yel)}.pill.rp{background:var(--blue)}
+/* scène : la topologie */
+.zone{position:absolute;top:112px;height:386px;border:3px dashed var(--line);border-radius:22px;transition:background .4s,border-color .4s}
+.zone>span{position:absolute;top:-15px;left:20px;background:var(--paper);padding:0 10px;font-weight:1000;font-size:18px;white-space:nowrap}
+.zone>em{position:absolute;top:-19px;right:18px;font-style:normal;font-weight:1000;font-size:18px;border:2.5px solid var(--ink);border-radius:99px;padding:2px 16px;background:#fff;opacity:0;transition:opacity .4s}
+.sides .zone>em{opacity:1}
+.sides #zin{background:var(--g1);border-color:var(--green);border-style:solid}
+.sides #zout{background:var(--b1);border-color:var(--ink2);border-style:dashed}
+svg.wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+.w{stroke:var(--ink2);stroke-width:5;fill:none}
+.dev{position:absolute;display:flex;align-items:center;gap:14px;transform:translateY(-50%);transition:opacity .4s}
+.dev .nm{font-weight:1000;font-size:20px;line-height:1.15}
+.dev .ip{font-size:18px;font-weight:700;border-radius:6px;padding:0 4px;margin-left:-4px;transition:background .3s;white-space:nowrap}
+.ip.hi{background:var(--yel)}.ip.bad{background:var(--r1)}
+.pcico{width:84px;height:58px;border-radius:9px;background:#22211d;padding:6px;position:relative;margin-bottom:10px}
+.pcico i{display:block;height:100%;background:#fff;border-radius:3px;transition:background .3s}
+.pcico:after{content:"";position:absolute;left:24px;bottom:-10px;width:36px;height:9px;background:var(--line);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.dev.on .pcico i{background:var(--yel)}.dev.ok .pcico i{background:var(--blue)}.dev.ko .pcico i{background:var(--r1)}
+.rack{width:84px;height:70px;border:2.5px solid var(--ink);border-radius:8px;background:linear-gradient(#ebe8df,#c9c5ba);display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 7px}
+.rack i{height:13px;background:#22211d;border-radius:3px;position:relative}
+.rack i:after{content:"";position:absolute;right:5px;top:3.5px;width:6px;height:6px;border-radius:50%;background:#7fd19b}
+.dev.on .rack i:after,.dev.ok .rack i:after{background:var(--yel)}
+.say{position:absolute;left:98px;top:calc(100% - 4px);border:2px solid var(--ink);border-radius:99px;background:#fff;padding:0 12px;font-weight:900;font-size:16px;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:3}
+.say.show{opacity:1}.dev.ko .say{background:var(--r1);border-color:var(--red)}.dev.ok .say{background:var(--blue)}.dev.on .say{background:var(--yel)}
+#stage #pausebadge{top:42px;right:330px}
+#sw{position:absolute;left:412px;top:262px;width:62px;height:76px;border:2.5px solid var(--ink);border-radius:10px;background:linear-gradient(#ebe8df,#c9c5ba);text-align:center;font-weight:1000;font-size:17px;padding-top:22px}
+.port{position:absolute;top:314px;font-size:17px;font-weight:900;line-height:1.3;text-align:center;width:140px}
+.port b{display:inline-block;font-weight:700;border-radius:6px;padding:0 4px;transition:background .3s}
+.port b.hi{background:var(--yel)}
+/* paquets */
+#packets{position:absolute;inset:0;pointer-events:none;z-index:6}
+.pk{position:absolute;left:0;top:0;width:276px;height:78px;margin:-39px 0 0 -138px;border:2.5px solid var(--ink);border-radius:12px;background:var(--yel);box-shadow:4px 4px 0 var(--ink);padding:5px 10px;display:grid;grid-template-columns:44px 1fr;align-content:center;row-gap:3px;align-items:center}
+.pk.rep{background:var(--blue)}.pk.dead{background:var(--r1);border:3px solid var(--red)}
+.pk i{font-style:normal;font-weight:1000;font-size:14px;letter-spacing:.04em}
+.pk b{font-size:17px;font-weight:700;border:2px solid transparent;border-radius:6px;padding:0 5px;line-height:1.35;justify-self:start;white-space:nowrap}
+.pk b.chg{background:#fff;border-color:var(--red)}
+.flyer{position:absolute;left:0;top:0;border:2.5px solid var(--ink);border-radius:99px;padding:3px 14px;font-weight:700;font-size:18px;background:#fff;white-space:nowrap;z-index:9}
+.boom{position:absolute;transform:translate(-50%,-50%);font-weight:1000;font-size:20px;color:#fff;background:var(--red);border:3px solid var(--ink);border-radius:99px;padding:4px 16px;white-space:nowrap;z-index:7}
+/* panneaux du bas */
+.panel{position:absolute;left:40px;width:1520px;top:514px;height:208px;border:2px solid var(--ink);border-radius:18px;background:#fff;box-shadow:6px 6px 0 var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;z-index:4;padding:10px 20px}
+.panel.open{opacity:1;transform:none}
+.panel h2{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);font-weight:900}
+#tab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+#tab th{background:var(--ink);color:var(--yel);font-size:18px;padding:4px 12px;text-align:left;font-weight:900}
+#tab th:first-child{width:90px}
+#tab td{font-size:19px;font-weight:700;padding:0 12px;height:36px;border-bottom:2px solid var(--paper2)}
+#tab td span{transition:opacity .3s,background .3s;border-radius:6px;padding:1px 6px;margin-left:-6px}
+#tab td span.hid{opacity:0}
+#tab td span.hi,#tab tr.hit td span{background:var(--yel)}
+#tab th.hi{background:var(--gold);color:var(--ink)}
+#cli{background:#22211d;color:var(--paper)}
+#cli h2{color:var(--line)}
+.cl{display:grid;grid-template-columns:890px 1fr;font-size:19px;line-height:29px;transition:opacity .3s;opacity:0}
+.cl.show{opacity:1}.cl.full{grid-template-columns:1fr}.cl.full em{color:var(--yel)}.cl{min-height:29px}
+.cl code{font-family:inherit;white-space:pre}.cl code u{text-decoration:none;color:var(--yel);font-weight:700}
+.cl em{font-family:Nunito,sans-serif;font-style:normal;font-size:18px;font-weight:800;color:#cfe6d6}
+#note .row{display:flex;gap:18px;margin-top:8px}
+.nc{flex:1;border:2px solid var(--ink);border-radius:14px;padding:9px 16px;min-height:148px;background:var(--paper);opacity:0;transition:opacity .4s;font-size:20px;font-weight:800;line-height:1.3}
+.nc.show{opacity:1}.nc b{display:block;font-size:22px;font-weight:1000;margin-bottom:3px}.nc.y{background:var(--yel)}
+.nc .mono{font-weight:700}
+/* grandes cartes */
+.card{position:absolute;left:150px;width:1300px;top:106px;height:608px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;z-index:7;padding:26px 42px}
+.card.open{opacity:1;transform:none}
+.card h3{margin:0 0 16px;font-size:34px;font-weight:1000;text-transform:uppercase}
+#cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+#cmp th{background:var(--ink);color:var(--yel);font-size:23px;padding:10px 16px;text-align:left}
+#cmp th:first-child{width:230px}
+#cmp td{font-size:22px;font-weight:800;padding:13px 16px;border-bottom:2px solid var(--paper2);line-height:1.3;vertical-align:top}
+#cmp td .mono{font-size:18px;font-weight:700}
+#cmp tr.r,.rl{opacity:0;transition:opacity .35s}#cmp tr.r.show,.rl.show{opacity:1}
+#recap{background:var(--yel)}
+.rl{font-size:27px;font-weight:800;margin:0 0 19px;line-height:1.3}.rl b{font-weight:1000}
+/* bas de scène */
+#parts{position:absolute;left:0;right:0;top:737px;display:flex;justify-content:center;gap:10px}
+#parts span{border:2px solid var(--line);border-radius:99px;padding:3px 16px;font-weight:900;font-size:14px;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase}
+#parts span.on{background:var(--ink);border-color:var(--ink);color:var(--yel)}
+#subbar{position:absolute;left:40px;right:40px;top:776px;height:100px;background:var(--ink);border-radius:18px;display:flex;align-items:center;padding:0 20px 0 32px;gap:22px;z-index:8}
+#sub{flex:1;color:var(--paper);font-size:29px;font-weight:700;line-height:1.3;margin:0}
+#sub .k{color:var(--yel);font-weight:1000}
+.ctl{display:flex;align-items:center;gap:10px;flex:none}
+.ctl button{height:52px;min-width:52px;border-radius:99px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:900 17px Nunito,system-ui,sans-serif;cursor:pointer;padding:0 16px}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl #next{background:var(--yel);color:var(--ink);border-color:var(--yel);box-shadow:4px 4px 0 var(--paper);padding:0 22px}
+.ctl button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.num{color:var(--line);font-weight:900;font-size:15px;min-width:64px;text-align:center}
+.hint{position:absolute;right:44px;top:880px;font-size:13px;color:var(--ink3);font-weight:700}
+#pausebadge{position:absolute;right:40px;top:737px;background:var(--yel);border:2px solid var(--ink);border-radius:99px;padding:3px 16px;font-weight:1000;font-size:14px;z-index:9;opacity:0}
+#pausebadge.show{opacity:1}
+/* pare-feu et DMZ */
+#zdmz,.wdmz,#pdmz,.g{opacity:0;transition:opacity .5s}
+.dmz #zdmz,.dmz .wdmz,.dmz #pdmz,.dmz .g{opacity:1}
+.dmz .wold{opacity:0}.wold{transition:opacity .3s}
+#srv{transition:left 1.4s ease-in-out,top 1.4s ease-in-out,opacity .4s}
+.dmz #srv{left:738px!important;top:182px!important}
+#sw{left:345px;top:262px}
+#fw{position:absolute;left:710px;top:355px;width:140px;height:90px;border:2.5px solid var(--ink);border-radius:16px;background:#22211d;color:var(--paper);box-shadow:6px 6px 0 var(--ink);text-align:center;font-weight:1000;font-size:30px;line-height:1.1;padding-top:14px;transition:box-shadow .3s}
+#fw small{display:block;font-size:15px;color:var(--yel);font-weight:900}
+#fw.hot{box-shadow:0 0 0 7px var(--gold)}
+.port{top:414px;z-index:1}
+.verdict{position:absolute;transform:translate(-50%,-50%);font-weight:1000;font-size:20px;border:3px solid var(--ink);border-radius:99px;padding:4px 16px;white-space:nowrap;z-index:9;background:var(--g1)}
+.verdict.no{background:var(--red);color:#fff}
+#web .say{left:98px;right:auto}
+#stage #pausebadge{top:42px;right:360px}
+#tab th:nth-child(4){width:560px}
+.cl{line-height:28px;min-height:28px}
+#cmp td small{font-size:17px;font-weight:700;color:var(--ink2)}
+#cmp td.yes{background:var(--g1)}#cmp td.no{background:var(--r1)}#cmp td.mid{background:var(--yel)}#cmp td.na{color:var(--line)}
+#cmp th:first-child{width:250px}
+.zone>em{top:auto;right:14px;bottom:14px;font-size:20px;padding:3px 6px 3px 16px}
+.zone>em b{display:inline-block;background:var(--ink);color:var(--yel);border-radius:99px;padding:0 14px;margin-left:6px;font-size:24px}
+#zdmz>em{right:auto;left:16px;bottom:auto;top:54px}#zout>em{bottom:auto;top:14px}
+.sides #zdmz{background:var(--paper2);border-color:var(--gold)}
+.pk.evil{background:var(--r1)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="eyebrow">BTS CIEL 2 · Réseaux · Pare-feu et DMZ</div>
+  <h1>Protéger un serveur public</h1>
+  <div class="legend"><span class="pill rq">Demande</span><span class="pill rp">Réponse</span></div>
+
+  <div class="zone" id="zin" style="left:36px;width:400px;height:386px"><span>Réseau interne · 192.168.1.0/24</span><em>INSIDE <b>100</b></em></div>
+  <div class="zone" id="zdmz" style="left:500px;width:560px;height:150px"><span>DMZ · 172.16.1.0/24</span><em>DMZ <b>50</b></em></div>
+  <div class="zone" id="zout" style="left:1124px;width:440px;height:386px"><span>Internet</span><em>OUTSIDE <b>0</b></em></div>
+  <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+    <path class="w" d="M300 190L376 300M300 300H376M400 300L520 400H710M850 400H1040M1040 400L1150 190M1040 400L1150 300M1040 400L1150 410"/>
+    <path class="w wold" d="M312 428L376 300"/>
+    <path class="w wdmz" d="M780 355V225"/>
+  </svg>
+  <div class="dev" id="pc1" style="left:58px;top:190px"><div class="pcico"><i></i></div><div><div class="nm">PC1</div><div class="ip mono">192.168.1.10</div></div><div class="say"></div></div>
+  <div class="dev" id="pc2" style="left:58px;top:300px"><div class="pcico"><i></i></div><div><div class="nm">PC2</div><div class="ip mono">192.168.1.11</div></div><div class="say"></div></div>
+  <div class="dev" id="srv" style="left:58px;top:415px"><div class="rack"><i></i><i></i><i></i></div><div><div class="nm">Notre serveur</div><div class="ip mono">192.168.1.100</div></div><div class="say"></div></div>
+  <div id="sw">SW</div>
+  <div id="fw"><b>R1</b><small>routeur</small></div>
+  <div class="port" style="left:556px"><span class="g">g1/2</span><br><b class="mono">192.168.1.1</b></div>
+  <div class="port" style="left:862px"><span class="g">g1/1</span><br><b class="mono" id="pub">203.0.113.1</b></div>
+  <div class="port" id="pdmz" style="left:795px;top:270px;text-align:left"><span class="g">g1/3</span> <b class="mono">172.16.1.1</b></div>
+  <div class="dev" id="web" style="left:1150px;top:190px"><div class="rack"><i></i><i></i><i></i></div><div><div class="nm">Un site web</div><div class="ip mono">198.51.100.80</div></div><div class="say"></div></div>
+  <div class="dev" id="cli1" style="left:1150px;top:300px"><div class="pcico"><i></i></div><div><div class="nm">Un client</div><div class="ip mono">198.51.100.60</div></div><div class="say"></div></div>
+  <div class="dev" id="pir" style="left:1150px;top:410px"><div class="pcico"><i></i></div><div><div class="nm">Un pirate</div><div class="ip mono">198.51.100.66</div></div><div class="say"></div></div>
+
+  <div class="panel" id="tab"><h2 id="tabt"></h2><table class="mono"><thead><tr><th>Pro</th><th>Qui a ouvert</th><th>Vers qui</th><th>Retour accepté</th></tr></thead><tbody></tbody></table></div>
+  <div class="panel mono" id="cli"><h2 id="clit"></h2><div id="clib"></div></div>
+  <div class="panel" id="note"><h2 id="notet"></h2><div class="row"></div></div>
+
+  <div class="card" id="cmp"><h3>Qui peut ouvrir une connexion vers qui ?</h3><table>
+    <tr><th>De ↓ &nbsp; vers →</th><th>inside (100)</th><th>dmz (50)</th><th>outside (0)</th></tr>
+    <tr class="r"><td>inside (100)</td><td class="na">—</td><td class="yes">✓ Oui<br><small>100 → 50 : on descend</small></td><td class="yes">✓ Oui<br><small>100 → 0 : on descend</small></td></tr>
+    <tr class="r"><td>dmz (50)</td><td class="no">✗ Non<br><small>50 → 100 : on monte</small></td><td class="na">—</td><td class="yes">✓ Oui<br><small>50 → 0 : on descend</small></td></tr>
+    <tr class="r"><td>outside (0)</td><td class="no">✗ Non<br><small>0 → 100 : on monte</small></td><td class="mid">Seulement ce que l'ACL autorise<br><small>ici, TCP port 80 du serveur</small></td><td class="na">—</td></tr>
+    <tr class="r"><td colspan="4">Les réponses reviennent quand l'ASA suit la connexion. Pour le ping, il faut le lui demander.</td></tr>
+  </table></div>
+  <div class="card" id="recap"><h3>À retenir</h3>
+    <p class="rl">Un serveur joignable depuis Internet se place dans une <b>DMZ</b>, jamais au milieu des postes.</p>
+    <p class="rl">L'ASA donne un <b>niveau de sécurité</b> à chaque zone. <b>Descendre</b> est permis, <b>monter</b> est refusé.</p>
+    <p class="rl">Un pare-feu <b>à états</b> note les connexions ouvertes : il laisse revenir les <b>réponses</b>, et elles seules.</p>
+    <p class="rl">Publier un serveur : un <b>NAT statique</b> pour l'adresse, une <b>ACL</b> pour l'autorisation.</p>
+    <p class="rl">Si le serveur est piraté, la DMZ protège les <b>postes</b>. Elle ne corrige pas la faille du site.</p>
+    <p class="rl">Un <b>ping</b> sans réponse n'est pas toujours une panne : l'ASA ne le suit pas par défaut.</p>
+  </div>
+
+  <div id="packets"></div>
+  <div id="parts"><span>1 · Problème</span><span>2 · Zones</span><span>3 · États</span><span>4 · Publier</span><span>5 · Configurer</span><span>6 · Vérifier</span></div>
+  <div id="subbar">
+    <p id="sub" aria-live="polite"></p>
+    <div class="ctl">
+      <button id="restart" title="Recommencer (touche Début)" aria-label="Recommencer">↺</button>
+      <button id="prev" title="Étape précédente (←)" aria-label="Étape précédente">←</button>
+      <button id="pause" title="Pause (P)" aria-label="Pause (P)" disabled>❚❚</button>
+      <span class="num" id="num"></span>
+      <button id="next" title="Étape suivante (→, espace)">Suivant →</button>
+      <button id="fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+    </div>
+  </div>
+  <div class="hint">→ / espace : étape suivante · P : pause · ← : retour · F : plein écran</div>
+  <div id="pausebadge">❚❚ PAUSE · P ou → pour reprendre</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+let scale=1;
+function fit(){scale=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${scale})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- moteur d'étapes (repris des animations « Client / serveur » et « VLAN ») ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fast=RM,running=false,step=0,nav=false,paused=false,frozen=[];
+const pend=new Set();
+const D=ms=>fast?1:ms;
+function startT(o){o.t0=performance.now();o.t=setTimeout(()=>{pend.delete(o);o.r()},o.rem)}
+const wait=ms=>fast?Promise.resolve():new Promise(r=>{const o={r,rem:ms,t:null};pend.add(o);if(!paused)startT(o)});
+function pause(){if(paused||!running)return;paused=true;pend.forEach(o=>{if(o.t!=null){clearTimeout(o.t);o.t=null;o.rem=Math.max(0,o.rem-(performance.now()-o.t0))}});
+ frozen=document.getAnimations().filter(a=>a.playState==='running');frozen.forEach(a=>a.pause());pui()}
+function resume(){if(!paused)return;paused=false;frozen.forEach(a=>a.play());frozen=[];pend.forEach(o=>{if(o.t==null)startT(o)});pui()}
+function pui(){const b=$('#pause');b.textContent=paused?'▶':'❚❚';b.disabled=!running&&!paused;$('#pausebadge').classList.toggle('show',paused)}
+const isCss=a=>(window.CSSAnimation&&a instanceof CSSAnimation)||(window.CSSTransition&&a instanceof CSSTransition);
+function skip(){resume();fast=true;pend.forEach(o=>{clearTimeout(o.t);o.r()});pend.clear();document.getAnimations().forEach(a=>{if(!isCss(a))a.finish()})}
+
+/* ---------- outils de la scène ---------- */
+const PC1='192.168.1.10', OLD='192.168.1.100', SRV='172.16.1.10', PUB='203.0.113.1', PSRV='203.0.113.10', WEB='198.51.100.80', CLI='198.51.100.60', PIR='198.51.100.66';
+const YI={pc1:190,pc2:300,old:415}, YO={web:190,cli1:300,pir:410};
+/* arrêts devant le pare-feu : côté inside, outside, dmz */
+const AL=[566,330], AR=[990,330], AD=[780,308], C=[780,400];
+const fromIn=id=>[[300,YI[id]],[376,300],[440,325],AL], fromOut=id=>[[1290,YO[id]],[1110,360],AR];
+const toDmz=[C,[780,300],[780,190]];
+const rev=a=>a.slice().reverse();
+let P=null,Q=null;
+function pk(src,dst,cls=''){const el=document.createElement('div');el.className='pk '+cls;
+ el.innerHTML=`<i>SRC</i><b class="mono s">${src}</b><i>DST</i><b class="mono d">${dst}</b>`;$('#packets').append(el);return el}
+function put(el,p){el.style.transform=`translate(${p[0]}px,${p[1]}px)`}
+async function go(el,pts,ms){
+ const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const T=L[L.length-1]||1;put(el,pts[0]);
+ const a=el.animate(pts.map((p,i)=>({transform:`translate(${p[0]}px,${p[1]}px)`,offset:L[i]/T})),{duration:D(ms),easing:'ease-in-out',fill:'forwards'});
+ try{await a.finished}catch(e){return}
+ put(el,pts[pts.length-1]);a.cancel()}
+function pos(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return[(r.left+r.width/2-s.left)/scale,(r.top+r.height/2-s.top)/scale]}
+async function fly(text,from,to,ms=1000,bg='#fff'){
+ if(fast)return;
+ const f=document.createElement('div');f.className='flyer mono';f.textContent=text;f.style.background=bg;$('#packets').append(f);
+ const a=pos(from),b=pos(to),t=p=>`translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`;
+ try{await f.animate([{transform:t(a)},{transform:t(b)}],{duration:D(ms),easing:'ease-in-out',fill:'forwards'}).finished}catch(e){}f.remove()}
+async function swap(el,part,val,from){await fly(val,from,el.querySelector(part),900,'#F6D77A');const b=el.querySelector(part);b.textContent=val;b.classList.add('chg')}
+const calm=el=>el.querySelectorAll('.chg').forEach(b=>b.classList.remove('chg'));
+/* avis du pare-feu, au-dessus du paquet arrêté */
+function verdict(text,p,ok=false){const b=document.createElement('div');b.className='verdict '+(ok?'':'no');b.textContent=text;b.style.left=p[0]+'px';b.style.top=(p[1]-58)+'px';$('#packets').append(b);return b}
+async function refuse(el,text,p){hot(true);await wait(500);el.classList.add('dead');verdict(text,p);hot(false)}
+async function allow(text,p,ms=1000){hot(true);await wait(400);const v=verdict(text,p,true);await wait(ms);v.remove();hot(false)}
+const wipe=()=>{$('#packets').innerHTML='';P=Q=null};
+function st(id,cls='',text=''){const d=$('#'+id);d.classList.remove('on','ok','ko');if(cls)d.classList.add(cls);const s=d.querySelector('.say');if(text)s.textContent=text;s.classList.toggle('show',!!text)}
+const calmAll=()=>['pc1','pc2','srv','web','cli1','pir'].forEach(i=>st(i));
+const hot=on=>$('#fw').classList.toggle('hot',on);
+const panel=id=>$$('.panel').forEach(p=>p.classList.toggle('open',p.id===id));
+function dmz(on){stage.classList.toggle('dmz',on);$('#srv .ip').textContent=on?SRV:OLD;$('#fw b').textContent=on?'ASA':'R1';$('#fw small').textContent=on?'pare-feu':'routeur'}
+function table(title,rows=[]){$('#tabt').textContent=title;$('#tab tbody').innerHTML='';rows.forEach(r=>addRow(r));panel('tab')}
+function addRow(r,hid=false){const tr=document.createElement('tr');tr.innerHTML=r.map(c=>`<td><span class="${hid?'hid':''}">${c}</span></td>`).join('');$('#tab tbody').append(tr);return[...tr.querySelectorAll('span')]}
+async function learn(r,srcEl,dstEl){
+ const c=addRow(r,true);c[0].classList.remove('hid');
+ await fly(r[1],srcEl,c[1],800);c[1].classList.remove('hid');
+ await fly(r[2],dstEl,c[2],800);c[2].classList.remove('hid');await wait(200);c[3].classList.remove('hid')}
+const hit=(r,on=true)=>$$('#tab tbody tr')[r].classList.toggle('hit',on);
+async function cli(title,lines,ms=600){$('#clit').textContent=title;
+ $('#clib').innerHTML=lines.map(l=>`<div class="cl${!l[0]&&l[1]?' full':''}">${!l[0]&&l[1]?'':`<code>${l[0]}</code>`}<em>${l[1]||''}</em></div>`).join('');panel('cli');await wait(450);
+ for(const l of $$('#clib .cl')){l.classList.add('show');await wait(ms)}}
+async function note(title,cards,ms=700){$('#notet').textContent=title;
+ $('#note .row').innerHTML=cards.map(c=>`<div class="nc ${c[2]||''}"><b>${c[0]}</b>${c[1]}</div>`).join('');panel('note');await wait(400);
+ for(const c of $$('#note .nc')){c.classList.add('show');await wait(ms)}}
+const TC="Table des connexions de l'ASA";
+
+function reset(){
+ document.getAnimations().forEach(a=>{if(!isCss(a))a.cancel()});
+ pend.forEach(o=>clearTimeout(o.t));pend.clear();paused=false;frozen=[];
+ wipe();stage.classList.remove('sides');dmz(false);calmAll();hot(false);
+ panel('');$('#tab tbody').innerHTML='';$('#clib').innerHTML='';$('#note .row').innerHTML='';
+ $$('.card').forEach(c=>c.classList.remove('open'));$$('.rl,#cmp tr.r').forEach(e=>e.classList.remove('show'));
+}
+const reveal=async(sel,ms)=>{for(const e of $$(sel)){e.classList.add('show');await wait(ms)}};
+const M=s=>`<span class="mono">${s}</span>`;
+
+/* ---------- étapes ---------- */
+const STEPS=[
+{p:0,sub:"Une entreprise veut publier son [site web]. Où placer le serveur ?",run:async()=>{}},
+{p:0,sub:"Première idée : dans le [réseau interne], à côté des postes.",run:async()=>{st('srv','on','Je suis ici');await wait(300)}},
+{p:0,sub:"R1 publie le serveur avec un NAT statique. Un client ouvre le site : [ça marche].",run:async()=>{
+ st('srv');st('cli1','on');P=pk(CLI,PSRV+':80');await go(P,fromOut('cli1'),1500);hot(true);await swap(P,'.d',OLD+':80',$('#fw'));await wait(400);hot(false);calm(P);
+ await go(P,[AR,C,...rev(fromIn('old'))],2000);P.remove();P=null;st('srv','ok','Voici la page');st('cli1','ok','Site ouvert ✓')}},
+{p:0,sub:"Un [pirate] passe par la même porte. Il exploite une faille du site.",run:async()=>{
+ st('cli1');st('srv');st('pir','on');P=pk(PIR,PSRV+':80','evil');await go(P,fromOut('pir'),1500);hot(true);await swap(P,'.d',OLD+':80',$('#fw'));await wait(300);hot(false);calm(P);
+ await go(P,[AR,C,...rev(fromIn('old'))],2000);P.remove();P=null;st('srv','ko','Piraté !')}},
+{p:0,sub:"Depuis le serveur, il attaque ses [voisins] : les postes.",run:async()=>{
+ P=pk(OLD,PC1,'evil');await go(P,[[300,415],[376,300],[300,190]],1800);P.remove();P=null;st('pc1','ko','Attaqué');await wait(300);st('pc2','ko','Attaqué')}},
+{p:0,sub:"R1 n'a pas vu cette attaque : entre voisins, le trafic [ne passe pas par lui].",run:async()=>{
+ await note('Pourquoi est-ce si grave ?',[
+ ['Le serveur est exposé','Tout Internet peut lui parler. C\'est donc la première cible.'],
+ ['Les postes sont à côté','Même réseau, même switch : aucun équipement ne filtre entre eux.'],
+ ['La conclusion','Le serveur et les postes ne doivent pas être dans le même réseau.','y']])}},
+
+{p:1,sub:"La solution : une zone à part pour le serveur, la [DMZ]. Un [pare-feu] tient les trois portes.",run:async()=>{
+ panel('');calmAll();await wait(300);dmz(true);await wait(1600)}},
+{p:1,sub:"DMZ veut dire [zone démilitarisée]. On y met ce qui doit être joignable depuis Internet.",run:async()=>{
+ await note('Où placer chaque machine ?',[
+ ['Dans la DMZ','Le site web, le relais de messagerie, le DNS public.','y'],
+ ['Dans le réseau interne','Les postes, les fichiers, la base de données, les imprimantes.'],
+ ['La bonne question','Un inconnu, sur Internet, doit-il pouvoir lui parler ?']])}},
+{p:1,sub:"Le pare-feu Cisco ASA donne à chaque zone un [nom] et un [niveau de sécurité], de 0 à 100.",run:async()=>{
+ panel('');stage.classList.add('sides');await wait(500)}},
+{p:1,sub:"Première règle : [descendre] est permis. PC1 ouvre le site de la DMZ : 100 → 50.",run:async()=>{
+ st('pc1','on');P=pk(PC1,SRV+':80');await go(P,fromIn('pc1'),1600);await allow('100 → 50 : permis',AL);await go(P,[AL,...toDmz],1500);P.remove();P=null;st('srv','ok');st('pc1','ok')}},
+{p:1,sub:"Deuxième règle : [monter] est refusé. Un inconnu tente d'entrer : 0 → 100.",run:async()=>{
+ calmAll();st('pir','on');P=pk(PIR,PUB+':3389');await go(P,fromOut('pir'),1500);await refuse(P,'0 → 100 : refusé',AR)}},
+{p:1,sub:"Deux règles suffisent pour prévoir le [comportement par défaut] de l'ASA.",run:async()=>{
+ wipe();calmAll();await note('Sans aucune ACL',[
+ ['On descend : permis','100 → 50, 100 → 0 et 50 → 0.'],
+ ['On monte : refusé','0 → 50, 0 → 100 et 50 → 100.'],
+ ['Et la réponse ?','PC1 consulte un site (100 → 0). La réponse doit monter (0 → 100). Passe-t-elle ?','y']])}},
+
+{p:2,sub:"PC1 ouvre un site sur Internet. Il descend : l'ASA [laisse passer].",run:async()=>{
+ table(TC);st('pc1','on');P=pk(PC1+':50000',WEB+':443');await go(P,fromIn('pc1'),1600);await allow('100 → 0 : permis',AL)}},
+{p:2,sub:"Mais il fait plus : il [note la connexion] dans une table.",run:async()=>{
+ hot(true);await learn(['tcp',PC1+':50000',WEB+':443','oui, tant que la connexion est ouverte'],P.querySelector('.s'),P.querySelector('.d'));await wait(300);hot(false)}},
+{p:2,sub:"Il traduit aussi l'adresse (PAT, comme au chapitre précédent), puis [envoie].",run:async()=>{
+ await swap(P,'.s',PUB+':50000',$('#pub'));await wait(400);calm(P);await go(P,[AL,C,...rev(fromOut('web'))],2200);P.remove();P=null;st('web','ok','Demande reçue')}},
+{p:2,sub:"La réponse monte : 0 → 100. Mais la connexion est [dans la table] : elle passe.",run:async()=>{
+ P=pk(WEB+':443',PUB+':50000','rep');await go(P,fromOut('web'),1600);hit(0);await allow('Connexion connue : permis',AR,1200);
+ await swap(P,'.d',PC1+':50000',$$('#tab tbody td span')[1]);await wait(300);calm(P);hit(0,false);await go(P,[AR,C,...rev(fromIn('pc1'))],2000);P.remove();P=null;st('pc1','ok','Page reçue ✓');st('web')}},
+{p:2,sub:"Le pirate imite une réponse. Aucune ligne ne correspond : [refusé].",run:async()=>{
+ calmAll();st('pir','on','Je suis une réponse…');P=pk(PIR+':443',PUB+':50000','rep');await go(P,fromOut('pir'),1500);await refuse(P,'Connexion inconnue : refusé',AR)}},
+{p:2,sub:"C'est un pare-feu [à états] : il se souvient des connexions. Une simple ACL, non.",run:async()=>{
+ wipe();calmAll();await note('Deux façons de filtrer',[
+ ['ACL simple d\'un routeur','Elle juge chaque paquet seul, sans mémoire. Il faut prévoir une règle pour les réponses.'],
+ ['Pare-feu à états','Il juge la première demande, puis reconnaît les réponses grâce à sa table.','y']])}},
+
+{p:3,sub:"Un client veut voir notre site. Il monte : 0 → 50. Par défaut, c'est [refusé].",run:async()=>{
+ panel('');st('cli1','on');P=pk(CLI+':50100',PSRV+':80');await go(P,fromOut('cli1'),1500);await refuse(P,'0 → 50 : refusé',AR);st('cli1','ko','Site inaccessible')}},
+{p:3,sub:"Pour publier le serveur, il faut [deux choses] : une adresse et une autorisation.",run:async()=>{
+ wipe();calmAll();await note('Publier un serveur de la DMZ',[
+ ['1. Une adresse publique',`NAT statique :<br>${M(PSRV)} ↔ ${M(SRV)}`],
+ ['2. Une autorisation',`ACL sur l'interface outside :<br>tout Internet → serveur, ${M('TCP 80')}`],
+ ['Rien de plus','Un seul serveur, un seul port. Tout le reste demeure refusé.','y']])}},
+{p:3,sub:"Le client revient. L'ACL [autorise] le port 80 et l'ASA traduit la destination.",run:async()=>{
+ table(TC);st('cli1','on');P=pk(CLI+':50100',PSRV+':80');await go(P,fromOut('cli1'),1500);await allow('ACL : TCP 80 autorisé',AR);hot(true);
+ await swap(P,'.d',SRV+':80',$('#srv .ip'));await learn(['tcp',CLI+':50100',SRV+':80','oui, tant que la connexion est ouverte'],P.querySelector('.s'),P.querySelector('.d'));hot(false);calm(P);
+ await go(P,[AR,...toDmz],1600);P.remove();P=null;st('srv','ok')}},
+{p:3,sub:"La réponse part [sans règle de plus] : elle descend, et la connexion est connue.",run:async()=>{
+ P=pk(SRV+':80',CLI+':50100','rep');await go(P,[[780,190],AD],900);hot(true);hit(0);await wait(500);await swap(P,'.s',PSRV+':80',$('#fw'));await wait(400);hit(0,false);hot(false);calm(P);
+ await go(P,[AD,C,...rev(fromOut('cli1'))],2000);P.remove();P=null;st('srv');st('cli1','ok','Site ouvert ✓')}},
+{p:3,sub:"Le pirate essaie le [port 22], celui de l'administration à distance (SSH) : refusé.",run:async()=>{
+ calmAll();st('pir','on');P=pk(PIR+':50200',PSRV+':22');await go(P,fromOut('pir'),1500);await refuse(P,'Pas dans l\'ACL : refusé',AR)}},
+{p:3,sub:"Pire : il pirate le site par le port 80. Il vise les postes : 50 → 100, [refusé].",run:async()=>{
+ wipe();panel('');st('pir');st('srv','ko','Piraté !');P=pk(SRV,PC1,'evil');await go(P,[[780,190],AD],1100);await refuse(P,'50 → 100 : refusé',[1026,366]);st('pc1','ok','Protégé ✓');st('pc2','ok','Protégé ✓')}},
+{p:3,sub:"La DMZ n'empêche pas le piratage du site. Elle [limite les dégâts].",run:async()=>{
+ await note('Ce que fait la DMZ',[
+ ['Elle protège les postes','Un serveur piraté ne peut pas ouvrir de connexion vers le réseau interne.','y'],
+ ['Elle ne répare pas le site','La faille reste à corriger : mises à jour, mots de passe, code du site.'],
+ ['Attention aux exceptions','Chaque règle ajoutée de la DMZ vers l\'interne rouvre une porte.']])}},
+
+{p:4,sub:"Sur l'ASA, chaque interface reçoit un [nom], un [niveau] et une adresse.",run:async()=>{
+ wipe();calmAll();await cli('ASA 5506-X · configuration globale',[
+ ['interface GigabitEthernet1/1','g1/1 sur le schéma'],[' nameif <u>outside</u>','le nom de la zone'],[' security-level <u>0</u>','le niveau de confiance'],
+ [' ip address 203.0.113.1 255.255.255.0'],[' no shutdown']])}},
+{p:4,sub:"Mêmes commandes pour les deux autres : [seules les valeurs changent].",run:async()=>{
+ await note('Les trois interfaces',[
+ ['g1/1 · outside · 0',`${M('203.0.113.1')}<br>${M('255.255.255.0')}<br>vers Internet`],
+ ['g1/2 · inside · 100',`${M('192.168.1.1')}<br>${M('255.255.255.0')}<br>vers les postes`],
+ ['g1/3 · dmz · 50',`${M('172.16.1.1')}<br>${M('255.255.255.0')}<br>vers le serveur`,'y']])}},
+{p:4,sub:"[Sortir] : un PAT pour les postes et une route par défaut vers le fournisseur d'accès.",run:async()=>{
+ await cli('ASA · un objet réseau porte la règle NAT',[
+ ['object network <u>POSTES</u>','un nom au choix'],[' subnet 192.168.1.0 255.255.255.0','masque normal, pas générique'],
+ [' nat (<u>inside,outside</u>) dynamic interface','PAT avec l\'adresse de g1/1'],[' exit'],
+ ['route outside 0.0.0.0 0.0.0.0 203.0.113.254','la route par défaut']])}},
+{p:4,sub:"[Publier, 1] : le NAT statique lie le serveur à son adresse publique.",run:async()=>{
+ await cli('ASA · un second objet, pour le serveur',[
+ ['object network <u>SITE</u>'],[' host 172.16.1.10','la vraie adresse du serveur'],
+ [' nat (<u>dmz,outside</u>) static 203.0.113.10','son adresse vue d\'Internet'],[' exit']])}},
+{p:4,sub:"[Publier, 2] : l'ACL autorise le port 80. Elle cite la [vraie adresse] du serveur.",run:async()=>{
+ await cli('ASA · autoriser, puis appliquer',[
+ ['access-list <u>WEB-DMZ</u> extended permit tcp any host <u>172.16.1.10</u> eq 80','la règle'],
+ ['access-group <u>WEB-DMZ</u> in interface outside','son application'],['',''],
+ ['','Le piège : écrire 203.0.113.10 dans l\'ACL. L\'ASA attend l\'adresse privée.']])}},
+
+{p:5,sub:"Premier test : un ping vers Internet. La demande sort… mais [la réponse est refusée].",run:async()=>{
+ panel('');st('pc1','on');P=pk(PC1,WEB+' ping');await go(P,fromIn('pc1'),1300);await allow('100 → 0 : permis',AL,700);await swap(P,'.s',PUB,$('#pub'));calm(P);await go(P,[AL,C,...rev(fromOut('web'))],1700);P.remove();
+ P=pk(WEB+' ping',PUB,'rep');await go(P,fromOut('web'),1500);await refuse(P,'Ping non suivi : refusé',AR);st('pc1','ko','Délai dépassé')}},
+{p:5,sub:"Par défaut, l'ASA ne suit pas le ping (ICMP). On lui demande de l'[inspecter].",run:async()=>{
+ wipe();calmAll();await cli('ASA · suivre aussi le ping',[
+ ['class-map inspection_default','quel trafic ?'],[' match default-inspection-traffic','les protocoles usuels'],
+ ['policy-map global_policy','que faire ?'],[' class inspection_default'],['  <u>inspect icmp</u>','suivre le ping comme une connexion'],
+ ['service-policy global_policy global','sur toutes les interfaces']],500)}},
+{p:5,sub:"Quatre commandes pour [vérifier], après avoir créé du trafic.",run:async()=>{
+ await cli('ASA · mode privilégié',[
+ ['ciscoasa# <u>show interface ip brief</u>','adresses et état des interfaces'],
+ ['ciscoasa# <u>show xlate</u>','les traductions NAT'],
+ ['ciscoasa# <u>show access-list</u>','les règles et leurs compteurs'],
+ ['ciscoasa# <u>show running-config</u>','noms, niveaux et règles']])}},
+{p:5,sub:"Le site est inaccessible ? Contrôlez ces [quatre points], dans l'ordre.",run:async()=>{
+ await note('Dépanner',[
+ ['1. Interfaces',`Le bon ${M('nameif')}, le bon niveau, ${M('no shutdown')}.`],
+ ['2. NAT',`${M('(dmz,outside)')}, dans cet ordre, avec les bonnes adresses.`],
+ ['3. ACL',`Vraie adresse, bon port, appliquée avec ${M('access-group')}.`],
+ ['4. Routes','La route par défaut de l\'ASA et la passerelle du serveur.','y']])}},
+{p:5,sub:"Six trajets possibles. Pouvez-vous [prévoir] chaque réponse ?",run:async()=>{
+ panel('');$('#cmp').classList.add('open');await wait(500);await reveal('#cmp tr.r',900)}},
+{p:5,sub:"[À retenir.]",run:async()=>{
+ $('#cmp').classList.remove('open');$('#recap').classList.add('open');await wait(500);await reveal('.rl',900)}},
+];
+const N=STEPS.length;
+const K=s=>s.replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>');
+function ui(){$('#num').textContent=`${step} / ${N-1}`;$('#prev').disabled=step===0;$('#next').disabled=step===N-1;$('#next').textContent=step===0?'Commencer →':'Suivant →';
+ $$('#parts span').forEach((s,i)=>s.classList.toggle('on',i===STEPS[step].p))}
+function setSub(i){$('#sub').innerHTML=K(STEPS[i].sub)}
+async function play(i){running=true;fast=RM;setSub(i);ui();pui();try{await STEPS[i].run()}catch(e){console.error(e)}running=false;fast=RM;pui()}
+async function next(){if(paused){resume();return}if(nav)return;if(running){skip();return}if(step>=N-1)return;step++;await play(step)}
+async function goto(n){
+ if(nav)return;nav=true;
+ resume();if(running){skip();while(running)await new Promise(r=>setTimeout(r,20))}
+ stage.classList.add('instant');fast=true;reset();running=true;
+ for(let i=1;i<=n;i++){try{await STEPS[i].run()}catch(e){console.error(e)}}
+ running=false;step=n;setSub(n);fast=RM;ui();pui();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('instant')));nav=false;
+}
+const prev=()=>{if(step>0)goto(step-1)};
+const on=(id,f)=>$(id).addEventListener('click',e=>{e.stopPropagation();f()});
+on('#next',next);on('#prev',prev);on('#pause',()=>paused?resume():pause());on('#restart',()=>goto(0));
+function full(){const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen?.().catch(()=>{})}
+on('#fs',full);
+stage.addEventListener('click',e=>{if(!e.target.closest('button'))next()});
+addEventListener('keydown',e=>{
+ const k=e.key;
+ if(e.target.closest?.('button')&&(k===' '||k==='Enter'))return;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home'){e.preventDefault();goto(0)}
+ else if(k==='f'||k==='F')full();
+ else if(k==='p'||k==='P'||k==='MediaPlayPause'){e.preventDefault();paused?resume():pause()}
+});
+reset();setSub(0);ui();
+window.__goto=goto;window.__state=()=>({step,running,N});
+}
+</script>
+</body>
+</html>
