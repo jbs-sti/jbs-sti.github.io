@@ -16,7 +16,7 @@ prerequis:
 duree: "20 min"
 order: 15
 date-modified: 2026-12-23
-draft: true
+draft: false
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-12-21).
 aliases:

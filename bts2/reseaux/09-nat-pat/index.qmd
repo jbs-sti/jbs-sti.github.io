@@ -4,11 +4,34 @@ order: 9
 description: "Traduire les adresses privées et publiques avec NAT et PAT sur un routeur Cisco."
 format:
   html: default
-# Aucune ressource publiée. À la première : remplacer « À venir » par des
-# listes (`listing:`), sur le modèle de `04-subnetting-vlsm/index.qmd`.
+# Une liste par type de ressource publiée. À la publication des exercices et du
+# TP, ajouter leurs listes (modèle : `04-subnetting-vlsm/index.qmd`).
+listing:
+  - id: cours
+    contents: "*/index.qmd"
+    include:
+      type: cours
+    type: grid
+    sort: "order"
+    fields: [title, description]
+  - id: fiche
+    contents: "*/index.qmd"
+    include:
+      type: fiche
+    type: grid
+    sort: "order"
+    fields: [title, description]
 # Ancienne adresse, avant la réorganisation des chapitres (2026-12-21).
 aliases:
   - /bts2/reseaux/05-nat-pat/index.html
 ---
 
-**À venir** : les ressources de ce chapitre ne sont pas encore en ligne.
+## Cours
+
+::: {#cours}
+:::
+
+## Fiches
+
+::: {#fiche}
+:::
