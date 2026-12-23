@@ -1,0 +1,39 @@
+---
+title: "TP 8 — Pare-feu et DMZ (Lumitech)"
+description: "Installer un pare-feu ASA dans Packet Tracer, créer les zones inside, dmz et outside, faire sortir les postes, puis publier un serveur web sans exposer le réseau interne."
+type: tp
+domaine: reseaux
+chapitre: "10 — Pare-feu et DMZ"
+categories: [tp, reseaux]
+mots-cles: [pare-feu, DMZ, ASA, zone, niveau de sécurité, security-level, nameif, pare-feu à états, inspection ICMP, NAT statique, PAT, ACL, Packet Tracer]
+objectifs:
+  - "Créer trois zones de sécurité sur un pare-feu ASA."
+  - "Prévoir et vérifier ce que l'ASA laisse passer d'après les niveaux de sécurité."
+  - "Faire sortir les postes avec un PAT et expliquer le retour des réponses."
+  - "Publier un serveur de la DMZ avec un NAT statique et une ACL."
+  - "Justifier la place d'un serveur public dans une DMZ."
+prerequis:
+  - "Adressage IPv4 et masques"
+  - "Passerelle et route par défaut"
+  - "NAT statique et PAT"
+  - "ACL étendues"
+duree: "2 h"
+order: 20
+date-modified: 2026-12-23
+draft: true
+lang: fr
+resources:
+  - fichiers/
+---
+
+*Plateforme : Cisco Packet Tracer, pare-feu ASA 5506-X, routeur 2911 et switch
+2960-24TT.*
+
+Ce TP est indépendant des autres. Il part d'un fichier Packet Tracer vierge :
+la configuration de départ est donnée dans le sujet.
+
+## Document
+
+Le sujet du TP (4 pages) est à télécharger en PDF :
+
+**[Télécharger le sujet (PDF)](fichiers/tp-pare-feu-dmz-lumitech.pdf)**
