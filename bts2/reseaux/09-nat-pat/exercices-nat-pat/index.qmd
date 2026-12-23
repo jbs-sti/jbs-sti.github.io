@@ -14,11 +14,11 @@ objectifs:
   - "Écrire l'ACL et le masque générique qui désignent un réseau à traduire."
   - "Compléter, puis dépanner, une configuration NAT sur un routeur Cisco."
 prerequis:
-  - "Cours « La traduction d'adresses : NAT et PAT »"
+  - "Cours animé « NAT et PAT »"
   - "Fiche « Le NAT et le PAT : la méthode pas à pas »"
 duree: "1 h 30"
 order: 30
-date-modified: 2026-10-25
+date-modified: 2026-12-23
 draft: true
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-12-21).
@@ -34,20 +34,19 @@ d'adresses jusqu'au dépannage complet d'un routeur : faites-les dans
 l'ordre.
 
 Vous devez connaître le
-[cours sur le NAT et le PAT](../cours-nat-pat/index.qmd) du chapitre. Vous
-devez aussi savoir écrire un masque générique, vu au chapitre 04 avec les
-ACL.
+[cours animé « NAT et PAT »](../cours-nat-pat-anime/index.qmd). Vous devez
+aussi savoir écrire le masque générique d'une ACL.
 
-Toutes les configurations visent **Cisco Packet Tracer 9.0.1**, avec un
-routeur **Cisco 2911** sous **IOS 15.1**. Comme dans le cours,
-GigabitEthernet0/0 est l'interface côté LAN et GigabitEthernet0/1
-l'interface côté FAI.
+Toutes les configurations visent **Cisco Packet Tracer**, avec un routeur
+**Cisco 2911** (IOS 15.1). Comme dans le cours, G0/0 est l'interface côté
+réseau privé (LAN) et G0/1 l'interface côté fournisseur d'accès (FAI).
 
 ::: {.callout-tip}
 ## Support autorisé
 
-Gardez sous les yeux la fiche « Le NAT et le PAT : la méthode pas à pas ».
-Elle reprend les commandes des trois modes et la check-list de dépannage.
+Gardez sous les yeux la fiche
+[« Le NAT et le PAT : la méthode pas à pas »](../fiche-nat-pat/index.qmd).
+Elle donne les commandes de chaque mode et la check-list de dépannage.
 :::
 
 | Exercice | Compétence | Durée indicative |
@@ -86,6 +85,17 @@ publiques, comme dans le cours.
 
 Un client vous transmet une liste d'adresses relevées dans ses journaux.
 
+Vous connaissez les trois plages privées de la RFC 1918. D'autres plages ont
+un usage **spécial** : elles ne sont ni privées au sens de la RFC 1918, ni
+publiques.
+
+| Plage spéciale | De | À | Usage |
+|:---|:---|:---|:---|
+| `100.64.0.0/10` | `100.64.0.0` | `100.127.255.255` | réseau interne des opérateurs |
+| `127.0.0.0/8` | `127.0.0.0` | `127.255.255.255` | bouclage : la machine elle-même |
+| `169.254.0.0/16` | `169.254.0.0` | `169.254.255.255` | lien local : poste sans réponse DHCP |
+| `224.0.0.0/4` | `224.0.0.0` | `239.255.255.255` | multicast : un groupe de machines |
+
 **1.1** Pour chaque adresse, indiquez si elle est **privée** (RFC 1918),
 **publique** ou **spéciale**. Pour une adresse privée ou spéciale, donnez
 la plage qui la contient.
@@ -103,10 +113,9 @@ la plage qui la contient.
 | i | `192.167.10.1` | | |
 | j | `224.0.0.5` | | |
 | k | `127.10.0.1` | | |
-| l | `203.0.113.9` | | |
 
 **1.2** Montrez par le calcul que la plage `172.16.0.0/12` s'arrête à
-`172.31.255.255`. Faites de même pour l'espace partagé `100.64.0.0/10`.
+`172.31.255.255`.
 
 **1.3** Un poste de la clinique affiche l'adresse `169.254.33.2` avec
 `ipconfig`. Que s'est-il passé ? Ce poste peut-il accéder à Internet ?
@@ -293,10 +302,10 @@ Le cahier des charges :
 
 ```text
 ! Packet Tracer, RV (2911, IOS 15.1), mode de configuration globale
-interface GigabitEthernet0/0
+interface g0/0
  ip address 172.18.4.1 255.255.254.0
  ip nat ____(1)
-interface GigabitEthernet0/1
+interface g0/1
  ip address 203.0.113.18 255.255.255.240
  ip nat ____(2)
 exit
@@ -362,10 +371,10 @@ naviguer en même temps. Écrivez la commande de chacune.
 
 ```text
 ! Packet Tracer, RK (2911, IOS 15.1), commandes saisies
-interface GigabitEthernet0/0
+interface g0/0
  ip address 192.168.20.1 255.255.252.0
  ip nat outside
-interface GigabitEthernet0/1
+interface g0/1
  ip address 198.51.100.66 255.255.255.248
  ip nat inside
 exit
@@ -382,7 +391,7 @@ Résultat : aucun poste n'accède à Internet, et `show ip nat translations`
 reste vide.
 
 **8.1** Cette configuration contient **cinq erreurs**. Trouvez-les en
-suivant la check-list de dépannage du cours.
+suivant la check-list de la fiche.
 
 **8.2** Pour chaque erreur, décrivez le symptôme qu'elle produirait si
 elle était la seule.
@@ -393,9 +402,8 @@ le pool `SORTIE`.
 ::: {.callout-note}
 ## Coup de pouce
 
-La check-list : interfaces inside et outside ; ACL et masque générique ;
-noms identiques ; taille du pool ; route par défaut ; apparition des
-traductions.
+La check-list : interfaces ; ACL et masque générique ; règle (nom du pool,
+`overload`) ; route par défaut ; table.
 :::
 
 ## Corrigé
@@ -410,18 +418,13 @@ traductions.
 | b | `172.31.255.254` | privée | `172.16.0.0/12`, presque à la fin |
 | c | `172.32.0.10` | publique | aucune : `172.32` est après `172.31` |
 | d | `192.168.255.1` | privée | `192.168.0.0/16` |
-| e | `100.64.12.7` | spéciale | espace partagé des opérateurs `100.64.0.0/10` |
+| e | `100.64.12.7` | spéciale | réseau interne des opérateurs `100.64.0.0/10` |
 | f | `100.128.0.1` | publique | aucune : `100.128` est après `100.127` |
 | g | `169.254.33.2` | spéciale | lien local `169.254.0.0/16` (APIPA) |
 | h | `11.0.0.1` | publique | aucune : `11` sort de `10.0.0.0/8` |
 | i | `192.167.10.1` | publique | aucune : `192.167` est avant `192.168` |
 | j | `224.0.0.5` | spéciale | multicast `224.0.0.0/4` |
 | k | `127.10.0.1` | spéciale | bouclage `127.0.0.0/8` |
-| l | `203.0.113.9` | spéciale | documentation, RFC 5737 |
-
-Le cas l est un piège. Cette adresse est réservée à la documentation : elle
-n'appartient à personne. Dans cette série, elle joue le rôle d'une adresse
-publique.
 
 **1.2** Le préfixe /12 fixe 8 + 4 bits. Le 2^e^ octet garde donc
 4 bits fixes et 4 bits libres :
@@ -435,12 +438,8 @@ publique.
 Le bloc compte 2^4^ = 16 valeurs, de 16 à 16 + 16 − 1 = 31. La plage va
 de `172.16.0.0` à `172.31.255.255`.
 
-Le préfixe /10 fixe 8 + 2 bits. Dans le 2^e^ octet, le bloc compte
-2^6^ = 64 valeurs : de 64 à 64 + 64 − 1 = 127. L'espace partagé va de
-`100.64.0.0` à `100.127.255.255`.
-
 **1.3** Le poste n'a pas reçu de réponse DHCP. Il s'est attribué lui-même
-une adresse du lien local : c'est l'APIPA. Cette adresse spéciale ne
+une adresse du lien local (mécanisme APIPA). Cette adresse spéciale ne
 sert que sur le réseau local : le poste n'accède pas à Internet. Il faut
 d'abord rétablir le DHCP.
 
@@ -585,7 +584,7 @@ Cas c : 4 + 1 = 5. Cas e : 0 + 63 = 63.
 ! Packet Tracer, 2911 (IOS 15.1), mode de configuration globale
 access-list 10 permit 10.50.16.0 0.0.15.255
 ! désigne 10.50.16.0 à 10.50.31.255, soit le /20
-ip nat inside source list 10 interface GigabitEthernet0/1 overload
+ip nat inside source list 10 interface g0/1 overload
 ! PAT sur l'adresse de G0/1
 ```
 
@@ -627,10 +626,10 @@ La configuration complète :
 
 ```text
 ! Packet Tracer, RV (2911, IOS 15.1), mode de configuration globale
-interface GigabitEthernet0/0
+interface g0/0
  ip address 172.18.4.1 255.255.254.0
  ip nat inside
-interface GigabitEthernet0/1
+interface g0/1
  ip address 203.0.113.18 255.255.255.240
  ip nat outside
 exit
@@ -696,24 +695,30 @@ d'inactivité : 24 h par défaut sous IOS pour un NAT dynamique sans ports.
 Packet Tracer peut s'écarter de ce délai. L'administrateur peut aussi
 vider la table avec `clear ip nat translation *`.
 
-**7.5** Il faut passer au PAT. Deux solutions :
+**7.5** Il faut passer au PAT. Videz d'abord la table, puis retirez
+l'ancienne règle :
 
 ```text
-! Packet Tracer, RM (2911, IOS 15.1), mode de configuration globale
-ip nat inside source list 5 pool MEDIA overload
+! Packet Tracer, RM (2911, IOS 15.1), mode privilégié
+clear ip nat translation *
+configure terminal
+no ip nat inside source list 5 pool MEDIA
+```
+
+Écrivez ensuite **une** des deux règles :
+
+```text
 ! solution 1 : PAT sur le pool existant
+ip nat inside source list 5 pool MEDIA overload
 ```
 
 ```text
-! Packet Tracer, RM (2911, IOS 15.1), mode de configuration globale
-ip nat inside source list 5 interface GigabitEthernet0/1 overload
 ! solution 2 : PAT sur l'adresse de G0/1, sans pool
+ip nat inside source list 5 interface g0/1 overload
 ```
 
-Dans les deux cas, retirez d'abord l'ancienne liaison avec
-`no ip nat inside source list 5 pool MEDIA`. Si le routeur refuse, videz
-d'abord la table avec `clear ip nat translation *`. Pour 40 postes, une
-seule adresse publique suffit largement : la solution 2 libère le pool.
+Pour 40 postes, une seule adresse publique suffit : la solution 2 libère le
+pool.
 
 ### Exercice 8
 
@@ -735,11 +740,11 @@ Le masque générique correct pour un /22 : `255.255.252.0` donne
 
 ```text
 ! Packet Tracer, RK (2911, IOS 15.1), mode de configuration globale
-interface GigabitEthernet0/0
+interface g0/0
  no ip nat outside
  ip nat inside
 ! G0/0 : côté LAN
-interface GigabitEthernet0/1
+interface g0/1
  no ip nat inside
  ip nat outside
 ! G0/1 : côté FAI
@@ -763,9 +768,8 @@ Contrôlez ensuite avec un ping d'un poste vers Internet, puis
 **Les méthodes à retenir**
 
 - **Privée ou publique.** Les trois plages RFC 1918 : `10.0.0.0/8`,
-  `172.16.0.0/12` (de `172.16` à `172.31`), `192.168.0.0/16`. Méfiez-vous
-  aussi des plages spéciales : bouclage, lien local, multicast, espace
-  partagé `100.64.0.0/10`.
+  `172.16.0.0/12` (de `172.16` à `172.31`), `192.168.0.0/16`. Les
+  plages spéciales ne sont ni privées, ni publiques.
 - **Les quatre noms se donnent du point de vue du routeur.** Inside
   local : adresse réelle de l'hôte interne. Inside global : son adresse
   vue d'Internet. Outside local et outside global sont presque toujours
@@ -781,8 +785,8 @@ Contrôlez ensuite avec un ping d'un poste vers Internet, puis
   inside global : PAT.
 - **Masque générique = `255.255.255.255` − masque.** Vérifiez la
   dernière adresse couverte.
-- **Dépanner dans l'ordre de la check-list** : interfaces, ACL, noms,
-  pool, route par défaut, traductions.
+- **Dépanner dans l'ordre de la check-list** : interfaces, ACL, règle,
+  route par défaut, table.
 
 **Les erreurs fréquentes**
 
@@ -816,8 +820,8 @@ Retirez d'abord l'ancienne ligne avec
 `192.0.2.37` est alors libre pour un autre usage. Les autres ports de
 `192.0.2.34` restent disponibles pour le PAT des postes.
 
-Le TP du chapitre vous fera appliquer ces configurations dans Packet
-Tracer.
+Le [TP 7 « NAT et PAT »](../tp-nat-pat-lumitech/index.qmd) met ces
+configurations en pratique dans Packet Tracer.
 
 Sources :
 

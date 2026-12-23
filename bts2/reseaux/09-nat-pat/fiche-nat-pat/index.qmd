@@ -1,20 +1,21 @@
 ---
 title: "Le NAT et le PAT : la méthode pas à pas"
-description: "Choisir le bon mode de traduction, configurer un NAT statique, une redirection de port, un NAT dynamique ou un PAT sur un routeur Cisco en quatre étapes, puis vérifier et dépanner avec une check-list."
+description: "Choisir le bon mode de traduction, le configurer sur un routeur Cisco en quatre étapes, puis vérifier et dépanner avec une check-list."
 type: fiche
 domaine: reseaux
 chapitre: "09 — NAT/PAT"
 categories: [fiche, reseaux]
-mots-cles: [NAT, PAT, NAT overload, NAT statique, NAT dynamique, redirection de port, pool NAT, inside local, inside global, RFC 1918, masque générique, table NAT, Packet Tracer]
+mots-cles: [NAT, PAT, overload, NAT statique, NAT dynamique, redirection de port, pool, inside local, inside global, masque générique, table NAT, Packet Tracer]
 objectifs:
-  - "Choisir le mode de traduction adapté à un besoin : NAT statique, redirection de port, NAT dynamique ou PAT."
-  - "Configurer ce mode sur un routeur Cisco en suivant les quatre étapes de la méthode."
-  - "Vérifier une traduction et diagnostiquer une panne à l'aide de la check-list."
+  - "Choisir le mode adapté à un besoin : NAT statique, redirection de port, NAT dynamique ou PAT."
+  - "Configurer ce mode sur un routeur Cisco en suivant quatre étapes."
+  - "Vérifier une traduction et trouver une panne avec la check-list."
 prerequis:
-  - "Cours « La traduction d'adresses : NAT et PAT » du chapitre 05"
+  - "Cours animé « NAT et PAT »"
+  - "Masque générique d'une ACL"
 duree: "20 min"
-order: 20
-date-modified: 2026-10-25
+order: 15
+date-modified: 2026-12-23
 draft: true
 lang: fr
 # Ancienne adresse, avant la réorganisation des chapitres (2026-12-21).
@@ -24,304 +25,197 @@ aliases:
 
 ## Objectifs et prérequis
 
-Cette fiche résume la méthode du cours
-[« La traduction d'adresses : NAT et PAT »](../cours-nat-pat/index.qmd).
-Gardez-la sous les yeux pendant le TP du chapitre. Elle vous aide à choisir
-un mode, à le configurer, puis à vérifier qu'il fonctionne.
+Cette fiche résume la méthode du
+[cours animé « NAT et PAT »](../cours-nat-pat-anime/index.qmd). Gardez-la
+sous les yeux pour configurer ou dépanner un routeur.
 
-Le vocabulaire du cours doit vous être familier : table NAT, pool, inside
-et outside. Revoyez aussi le masque générique du
-[cours ACL du chapitre 04](../../08-acl/cours-acl/index.qmd).
-
-Toutes les commandes visent **Cisco Packet Tracer 9.0.1**, routeur
-**Cisco 2911** sous **IOS 15.1**. G0/0 est l'interface interne, G0/1
-l'interface externe.
+**Plateforme : Cisco Packet Tracer, routeur 2911 (IOS 15.1).**
 
 ## Situation de départ
 
-Reprenez la topologie du cours. Le LAN `192.168.1.0/24` sort vers le FAI
-par l'interface G0/1 de R1, d'adresse `203.0.113.1`. Le serveur interne a
-l'adresse `192.168.1.100`.
+Le réseau est celui du cours.
 
-Vous avez deux besoins :
+| Machine | Adresse |
+|:---|:---|
+| PC1, PC2, PC3 | `192.168.1.10`, `.11`, `.12` |
+| Serveur interne | `192.168.1.100` |
+| R1, côté réseau privé (G0/0) | `192.168.1.1/24` |
+| R1, côté Internet (G0/1) | `203.0.113.1/24` |
+| Routeur du fournisseur d'accès (FAI) | `203.0.113.254` |
+| Serveur web sur Internet | `198.51.100.80` |
 
-- **sortir** : les postes du LAN doivent accéder à Internet ;
-- **entrer** : le serveur doit être joignable depuis Internet.
-
-Avant de taper une commande, posez-vous deux questions. Combien
-d'adresses publiques avez-vous ? Et dans quel sens le trafic doit-il
-s'établir ?
+L'adresse du routeur du FAI n'est pas dans le cours : elle est choisie ici
+pour écrire la route par défaut.
 
 ## Notions essentielles
 
-### Les adresses à connaître
+### Le vocabulaire
 
-Les adresses privées servent dans le réseau local. Elles ne sont pas
-routables sur Internet : c'est pourquoi il faut les traduire.
-
-| Plage privée (RFC 1918) | Préfixe | Bornes |
+| Terme Cisco | Signification | Exemple |
 |:---|:---|:---|
-| « classe A » | `10.0.0.0/8` | `10.0.0.0` – `10.255.255.255` |
-| « classe B » | `172.16.0.0/12` | `172.16.0.0` – `172.31.255.255` |
-| « classe C » | `192.168.0.0/16` | `192.168.0.0` – `192.168.255.255` |
+| Inside local | la vraie adresse du poste | `192.168.1.10` |
+| Inside global | le même poste, vu d'Internet | `203.0.113.1` |
+| Outside local | le serveur, vu du réseau privé | `198.51.100.80` |
+| Outside global | la vraie adresse du serveur | `198.51.100.80` |
 
-Les « adresses publiques » des exemples sont des adresses de
-**documentation** (RFC 5737) : `192.0.2.0/24`, `198.51.100.0/24` et
-`203.0.113.0/24`. Un exemple n'utilise jamais les adresses réelles d'un
-organisme.
-
-::: {.callout-warning}
-## La plage « classe B » est un /12
-
-Elle va de `172.16` à `172.31`. Ainsi, `172.25.0.1` est privée, mais
-`172.32.0.1` est publique.
-:::
-
-### Les quatre types d'adresses
-
-Ces termes se lisent **toujours du point de vue du routeur qui fait le
-NAT**. *Inside* ou *outside* dit où se trouve l'hôte. *Local* ou *global*
-dit comment son adresse est vue.
-
-| Terme Cisco | Ce qu'il désigne | Exemple du cours |
-|:---|:---|:---|
-| Inside local | adresse **réelle** de l'hôte interne, en général privée | `192.168.1.10` |
-| Inside global | adresse sous laquelle l'hôte interne **apparaît sur Internet** | `203.0.113.1` |
-| Outside local | adresse de l'hôte externe **vue depuis le réseau interne** | `198.51.100.80` |
-| Outside global | adresse **réelle** de l'hôte externe sur Internet | `198.51.100.80` |
-
-Presque toujours, outside local = outside global. Le NAT classique traduit
-l'**inside local** en **inside global**.
+À l'aller, R1 change la **source**. Au retour, il change la **destination**.
 
 ### Quel mode choisir ?
 
-| Votre besoin | Mode | Adresses publiques | Commande clé |
-|:---|:---|:---|:---|
-| Publier un serveur à une adresse fixe | NAT statique | 1 par serveur | `ip nat inside source static` |
-| Publier un seul service d'un serveur | Redirection de port | un port d'une adresse, partageable avec le PAT | `ip nat inside source static tcp` |
-| Faire sortir des postes avec un pool | NAT dynamique | 1 par hôte **actif** | `ip nat pool` + `ip nat inside source list … pool …` |
-| Faire sortir tout le LAN avec une adresse | PAT (*overload*) | 1 pour tout le réseau | `ip nat inside source list … interface … overload` |
-
-Le PAT est le cas le plus courant : c'est ce que fait votre box. Le NAT
-dynamique est rare aujourd'hui. Derrière un PAT, aucune connexion entrante
-n'est possible, sauf redirection de port.
+| Votre besoin | Mode | Adresses publiques |
+|:---|:---|:---|
+| Faire sortir tous les postes | **PAT** | une seule suffit |
+| Publier un serveur entier | **NAT statique** | une par serveur |
+| Publier un seul service (un port) | **Redirection de port** | celle de R1 suffit |
+| Donner une adresse publique à chaque poste actif | **NAT dynamique** (rare) | une par poste actif |
 
 ## Méthode et exemple
 
-### La démarche en quatre étapes
+### Étape 1 : déclarer les deux côtés
 
-| Étape | Question à vous poser | Ce que vous tapez |
-|:-:|:---|:---|
-| 1. Interfaces | Quelle interface est côté LAN ? Laquelle est côté FAI ? | `ip nat inside` côté LAN, `ip nat outside` côté FAI |
-| 2. Règle | Quel mode, d'après le tableau de décision ? | `static`, ou ACL + pool, ou ACL + interface `overload` |
-| 3. Route | R1 sait-il joindre Internet ? | une route par défaut vers le FAI |
-| 4. Vérification | La traduction apparaît-elle avec du trafic ? | `show ip nat translations`, `show ip nat statistics` |
-
-### Étape 1 : déclarer inside et outside
-
-Cette étape est commune à tous les modes. Elle dit seulement au routeur
-où traduire.
+Cette étape est la même pour tous les modes. Partez du mode de
+configuration globale.
 
 ```text
-! Packet Tracer, R1 (2911, IOS 15.1), mode de configuration globale
-interface GigabitEthernet0/0
+interface g0/0
  ip nat inside
-! G0/0 : côté LAN 192.168.1.0/24
-interface GigabitEthernet0/1
+interface g0/1
  ip nat outside
-! G0/1 : côté FAI, 203.0.113.1/24
+ exit
 ```
 
-### Étape 2 : définir la règle, mémo par mode
+### Étape 2 : écrire la règle
 
-**NAT statique.** Si le FAI vous attribue en plus `203.0.113.10`, vous
-pouvez y associer le serveur. Le premier argument est **toujours** l'adresse interne
-(inside local). Le second est l'adresse publique (inside global).
+Choisissez **un seul** des blocs suivants pour chaque besoin.
+
+**PAT.** L'ACL désigne les postes ; `overload` active le partage par les
+ports.
 
 ```text
-! Packet Tracer, R1 (2911, IOS 15.1), mode de configuration globale
+access-list 1 permit 192.168.1.0 0.0.0.255
+ip nat inside source list 1 interface g0/1 overload
+```
+
+**NAT statique.** L'adresse privée d'abord, la publique ensuite.
+
+```text
 ip nat inside source static 192.168.1.100 203.0.113.10
-! le serveur apparaît sur Internet sous 203.0.113.10
 ```
 
-**Redirection de port.** Seul le port 80 de `203.0.113.1` est redirigé.
-Les autres ports restent disponibles pour le PAT des postes.
+**Redirection de port.** Seul le port TCP 80 de R1 mène au serveur.
 
 ```text
-! Packet Tracer, R1 (2911, IOS 15.1), mode de configuration globale
 ip nat inside source static tcp 192.168.1.100 80 203.0.113.1 80
-! TCP vers 203.0.113.1, port 80 -> serveur 192.168.1.100, port 80
 ```
 
-**NAT dynamique.** Avec trois adresses supplémentaires, `203.0.113.11` à
-`203.0.113.13`, vous créez un pool. Trois commandes : le pool, l'ACL,
-puis la liaison.
+**NAT dynamique.** Le pool, les adresses à traduire, puis le lien entre les
+deux.
 
 ```text
-! Packet Tracer, R1 (2911, IOS 15.1), mode de configuration globale
-ip nat pool PUBLIC 203.0.113.11 203.0.113.13 netmask 255.255.255.0
-! 1. pool de trois adresses publiques
+ip nat pool PUBLIC 203.0.113.11 203.0.113.12 netmask 255.255.255.0
 access-list 1 permit 192.168.1.0 0.0.0.255
-! 2. ACL qui désigne le LAN à traduire (masque générique)
 ip nat inside source list 1 pool PUBLIC
-! 3. liaison entre l'ACL 1 et le pool PUBLIC
 ```
 
-**PAT.** Plus besoin de pool : la commande cite l'interface externe.
-
-```text
-! Packet Tracer, R1 (2911, IOS 15.1), mode de configuration globale
-access-list 1 permit 192.168.1.0 0.0.0.255
-! désigne le LAN à traduire
-ip nat inside source list 1 interface GigabitEthernet0/1 overload
-! adresse de G0/1 ; overload active la traduction de port
-```
-
-Le PAT peut aussi s'appuyer sur un pool :
-`ip nat inside source list 1 pool PUBLIC overload`.
+Avec `overload` à la fin de la dernière ligne, ce NAT dynamique devient un
+PAT sur le pool.
 
 ::: {.callout-important}
-## L'ACL du NAT ne filtre pas : elle désigne
+## L'ACL du NAT désigne, elle ne filtre pas
 
-L'ACL n'est appliquée à aucune interface. La commande
-`ip nat inside source list` l'utilise pour **sélectionner** le trafic à
-traduire.
-
-- `permit` signifie « à traduire ».
-- `deny`, ou le refus implicite, signifie « à ne pas traduire ». Le paquet
-  n'est pas détruit : il est routé avec son adresse privée.
-- Le réseau s'écrit avec un **masque générique** : `0.0.0.255` pour un /24,
-  `0.0.255.255` pour un /16.
+Un poste absent de l'ACL n'est pas bloqué par R1. Ses paquets partent avec
+leur adresse privée, et aucune réponse ne revient d'Internet.
 :::
 
-### Étape 3 : la route par défaut vers le FAI
+### Étape 3 : vérifier la route par défaut
 
-Le NAT ne remplace pas le routage. R1 doit avoir une route par défaut :
-`ip route 0.0.0.0 0.0.0.0` *adresse-du-routeur-du-FAI*. Le cours ne donne pas l'adresse du routeur
-du FAI de R1. Voici l'exemple de l'exercice 3 du cours, sur un autre
-réseau. Le routeur de la PME a `198.51.100.2/30` côté FAI. Sur ce /30, le
-FAI ne peut avoir que `198.51.100.1` :
+Le NAT ne remplace pas le routage. R1 doit savoir où envoyer les paquets
+destinés à Internet.
 
 ```text
-! Packet Tracer, routeur PME (2911, IOS 15.1), config. globale
-ip route 0.0.0.0 0.0.0.0 198.51.100.1
-! toute destination inconnue part vers le FAI
+ip route 0.0.0.0 0.0.0.0 203.0.113.254
 ```
 
-### Étape 4 : vérifier
+### Étape 4 : tester, puis lire la table
 
-Ces commandes se tapent en mode privilégié (`R1#`).
+Lancez `ping 198.51.100.80` depuis PC1, puis tapez en mode privilégié :
 
-| Commande | Ce que vous y lisez |
+| Commande | Utilité |
 |:---|:---|
-| `show ip nat translations` | la table NAT, c'est-à-dire les traductions actives |
-| `show ip nat statistics` | nombre de traductions, interfaces inside et outside, utilisation du pool, compteurs *hits* et *misses* |
-| `clear ip nat translation *` | vide les entrées **dynamiques** de la table |
-| `show ip nat translations verbose` | durée de vie et inactivité de chaque entrée ; IOS réel, à vérifier sous Packet Tracer |
-| `debug ip nat` | chaque traduction en temps réel, arrêt par `undebug all` ; IOS réel, à vérifier sous Packet Tracer |
+| `show ip nat translations` | lire la table NAT |
+| `show ip nat statistics` | voir les interfaces inside et outside, et l'occupation du pool |
+| `clear ip nat translation *` | vider les entrées dynamiques |
 
-Une entrée **statique** apparaît dès la configuration, sans trafic. Les
-entrées **dynamiques** n'apparaissent qu'au passage du trafic. Générez
-donc d'abord un ping d'un poste vers `198.51.100.80`, puis relancez
-`show ip nat translations`. En PAT, les lignes partagent la même
-*inside global*. Le routeur les distingue par le numéro de port en TCP ou
-UDP. En ICMP, c'est l'identifiant de la requête, affiché après les
-deux-points : ce n'est pas un port.
+Reconnaissez le mode dans la table :
 
-::: {.content-visible when-format="html"}
-<details>
-<summary>À vous : pour le LAN 172.16.0.0/16, un collègue écrit access-list 1 permit 172.16.0.0 0.0.0.255. Le poste 172.16.1.20 n'accède pas à Internet. Pourquoi ?</summary>
-<p>Le masque générique 0.0.0.255 ne couvre que 172.16.0.0 à 172.16.0.255. Le poste 172.16.1.20 n'est pas désigné : il n'est pas traduit. R1 le route avec son adresse privée, que les opérateurs filtrent sur Internet. Pour un /16, il faut le masque générique 0.0.255.255 : access-list 1 permit 172.16.0.0 0.0.255.255.</p>
-</details>
-:::
+| Ce que vous lisez | Mode |
+|:---|:---|
+| une ligne sans protocole, présente avant tout trafic | NAT statique |
+| une ligne `tcp` sans adresse externe, présente avant tout trafic | redirection de port |
+| une adresse publique différente pour chaque poste | NAT dynamique |
+| plusieurs postes derrière la même adresse publique | PAT |
 
-::: {.content-visible unless-format="html"}
-**À vous.** Pour le LAN `172.16.0.0/16`, un collègue écrit
-`access-list 1 permit 172.16.0.0 0.0.0.255`. Le poste `172.16.1.20`
-n'accède pas à Internet. Pourquoi ?
+### Changer de règle
 
-**Réponse.** Le masque générique `0.0.0.255` ne couvre que `172.16.0.0` à
-`172.16.0.255`. Le poste `172.16.1.20` n'est pas désigné : il n'est pas
-traduit. R1 le route avec son adresse privée, que les opérateurs filtrent
-sur Internet. Pour un /16, il faut le masque générique `0.0.255.255` :
-`access-list 1 permit 172.16.0.0 0.0.255.255`.
+Pour passer du NAT dynamique au PAT, videz la table, puis retirez l'ancienne
+règle avant d'écrire la nouvelle. L'ACL 1 reste en place.
+
+```text
+clear ip nat translation *
+configure terminal
+no ip nat inside source list 1 pool PUBLIC
+ip nat inside source list 1 interface g0/1 overload
+```
+
+Si R1 refuse la troisième ligne, une traduction est encore active : arrêtez
+les pings et recommencez.
+
+### À vous
+
+Un réseau `192.168.4.0/22` doit sortir en PAT. Un collègue écrit
+`access-list 1 permit 192.168.4.0 0.0.0.255`. Le poste `192.168.6.20` n'a
+pas accès à Internet. Pourquoi ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+Ce masque générique ne couvre que `192.168.4.0` à `192.168.4.255`. Le poste
+n'est pas désigné, donc pas traduit. Le masque d'un /22 est
+`255.255.252.0` : le masque générique est `0.0.3.255`. Il couvre
+`192.168.4.0` à `192.168.7.255`.
 :::
 
 ## Points de vigilance
 
-### Les erreurs fréquentes
-
-| Erreur | Ce qui se passe | Le bon réflexe |
-|:---|:---|:---|
-| Inside et outside inversés | Les paquets du LAN ne sont pas traduits comme prévu. | `ip nat inside` côté LAN, `ip nat outside` côté FAI. |
-| ACL qui ne couvre pas le LAN | Les postes hors de l'ACL sortent avec leur adresse privée. | Vérifiez le réseau et le masque générique de l'ACL. |
-| Noms de pool ou d'ACL différents | `PUBLIC` à la création, `public` dans la liaison : la liaison ne désigne pas le pool créé. | Mêmes noms partout, majuscules comprises. |
-| Oubli de `overload` | Sans ce mot-clé, pas de traduction de port : ce n'est pas un PAT. | Terminez la commande du PAT par `overload`. |
-| Pool trop petit | En NAT dynamique, les hôtes suivants ne peuvent plus sortir. | Contrôlez l'utilisation du pool avec `show ip nat statistics`. |
-| Oubli de la route par défaut | R1 n'a aucune route vers Internet : le paquet ne part pas vers le FAI. | `ip route 0.0.0.0 0.0.0.0` vers le FAI. |
-| Arguments de `static` inversés | L'adresse publique est prise pour l'hôte interne. | D'abord l'inside local, puis l'inside global. |
-| Table vide prise pour une panne | Avant tout trafic, aucune entrée dynamique n'existe. | Générez du trafic, puis relancez la commande. |
-
-::: {.callout-warning}
-## Piège : tester vers l'adresse privée
-
-En maquette, un ping externe vers `192.168.1.100` peut réussir. Il réussit
-si le routeur externe a une route vers le LAN privé. Cela ne prouve pas que
-le NAT fonctionne. Sur Internet, les opérateurs filtrent les adresses
-privées. Testez **toujours** avec l'adresse publique :
-
-- en NAT statique, un ping ou un accès vers `203.0.113.10` ;
-- en redirection de port, un accès TCP au port 80 de `203.0.113.1`, par
-  exemple avec un navigateur. Un ping ne vérifie pas la redirection : seul
-  le port 80 en TCP est redirigé.
-:::
-
-::: {.callout-note}
-## Le NAT n'est pas un pare-feu
-
-Le NAT masque l'adressage interne, mais il ne filtre rien. Le contrôle
-d'accès reste le rôle du pare-feu et des ACL appliquées aux interfaces.
-:::
-
 ### Check-list de dépannage
 
-- [ ] Les interfaces sont déclarées `ip nat inside` et `ip nat outside`,
-  sans inversion.
-- [ ] L'ACL désigne le bon réseau, avec un **masque générique** correct.
-- [ ] Les noms d'ACL et de pool sont identiques dans toutes les commandes.
-- [ ] En NAT dynamique, le pool contient assez d'adresses
-  (`show ip nat statistics`).
-- [ ] Le routeur a une **route par défaut** vers Internet.
-- [ ] Une traduction apparaît quand vous générez du trafic
-  (`show ip nat translations`).
+Contrôlez dans cet ordre.
+
+- [ ] **Interfaces** : `inside` côté privé, `outside` côté Internet.
+- [ ] **ACL** : le bon réseau, avec un masque **générique**.
+- [ ] **Règle** : même nom de pool partout, majuscules comprises ;
+  `overload` pour le PAT ; assez d'adresses dans le pool sans `overload`.
+- [ ] **Route par défaut** vers le FAI.
+- [ ] **Table** : une ligne apparaît quand vous créez du trafic.
+
+### Les pièges
+
+| Piège | Le bon réflexe |
+|:---|:---|
+| Prendre une table vide pour une panne | Créez du trafic, puis regardez la table. |
+| Tester un serveur publié avec son adresse privée | Testez depuis Internet, avec l'adresse **publique**. |
+| Tester une redirection de port avec un ping | Utilisez le service redirigé : ici, un navigateur. |
+| Compter sur le NAT pour protéger le réseau | Le NAT ne remplace pas un pare-feu. |
 
 ## Synthèse
 
-- Plages privées (RFC 1918) : `10.0.0.0/8`, `172.16.0.0/12`,
-  `192.168.0.0/16`. Elles ne sont pas routables sur Internet.
-- Inside local : adresse réelle de l'hôte interne. Inside global : son
-  adresse vue d'Internet.
-- Statique : publier un serveur. Redirection de port : publier un service.
-  Dynamique : un pool, un pour un. PAT : tout le LAN derrière une adresse.
-- **1.** `ip nat inside` / `ip nat outside`. **2.** La règle : `static`,
-  ACL + `pool`, ou ACL + `interface … overload`. **3.** Route par défaut.
-  **4.** Vérification.
-- L'ACL du NAT désigne le trafic à traduire, avec un masque générique.
-  Elle ne filtre pas.
-- Vérifiez avec `show ip nat translations` et `show ip nat statistics`,
-  après avoir généré du trafic.
-- Testez toujours avec l'adresse publique.
+1. `ip nat inside` côté privé, `ip nat outside` côté Internet.
+2. Une règle : **PAT** pour faire sortir les postes, **statique** pour
+   publier un serveur.
+3. Une route par défaut vers le FAI.
+4. Du trafic, puis `show ip nat translations`.
 
 ## Pour aller plus loin
 
-- Le cours [« La traduction d'adresses : NAT et PAT »](../cours-nat-pat/index.qmd),
-  pour les tables NAT détaillées, les délais d'expiration et les limites du
-  NAT.
-- [RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918.html),
-  qui définit les trois plages privées.
-- [RFC 3022 — Traditional IP Network Address Translator](https://www.rfc-editor.org/rfc/rfc3022.html),
-  qui décrit le NAT de base et le NAPT.
-- [RFC 5737 — IPv4 Address Blocks Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc5737.html),
-  pour les adresses des exemples.
-- La référence des commandes intégrée à Packet Tracer, menu *Help*, pour le
-  routeur 2911.
+- [RFC 3022, Traditional IP Network Address Translator](https://www.rfc-editor.org/rfc/rfc3022.html)
+- [RFC 5737, adresses réservées à la documentation](https://www.rfc-editor.org/rfc/rfc5737.html),
+  comme celles de cette fiche
+- L'aide de Packet Tracer (menu *Help*), pour les commandes du 2911

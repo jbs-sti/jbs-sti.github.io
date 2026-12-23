@@ -60,7 +60,9 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   (2) `tp-nat-pat-lumitech`, TP 7 au modèle Lumitech : branche
   `cours/bts2-tp-nat-pat-lumitech`, empilée sur la précédente, PR ouverte,
   brouillon. **À faire** : essayer le TP dans Packet Tracer avant
-  publication ; (3) fiche et exercices alignés sur le cours
+  publication ; (3) fiche et exercices alignés sur le cours : branche
+  `cours/bts2-nat-pat-fiche-exercices`, empilée sur la précédente, PR ouverte,
+  brouillons
   animé (la fiche cite l'ancien cours, le cours ACL en brouillon et un pool
   de 3 adresses, le cours animé un pool de 2).
   **À trancher** : sort des anciens brouillons `cours-nat-pat` et
@@ -539,6 +541,27 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-23 — BTS2 : fiche et exercices NAT/PAT alignés (brouillons)
+
+Demande de l'enseignant : « Oui, continue ». Branche
+`cours/bts2-nat-pat-fiche-exercices`, créée depuis
+`cours/bts2-tp-nat-pat-lumitech` : fusionner dans l'ordre #185, #186, puis
+celle-ci.
+
+- `fiche-nat-pat` réécrite par Claude Code, plus courte (3 pages) : adresses,
+  vocabulaire et pool de 2 adresses du cours animé, quatre étapes, passage du
+  NAT dynamique au PAT, check-list dans l'ordre du cours. `order` 20 → 15,
+  pour passer avant le TP. Adresse du FAI `203.0.113.254` choisie pour la
+  fiche : le cours ne la donne pas.
+- `exercices-nat-pat` : liens vers le cours animé, la fiche et le TP Lumitech ;
+  plages spéciales données dans l'énoncé (absentes du cours animé), cas 1.1 l
+  et calcul du /10 retirés ; 7.5 : l'ancienne règle est retirée d'abord.
+- Contrôles : masques, plages et natures recalculés ; `verifier_sources.py`
+  sans erreur sur ces ressources ; HTML et PDF (XeLaTeX en local) construits,
+  PDF vus en image. Commandes non essayées dans Packet Tracer.
+- Les anciens brouillons `cours-nat-pat` et `tp-nat-pat` ne sont plus cités par
+  la fiche ni les exercices : leur sort reste à trancher.
 
 ## 2026-12-22 — BTS2 : TP NAT et PAT au modèle Lumitech (brouillon)
 
