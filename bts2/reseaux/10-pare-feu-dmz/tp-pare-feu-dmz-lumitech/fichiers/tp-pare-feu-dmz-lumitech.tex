@@ -1,0 +1,287 @@
+% Compiler deux fois avec XeLaTeX. Dessins vectoriels intégrés, aucune image externe.
+% Polices : Nunito (Regular et Bold) et DejaVu Sans (flèches dans le texte).
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=0mm]{geometry}
+\usepackage{fontspec,tikz}
+\usetikzlibrary{arrows.meta}
+\IfFontExistsTF{Nunito}{\setmainfont{Nunito}}{\setmainfont{TeX Gyre Heros}}
+\setmonofont{Latin Modern Mono}
+\newfontfamily\symboles{DejaVu Sans}
+\pagestyle{empty}
+% ---------- À changer pour un autre TP ----------
+\newcommand{\tpnumero}{8}
+\newcommand{\tptheme}{PARE-FEU ET DMZ}
+\newcommand{\tppages}{04}
+% ---------- Couleurs ----------
+\definecolor{ink}{HTML}{172838}
+\definecolor{mut}{HTML}{455969}
+\definecolor{sea}{HTML}{006660}
+\definecolor{sky}{HTML}{255190}
+\definecolor{rust}{HTML}{924012}
+\definecolor{wash}{HTML}{F1F4F6}
+\definecolor{line}{HTML}{B2BFC5}
+\definecolor{mint}{HTML}{E6F3EF}
+\definecolor{ice}{HTML}{EAF0FA}
+\definecolor{sand}{HTML}{FCF0E2}
+\definecolor{bleuPT}{HTML}{157EA9}
+\definecolor{marinePT}{HTML}{083D60}
+\definecolor{azurPT}{HTML}{56B6D7}
+% ---------- Textes et blocs (coordonnées en mm depuis le coin haut gauche) ----------
+\newcommand{\sz}[1]{\fontsize{#1}{\fpeval{#1*1.28}}\selectfont}
+\newcommand{\fl}[1]{{\symboles #1}}
+\tikzset{every node/.style={inner sep=0pt,outer sep=0pt,text=ink},
+  wire/.style={line width=1.1pt,rounded corners=1.2mm},
+  trame/.style={line width=.8pt,-{Stealth[length=2mm]}},
+  retour/.style={trame,dashed}}
+\newcommand{\atx}[3]{\node[anchor=west] at (#1,#2){#3};}
+\newcommand{\midtxt}[3]{\node at (#1,#2){#3};}
+% \para{x}{y}{largeur}{texte}
+\newcommand{\para}[4]{\node[anchor=north west,text width=#3mm,align=left] at (#1,#2){\sz{10.5}#4};}
+\newcommand{\txt}[2]{\para{10}{#1}{190}{#2}}
+\newcommand{\head}[3]{\atx{10}{#1}{\sz{12.5}\bfseries\color{sea}#2\quad\color{ink}#3}}
+% \bloc{x1}{y1}{x2}{y2}{couleur}
+\newcommand{\bloc}[5]{\fill[#5,rounded corners=1.8mm] (#1,#2) rectangle (#3,#4);}
+\newcommand{\cmd}[3]{\node[anchor=north west,align=left,font=\ttfamily\sz{10.5}] at (#1,#2){#3};}
+\newcommand{\blank}[1]{\rule{#1mm}{.4pt}}
+\newcommand{\barline}[1]{\draw[line,line width=.45pt] (10,#1)--(200,#1);}
+% Question suivie de deux lignes de réponse : \qline{y}{numéro}{question}{y ligne 1}
+\newcommand{\qline}[4]{\txt{#1}{\bfseries\color{sea}Q#2\quad\color{ink}#3}\barline{#4}\barline{#4+6}}
+% Ligne de test : \rowtest{y}{trajet}{adresse}
+\newcommand{\rowtest}[3]{\rowlibre{#1}{#2}{\ttfamily ping #3}}
+\newcommand{\rowlibre}[3]{\atx{13}{#1}{\sz{10.5}\bfseries #2}\atx{60}{#1}{\sz{10.5}#3}
+\foreach \x/\lab in {165.07/OK,177/KO}{
+\draw[mut] (\x,#1-1.8) rectangle ++(2.8,2.8);
+\atx{\x+3.45}{#1+.6}{\sz{10}\lab}}
+\barline{#1+4.5}}
+% Ligne de commande : \clirow{rang}{invite}{commande}{effet}
+\newcommand{\clirow}[4]{
+\ifodd#1\fill[wash] (10,87+#1*5.7) rectangle ++(190,5.7);\fi
+\node[anchor=east] at (54,89.85+#1*5.7){\ttfamily\sz{9.1}\color{mut}#2};
+\atx{57}{89.85+#1*5.7}{\ttfamily\fontsize{8.9}{11.4}\selectfont#3}
+\atx{146}{89.85+#1*5.7}{\sz{9.1}#4}}
+\newcommand{\pageopen}[3]{\noindent\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+\atx{10}{8.55}{\sz{9}\bfseries\color{sea}BTS CIEL\quad /\quad TP \tpnumero\quad /\quad \tptheme}
+\node[anchor=east] at (200,9){\sz{9}\color{mut}LUMITECH · PACKET TRACER};
+\barline{13}
+\fill[ink,rounded corners=1.5mm] (10,16) rectangle (22,28);
+\midtxt{16}{22}{\bfseries\sz{14}\color{white}#1}
+\atx{26}{22}{\bfseries\sz{17}#2}
+\barline{283}\atx{10}{288}{\sz{8.8}\color{mut}#3}
+\node[anchor=east] at (200,288){\sz{10}\bfseries #1\quad /\quad \tppages};}
+\newcommand{\pageend}{\end{scope}\end{tikzpicture}\null\newpage}
+% ---------- Symboles réseau vectoriels, vus en perspective ----------
+\newcommand{\router}[3]{\begin{scope}[shift={(#1,#2)}]
+\fill[ink!12] (1,5) ellipse (14 and 4);
+\draw[marinePT,fill=marinePT] (-14,-3)--(-14,4) .. controls (-14,9.3) and (14,9.3) .. (14,4)--(14,-3)--cycle;
+\draw[marinePT,top color=azurPT,bottom color=bleuPT] (0,-3) ellipse (14 and 5);
+\foreach \s in {-1,1}{
+\draw[white,line width=1.1pt,-{Stealth[length=2.3mm]}] (\s*1.6,-3.55)--(\s*9,-5.7);
+\draw[white,line width=1.1pt,-{Stealth[length=2.3mm]}] (\s*9,-.3)--(\s*1.6,-2.45);}
+\midtxt{0}{4.6}{\bfseries\sz{10}\color{white}#3}
+\end{scope}}
+\newcommand{\switch}[3]{\begin{scope}[shift={(#1,#2)}]
+\fill[ink!12] (-37,5) rectangle (38,8);
+\draw[marinePT,fill=marinePT] (37,0)--(43,-7)--(43,-1)--(37,6)--cycle;
+\draw[marinePT,top color=azurPT,bottom color=bleuPT] (-37,0)--(-31,-7)--(43,-7)--(37,0)--cycle;
+\draw[marinePT,fill=marinePT] (-37,0) rectangle (37,6);
+\atx{-34}{3}{\sz{9}\bfseries\color{white}#3}
+\foreach \i in {0,...,11}{\foreach \j in {0,1}{
+\fill[white!78!azurPT] (-13+\i*3.1,.85+\j*2.35) rectangle ++(2.2,1.9);
+\fill[ink] (-12.7+\i*3.1,1.15+\j*2.35) rectangle ++(1.6,1.3);}}
+\foreach \i in {0,1}{\draw[white] (27+\i*3,1.5) rectangle ++(2.6,2.6);}
+\end{scope}}
+% \pc{x}{y}{numéro}{couleur}{légende}
+\newcommand{\pc}[5]{\begin{scope}[shift={(#1,#2)},draw=ink]
+\fill[ink!13] (0,5) ellipse (10 and 1.2);
+% Tour
+\draw[fill=wash] (4,-5) rectangle (8,4);
+\draw[fill=mut!55] (8,-5)--(9.5,-6.5)--(9.5,2.5)--(8,4)--cycle;
+\draw[fill=white] (4,-5)--(5.5,-6.5)--(9.5,-6.5)--(8,-5)--cycle;
+\fill[mut] (5,-3.5) rectangle ++(2,.7);
+\fill[sea] (6,2) circle (.5);
+% Écran, socle et clavier
+\draw[fill=mut!65] (-3,1) rectangle (0,4);
+\draw[fill=wash] (-8,4) rectangle (3,5);
+\draw[fill=white,rounded corners=.5mm] (-9,-6) rectangle (3,2);
+\draw[fill=#4!80!ink,rounded corners=.3mm] (-8,-5) rectangle (2,1);
+\midtxt{-3}{-2}{\sz{8.5}\bfseries\color{white}PC#3}
+\draw[fill=wash] (-8,5.5)--(2,5.5)--(.5,7)--(-9.5,7)--cycle;
+\midtxt{0}{11.5}{\sz{9}\bfseries #5}
+\end{scope}}
+% Configuration fournie, en petits caractères : \code{x}{y}{lignes}
+\newcommand{\code}[3]{\node[anchor=north west,align=left,font=\ttfamily\fontsize{9.3}{11.3}\selectfont] at (#1,#2){#3};}
+% \serveur{x}{y}{couleur}{nom}{légende} : serveur tour
+\newcommand{\serveur}[5]{\begin{scope}[shift={(#1,#2)},draw=ink]
+\fill[ink!13] (0,6.7) ellipse (8 and 1);
+\draw[fill=wash] (-5,-5) rectangle (3,6.5);
+\draw[fill=mut!55] (3,-5)--(5,-6.5)--(5,5)--(3,6.5)--cycle;
+\draw[fill=white] (-5,-5)--(-3,-6.5)--(5,-6.5)--(3,-5)--cycle;
+\draw[fill=#3!80!ink,rounded corners=.3mm] (-4.4,-4.2) rectangle (2.4,-.4);
+\midtxt{-1}{-2.3}{\sz{7.5}\bfseries\color{white}#4}
+\foreach \y in {.8,2.2,3.6}{\fill[mut] (-4,\y) rectangle ++(6,.7);}
+\fill[sea] (1.5,5.4) circle (.5);
+\midtxt{0}{11.5}{\sz{9}\bfseries #5}
+\end{scope}}
+% \champ{x}{y}{largeur}{fond}{nom}{valeur} : un morceau de commande expliqué
+\newcommand{\champ}[6]{\fill[#4,rounded corners=1mm] (#1,#2) rectangle ++(#3,17);
+\midtxt{#1+#3/2}{#2+5}{\sz{9.5}\bfseries #5}\midtxt{#1+#3/2}{#2+12}{\sz{10.5}\ttfamily #6}}
+% \asa{x}{y} : pare-feu, un mur de briques
+\newcommand{\asa}[2]{\begin{scope}[shift={(#1,#2)}]
+\fill[ink!12] (-13,7) rectangle (16,9.5);
+\draw[ink,fill=ink!75] (13,-7)--(16.5,-9.5)--(16.5,5)--(13,8)--cycle;
+\draw[ink,fill=rust!35] (-13,-7)--(-9.5,-9.5)--(16.5,-9.5)--(13,-7)--cycle;
+\draw[ink,fill=rust!80!ink] (-13,-7) rectangle (13,8);
+\foreach \r in {0,...,4}{\draw[white!75!rust,line width=.4pt] (-13,-4+\r*3)--(13,-4+\r*3);}
+\foreach \r in {0,2,4}{\foreach \c in {-6.5,0,6.5}{\draw[white!75!rust,line width=.4pt] (\c,-7+\r*3)--++(0,3);}}
+\foreach \r in {1,3}{\foreach \c in {-9.7,-3.2,3.2,9.7}{\draw[white!75!rust,line width=.4pt] (\c,-7+\r*3)--++(0,3);}}
+\node[fill=white,rounded corners=.8mm,inner sep=1mm] at (0,.5){\bfseries\sz{10}ASA};
+\end{scope}}
+\hyphenpenalty=10000
+\begin{document}
+% ==================== PAGE 1 ====================
+\pageopen{01}{Construire le réseau autour du pare-feu}{Travail individuel · Fichier vierge · Enregistrez sous TP8\_DMZ\_NOM.pkt.}
+\atx{10}{36}{Nom et prénom\quad\blank{86}\qquad Classe\quad\blank{30}}
+\bloc{10}{42}{200}{60}{mint}
+\atx{14}{47}{\sz{9}\bfseries\color{sea}MISSION}
+\para{14}{50}{182}{Lumitech ouvre son site web au public. Placez le serveur SRV dans une zone à part, la \textbf{DMZ}, et configurez le pare-feu ASA : Internet doit voir le site, mais jamais les postes.}
+\head{67}{A}{Construire la topologie}
+\txt{72}{Placez un pare-feu \textbf{5506-X}, un routeur \textbf{2911}, un switch \textbf{2960-24TT}, deux \textbf{PC-PT} et deux \textbf{Server-PT}. Câbles cuivre \textbf{droits} vers SW1. Câbles cuivre \textbf{croisés} pour les trois autres liaisons. Renommez-les.}
+\bloc{10}{86}{99}{164}{mint}
+\atx{14}{91}{\sz{9}\bfseries\color{sea}INSIDE : LES POSTES\quad 192.168.10.0/24}
+\bloc{103}{121}{155}{164}{ice}
+\midtxt{129}{160}{\sz{9}\bfseries\color{sky}DMZ\quad 192.168.20.0/24}
+\bloc{160}{121}{200}{164}{sand}
+\midtxt{180}{160}{\sz{9}\bfseries\color{rust}INTERNET}
+\draw[wire,sea] (94,103)--(116,101);
+\draw[wire,rust] (145,100)--(171,100);
+\draw[wire,sky] (129,108)--(129,136);
+\draw[wire,rust] (194,104)--(194,126)--(180,133)--(180,136);
+\asa{129}{101}
+\router{183}{100}{FAI}
+\atx{103}{88}{\sz{8.5}Gi1/2 : 192.168.10.1}
+\atx{147}{88}{\sz{8.5}Gi1/1 : 203.0.113.2}
+\midtxt{157}{96.5}{\sz{8.5}\bfseries 203.0.113.0/29}
+\atx{132}{125.5}{\sz{8.5}Gi1/3}
+\atx{132}{129.5}{\sz{8.5}192.168.20.1}
+\node[anchor=west,fill=white,inner sep=.5mm] at (160,112){\sz{8.8}Gi0/0 : 203.0.113.1};
+\node[anchor=west,fill=white,inner sep=.5mm] at (160,116){\sz{8.8}Gi0/1 : 198.51.100.1};
+\foreach \px/\s/\port in {32/32/1,72/62/2}{
+\draw[wire,sea] (\s,112)--(\s,117)--(\px,125)--(\px,139);
+\node[fill=white,inner sep=.65mm,rounded corners=.5mm] at (\px,130){\sz{8.5}Fa0/\port};}
+\pc{32}{141.5}{1}{sea}{192.168.10.11}
+\pc{72}{141.5}{2}{sea}{192.168.10.12}
+\serveur{129}{141.5}{sky}{SRV}{192.168.20.10}
+\serveur{180}{141.5}{rust}{WEB}{198.51.100.10}
+\switch{52}{106}{SW1}
+\atx{84}{97.3}{\sz{8.5}Gi0/1}
+\head{171}{B}{Saisir la configuration de départ}
+\bloc{10}{176}{103}{231}{wash}
+\atx{14}{180.5}{\sz{9}\bfseries\color{sea}SUR FAI\quad ·\quad répondez no au dialogue initial}
+\code{14}{183.5}{enable\\configure terminal\\hostname FAI\\interface gi0/0\\ip address 203.0.113.1 255.255.255.248\\no shutdown\\interface gi0/1\\ip address 198.51.100.1 255.255.255.0\\no shutdown\\end}
+\bloc{107}{176}{200}{231}{sand}
+\atx{111}{180.5}{\sz{9}\bfseries\color{rust}SUR ASA\quad ·\quad mot de passe : touche Entrée}
+\code{111}{183.5}{enable\\configure terminal\\hostname ASA\\interface GigabitEthernet1/1\\nameif outside\\security-level 0\\ip address 203.0.113.2 255.255.255.248\\no shutdown\\exit\\route outside 0.0.0.0 0.0.0.0 203.0.113.1\\end}
+\txt{234.5}{\textbf{PC et serveurs}, dans Desktop > IP Configuration : adresses du schéma, masque 255.255.255.0. Passerelle des PC : 192.168.10.1. Passerelle de SRV : 192.168.20.1. Passerelle de WEB : 198.51.100.1.}
+\head{253}{C}{Tester les liaisons déjà prêtes}
+\rowtest{260.5}{PC1 vers PC2}{192.168.10.12}
+\rowtest{269}{WEB vers FAI}{198.51.100.1}
+\rowtest{278}{ASA vers FAI (onglet CLI)}{203.0.113.1}
+\pageend
+% ==================== PAGE 2 ====================
+\pageopen{02}{Créer les zones inside et DMZ}{Sans ACL : descendre d’un niveau est permis, monter est refusé.}
+\head{36}{A}{Configurer la zone inside en suivant le modèle}
+\txt{41.5}{Sur l’ASA, chaque interface porte le \textbf{nom} d’une zone et un \textbf{niveau de sécurité}, de 0 (aucune confiance) à 100 (confiance totale). La zone outside est déjà faite.}
+\champ{10}{55}{60}{sand}{outside : Internet}{0}
+\champ{75}{55}{60}{ice}{dmz : le serveur public}{50}
+\champ{140}{55}{60}{mint}{inside : les postes}{100}
+\bloc{10}{80}{200}{87}{mint}
+\foreach \x/\lab in {13/L’ASA affiche,57/Vous tapez,146/Effet de la commande}{\atx{\x}{83.5}{\sz{9.5}\bfseries\color{sea}\lab}}
+\clirow{0}{ASA\#}{configure terminal}{Configuration globale.}
+\clirow{1}{ASA(config)\#}{interface GigabitEthernet1/2}{Port vers SW1.}
+\clirow{2}{ASA(config-if)\#}{nameif inside}{Nom de la zone.}
+\clirow{3}{ASA(config-if)\#}{security-level 100}{Niveau de sécurité.}
+\clirow{4}{ASA(config-if)\#}{ip address 192.168.10.1 255.255.255.0}{Passerelle des PC.}
+\clirow{5}{ASA(config-if)\#}{no shutdown}{Activer le port.}
+\clirow{6}{ASA(config-if)\#}{end}{Mode privilégié.}
+\clirow{7}{ASA\#}{show interface ip brief}{Vérifier les adresses.}
+\head{144}{B}{Compléter la configuration de la DMZ}
+\bloc{10}{150}{132}{188}{ice}
+\cmd{14}{153}{configure terminal\\interface \blank{44}\\nameif \blank{20}\\security-level \blank{14}\\ip address \blank{32} \blank{32}\\no shutdown\\end}
+\para{138}{151}{62}{\textbf{Valeurs du TP}\\Port vers SRV : GigabitEthernet1/3.\\Zone : dmz, niveau 50.\\Adresse : 192.168.20.1, masque /24.}
+\head{198}{C}{Tester les zones}
+\atx{62}{198}{\sz{10}Page web : \textbf{Desktop > Web Browser}.}
+\rowtest{206}{PC1 vers ASA}{192.168.10.1}
+\rowtest{215}{SRV vers ASA}{192.168.20.1}
+\rowlibre{224}{PC1 vers le site de SRV}{\ttfamily http://192.168.20.10}
+\rowtest{233}{SRV vers PC1}{192.168.10.11}
+\rowtest{242}{PC1 vers SRV}{192.168.20.10}
+\qline{252}{1}{Pourquoi l’ASA refuse-t-il le ping de SRV vers PC1 ? Utilisez les niveaux de sécurité.}{264}
+\txt{274}{Le ping de PC1 vers SRV échoue aussi, alors qu’il descend. La partie 03 montre pourquoi.}
+\pageend
+% ==================== PAGE 3 ====================
+\pageopen{03}{Faire sortir les postes sur Internet}{Le pare-feu note les connexions ouvertes : il laisse revenir leurs réponses.}
+\head{36}{A}{Lire trois commandes (exemple, à ne pas saisir)}
+\txt{41.5}{Les adresses privées doivent être traduites. Sur l’ASA, un \textbf{objet réseau} porte la règle.}
+\champ{10}{49}{60}{wash}{Nom de l’objet}{object network AGENCE}
+\champ{75}{49}{60}{sand}{Réseau à traduire}{subnet 172.16.0.0}
+\champ{140}{49}{60}{ice}{Masque normal}{255.255.0.0}
+\champ{10}{69}{92.5}{mint}{De la zone inside vers la zone outside}{nat (inside,outside)}
+\champ{107.5}{69}{92.5}{sand}{PAT avec l’adresse de l’interface outside}{dynamic interface}
+\head{94}{B}{Compléter la configuration de l’ASA}
+\bloc{10}{100}{132}{128}{ice}
+\cmd{14}{103}{configure terminal\\object network POSTES\\subnet \blank{32} \blank{32}\\nat (\blank{18},\blank{18}) dynamic interface\\end}
+\para{138}{101}{62}{\textbf{Valeurs du TP}\\Réseau des postes : 192.168.10.0/24.\\Ils sortent de inside vers outside.}
+\rowlibre{135}{PC1 vers le site de WEB}{\ttfamily http://198.51.100.10}
+\rowtest{144}{PC1 vers WEB}{198.51.100.10}
+\head{156}{C}{Chercher où le ping se perd}
+\txt{161.5}{En \textbf{Simulation}, filtrez ICMP. Depuis PC1, lancez \texttt{ping 198.51.100.10}. Avancez pas à pas avec Capture/Forward. \textbf{Entourez} l’équipement qui supprime l’enveloppe, à l’aller ou au retour.}
+\bloc{10}{176}{200}{204}{wash}
+\pc{27}{187}{1}{sea}{PC1}
+\asa{77}{188}
+\router{130}{188}{FAI}
+\serveur{183}{187}{rust}{WEB}{WEB}
+\foreach \a/\b in {40/62,96/114,146/174}{
+\draw[trame,sea] (\a,184)--(\b,184);\draw[retour,rust] (\b,192)--(\a,192);}
+\midtxt{105}{201}{\sz{9}Aller : trait plein\qquad Retour : pointillés}
+\qline{208}{2}{La page web revient, mais pas le ping. Que note l’ASA pour l’une et pas pour l’autre ?}{220}
+\head{233}{D}{Demander à l’ASA de suivre le ping}
+\bloc{10}{238}{103}{264}{wash}
+\code{14}{241}{configure terminal\\class-map inspection\_default\\match default-inspection-traffic\\exit\\policy-map global\_policy}
+\bloc{107}{238}{200}{264}{wash}
+\code{111}{241}{class inspection\_default\\inspect icmp\\exit\\service-policy global\_policy global\\end}
+\rowtest{269.5}{PC1 vers WEB}{198.51.100.10}
+\rowtest{278}{PC1 vers SRV}{192.168.20.10}
+\pageend
+% ==================== PAGE 4 ====================
+\pageopen{04}{Publier SRV sans exposer les postes}{Sur l’ASA : write memory · Enregistrez le .pkt · Présentez vos tests et expliquez le rôle de la DMZ.}
+\head{36}{A}{Écrire les commandes de publication}
+\bloc{10}{42}{103}{80}{ice}
+\atx{14}{46.5}{\sz{9}\bfseries\color{sky}1. DONNER UNE ADRESSE PUBLIQUE}
+\code{14}{49.5}{configure terminal\\object network SITE}
+\draw[ink] (14,66)--(99,66) (14,74)--(99,74);
+\code{14}{75.3}{exit}
+\bloc{107}{42}{200}{80}{sand}
+\atx{111}{46.5}{\sz{9}\bfseries\color{rust}2. AUTORISER LE PORT 80}
+\draw[ink] (111,56)--(196,56) (111,64)--(196,64) (111,72)--(196,72);
+\code{111}{75.3}{end}
+\txt{84}{\textbf{Aide 1.} \texttt{host} donne l’adresse de SRV. \texttt{nat} va de dmz vers outside, puis \texttt{static} donne l’adresse publique : 203.0.113.3.}
+\txt{94.5}{\textbf{Aide 2.} L’ACL WEB-DMZ commence par \texttt{access-list WEB-DMZ extended permit tcp any}. Ajoutez la destination, \texttt{host} et la \textbf{vraie} adresse de SRV, puis \texttt{eq 80}. Appliquez-la : \texttt{access-group WEB-DMZ in interface outside}.}
+\head{117}{B}{Tester ce qui passe et ce qui est refusé}
+\rowlibre{125}{WEB vers le site de SRV}{\ttfamily http://203.0.113.3}
+\rowtest{134}{WEB vers SRV}{203.0.113.3}
+\rowtest{143}{SRV vers WEB}{198.51.100.10}
+\rowtest{152}{PC1 vers SRV}{192.168.20.10}
+\rowtest{161}{SRV vers PC1}{192.168.10.11}
+\head{173}{C}{Faire le bilan du pare-feu}
+\txt{178.5}{Qui peut \textbf{ouvrir} une connexion vers qui ? Écrivez \textbf{oui}, \textbf{non}, ou le \textbf{port} autorisé.}
+\bloc{10}{187}{200}{195}{ink}
+\foreach \x/\lab in {34/{De \fl{↓}\quad vers \fl{→}},81/inside (100),128.5/dmz (50),176/outside (0)}{\midtxt{\x}{191}{\sz{10}\bfseries\color{white}\lab}}
+\foreach \y/\lab/\bg in {195/inside (100)/mint,206/dmz (50)/ice,217/outside (0)/sand}{
+\fill[\bg] (10,\y) rectangle (57,\y+11);\midtxt{34}{\y+5.5}{\sz{10}\bfseries \lab}}
+\fill[line!60] (57,195) rectangle (105,206) (105,206) rectangle (152,217) (152,217) rectangle (200,228);
+\draw[line] (10,195) rectangle (200,228) (10,206)--(200,206) (10,217)--(200,217) (57,195)--(57,228) (105,195)--(105,228) (152,195)--(152,228);
+\qline{235}{3}{Un pirate prend le contrôle de SRV. Peut-il attaquer PC1 ? Pourquoi ?}{247}
+\qline{259}{4}{Même question si SRV avait été branché sur SW1, avec les postes.}{271}
+\pageend
+\end{document}

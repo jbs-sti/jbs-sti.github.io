@@ -55,9 +55,10 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
 
 - BTS CIEL 2, chapitre 10 pare-feu et DMZ (demande du 2026-12-23 : « On passe
   au chapitre suivant, pare-feu et DMZ ») : cours animé en brouillon (PR #190),
-  fiche en brouillon (branche `cours/bts2-pare-feu-dmz-fiche`, PR ouverte, à
-  fusionner après la #190). À faire, une PR chacun : TP 8 Lumitech, exercices
-  corrigés.
+  fiche en brouillon (branche `cours/bts2-pare-feu-dmz-fiche`, PR #191, à
+  fusionner après la #190), TP 8 Lumitech en brouillon (branche
+  `cours/bts2-tp-pare-feu-dmz-lumitech`, PR ouverte, à fusionner après la
+  #191). À faire : exercices corrigés.
   **À essayer dans Packet Tracer** : la configuration ASA du cours (commandes
   relevées dans l'aide de Packet Tracer 9.0.1, pas encore exécutées).
 
@@ -541,6 +542,18 @@ Une entrée par tâche, la plus récente en haut. Voir le protocole dans
   lus (consigne de l'enseignant).
 
 ## Historique
+
+## 2026-12-23 — BTS2 : TP 8 Lumitech, pare-feu et DMZ (brouillon)
+
+Demande de l'enseignant : « Oui, le TP 8 ». Branche
+`cours/bts2-tp-pare-feu-dmz-lumitech`, créée depuis celle de la fiche (PR #191).
+
+- `10-pare-feu-dmz/tp-pare-feu-dmz-lumitech` : sujet LaTeX de 4 pages, fichier
+  vierge, 2 h. Topologie, zones, sortie des postes, publication de SRV.
+  `draft: true`, sans corrigé.
+- Quatre pages relues en image. **Non essayé dans Packet Tracer.** À vérifier
+  d'abord : la page web de SRV depuis PC1 (partie 02) ; si elle ne s'affiche
+  pas, essayer `inspect http` (piste lue sur des forums).
 
 ## 2026-12-23 — BTS2 : fiche méthode pare-feu et DMZ (brouillon)
 
