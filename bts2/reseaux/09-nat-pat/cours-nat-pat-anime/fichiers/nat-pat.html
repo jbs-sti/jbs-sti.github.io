@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traduire les adresses : NAT et PAT — animation</title>
+<style>
+@font-face{font-family:Nunito;src:url(Nunito-VF.ttf) format("truetype");font-weight:200 1000}
+:root{--paper:#F4F2EC;--paper2:#ECE9E0;--ink:#16150F;--ink2:#4A4840;--ink3:#6E6B62;--line:#8C8980;--yel:#F6D77A;--gold:#D9A21B;--blue:#9CC3E6;--red:#C8372D;--green:#2F6B4F;--g1:#cfe6d6;--r1:#f3d2cd;--b1:#d3e5f4;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--paper);user-select:none}
+.instant,.instant *{transition:none!important}
+.mono{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.eyebrow{position:absolute;left:40px;top:20px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--ink3)}
+h1{position:absolute;left:40px;top:40px;margin:0;font-weight:1000;font-size:46px;line-height:1;text-transform:uppercase}
+.legend{position:absolute;right:40px;top:38px;display:flex;gap:12px}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:900;font-size:16px;background:#fff;white-space:nowrap}
+.pill.rq{background:var(--yel)}.pill.rp{background:var(--blue)}
+/* scène : la topologie */
+.zone{position:absolute;top:112px;height:386px;border:3px dashed var(--line);border-radius:22px;transition:background .4s,border-color .4s}
+.zone>span{position:absolute;top:-15px;left:20px;background:var(--paper);padding:0 10px;font-weight:1000;font-size:18px;white-space:nowrap}
+.zone>em{position:absolute;top:-19px;right:18px;font-style:normal;font-weight:1000;font-size:18px;border:2.5px solid var(--ink);border-radius:99px;padding:2px 16px;background:#fff;opacity:0;transition:opacity .4s}
+.sides .zone>em{opacity:1}
+.sides #zin{background:var(--g1);border-color:var(--green);border-style:solid}
+.sides #zout{background:var(--b1);border-color:var(--ink2);border-style:dashed}
+svg.wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+.w{stroke:var(--ink2);stroke-width:5;fill:none}
+.dev{position:absolute;display:flex;align-items:center;gap:14px;transform:translateY(-50%);transition:opacity .4s}
+.dev .nm{font-weight:1000;font-size:20px;line-height:1.15}
+.dev .ip{font-size:18px;font-weight:700;border-radius:6px;padding:0 4px;margin-left:-4px;transition:background .3s;white-space:nowrap}
+.ip.hi{background:var(--yel)}.ip.bad{background:var(--r1)}
+.pcico{width:84px;height:58px;border-radius:9px;background:#22211d;padding:6px;position:relative;margin-bottom:10px}
+.pcico i{display:block;height:100%;background:#fff;border-radius:3px;transition:background .3s}
+.pcico:after{content:"";position:absolute;left:24px;bottom:-10px;width:36px;height:9px;background:var(--line);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.dev.on .pcico i{background:var(--yel)}.dev.ok .pcico i{background:var(--blue)}.dev.ko .pcico i{background:var(--r1)}
+.rack{width:84px;height:70px;border:2.5px solid var(--ink);border-radius:8px;background:linear-gradient(#ebe8df,#c9c5ba);display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 7px}
+.rack i{height:13px;background:#22211d;border-radius:3px;position:relative}
+.rack i:after{content:"";position:absolute;right:5px;top:3.5px;width:6px;height:6px;border-radius:50%;background:#7fd19b}
+.dev.on .rack i:after,.dev.ok .rack i:after{background:var(--yel)}
+.say{position:absolute;left:98px;top:calc(100% - 4px);border:2px solid var(--ink);border-radius:99px;background:#fff;padding:0 12px;font-weight:900;font-size:16px;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:3}
+.say.show{opacity:1}.dev.ko .say{background:var(--r1);border-color:var(--red)}.dev.ok .say{background:var(--blue)}.dev.on .say{background:var(--yel)}
+#web .say,#vis .say{left:auto;right:0}
+#stage #pausebadge{top:42px;right:330px}
+#vis{opacity:0}.vis #vis{opacity:1}.vw{opacity:0;transition:opacity .4s}.vis .vw{opacity:1}
+#sw{position:absolute;left:412px;top:262px;width:62px;height:76px;border:2.5px solid var(--ink);border-radius:10px;background:linear-gradient(#ebe8df,#c9c5ba);text-align:center;font-weight:1000;font-size:17px;padding-top:22px}
+#r1{position:absolute;left:690px;top:255px;width:140px;height:90px;border:2.5px solid var(--ink);border-radius:16px;background:#22211d;color:var(--paper);box-shadow:6px 6px 0 var(--ink);text-align:center;font-weight:1000;font-size:30px;line-height:1.1;padding-top:14px;transition:box-shadow .3s}
+#r1 small{display:block;font-size:15px;color:var(--yel);font-weight:900}
+#r1.hot{box-shadow:0 0 0 7px var(--gold)}
+.port{position:absolute;top:314px;font-size:17px;font-weight:900;line-height:1.3;text-align:center;width:140px}
+.port b{display:inline-block;font-weight:700;border-radius:6px;padding:0 4px;transition:background .3s}
+.port b.hi{background:var(--yel)}
+#cloud{position:absolute;left:1004px;top:232px;width:190px;height:130px}
+#cloud b{position:absolute;left:0;right:0;top:56px;text-align:center;font-weight:1000;font-size:21px}
+#pool{position:absolute;left:620px;top:392px;width:280px;text-align:center;font-weight:1000;font-size:16px;opacity:0;transition:opacity .4s}
+#pool.show{opacity:1}
+#pool div{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:3px}
+#pool span{border:2.5px solid var(--ink);border-radius:99px;background:var(--yel);padding:1px 14px;font-size:17px;font-weight:700;transition:opacity .3s,background .3s}
+#pool span.used{background:var(--paper2);text-decoration:line-through;opacity:.55}
+/* paquets */
+#packets{position:absolute;inset:0;pointer-events:none;z-index:6}
+.pk{position:absolute;left:0;top:0;width:276px;height:78px;margin:-39px 0 0 -138px;border:2.5px solid var(--ink);border-radius:12px;background:var(--yel);box-shadow:4px 4px 0 var(--ink);padding:5px 10px;display:grid;grid-template-columns:44px 1fr;align-content:center;row-gap:3px;align-items:center}
+.pk.rep{background:var(--blue)}.pk.dead{background:var(--r1);border:3px solid var(--red)}
+.pk i{font-style:normal;font-weight:1000;font-size:14px;letter-spacing:.04em}
+.pk b{font-size:17px;font-weight:700;border:2px solid transparent;border-radius:6px;padding:0 5px;line-height:1.35;justify-self:start;white-space:nowrap}
+.pk b.chg{background:#fff;border-color:var(--red)}
+.flyer{position:absolute;left:0;top:0;border:2.5px solid var(--ink);border-radius:99px;padding:3px 14px;font-weight:700;font-size:18px;background:#fff;white-space:nowrap;z-index:9}
+.boom{position:absolute;transform:translate(-50%,-50%);font-weight:1000;font-size:20px;color:#fff;background:var(--red);border:3px solid var(--ink);border-radius:99px;padding:4px 16px;white-space:nowrap;z-index:7}
+/* panneaux du bas */
+.panel{position:absolute;left:40px;width:1520px;top:514px;height:208px;border:2px solid var(--ink);border-radius:18px;background:#fff;box-shadow:6px 6px 0 var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;z-index:4;padding:10px 20px}
+.panel.open{opacity:1;transform:none}
+.panel h2{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);font-weight:900}
+#tab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+#tab th{background:var(--ink);color:var(--yel);font-size:18px;padding:4px 12px;text-align:left;font-weight:900}
+#tab th:first-child{width:90px}
+#tab td{font-size:19px;font-weight:700;padding:0 12px;height:36px;border-bottom:2px solid var(--paper2)}
+#tab td span{transition:opacity .3s,background .3s;border-radius:6px;padding:1px 6px;margin-left:-6px}
+#tab td span.hid{opacity:0}
+#tab td span.hi,#tab tr.hit td span{background:var(--yel)}
+#tab th.hi{background:var(--gold);color:var(--ink)}
+#cli{background:#22211d;color:var(--paper)}
+#cli h2{color:var(--line)}
+.cl{display:grid;grid-template-columns:890px 1fr;font-size:19px;line-height:29px;transition:opacity .3s;opacity:0}
+.cl.show{opacity:1}.cl.full{grid-template-columns:1fr}.cl.full em{color:var(--yel)}.cl{min-height:29px}
+.cl code{font-family:inherit;white-space:pre}.cl code u{text-decoration:none;color:var(--yel);font-weight:700}
+.cl em{font-family:Nunito,sans-serif;font-style:normal;font-size:18px;font-weight:800;color:#cfe6d6}
+#note .row{display:flex;gap:18px;margin-top:8px}
+.nc{flex:1;border:2px solid var(--ink);border-radius:14px;padding:9px 16px;min-height:148px;background:var(--paper);opacity:0;transition:opacity .4s;font-size:20px;font-weight:800;line-height:1.3}
+.nc.show{opacity:1}.nc b{display:block;font-size:22px;font-weight:1000;margin-bottom:3px}.nc.y{background:var(--yel)}
+.nc .mono{font-weight:700}
+/* grandes cartes */
+.card{position:absolute;left:150px;width:1300px;top:106px;height:608px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;z-index:7;padding:26px 42px}
+.card.open{opacity:1;transform:none}
+.card h3{margin:0 0 16px;font-size:34px;font-weight:1000;text-transform:uppercase}
+#cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+#cmp th{background:var(--ink);color:var(--yel);font-size:23px;padding:10px 16px;text-align:left}
+#cmp th:first-child{width:230px}
+#cmp td{font-size:22px;font-weight:800;padding:13px 16px;border-bottom:2px solid var(--paper2);line-height:1.3;vertical-align:top}
+#cmp td .mono{font-size:18px;font-weight:700}
+#cmp tr.r,.rl{opacity:0;transition:opacity .35s}#cmp tr.r.show,.rl.show{opacity:1}
+#recap{background:var(--yel)}
+.rl{font-size:27px;font-weight:800;margin:0 0 19px;line-height:1.3}.rl b{font-weight:1000}
+/* bas de scène */
+#parts{position:absolute;left:0;right:0;top:737px;display:flex;justify-content:center;gap:10px}
+#parts span{border:2px solid var(--line);border-radius:99px;padding:3px 16px;font-weight:900;font-size:14px;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase}
+#parts span.on{background:var(--ink);border-color:var(--ink);color:var(--yel)}
+#subbar{position:absolute;left:40px;right:40px;top:776px;height:100px;background:var(--ink);border-radius:18px;display:flex;align-items:center;padding:0 20px 0 32px;gap:22px;z-index:8}
+#sub{flex:1;color:var(--paper);font-size:29px;font-weight:700;line-height:1.3;margin:0}
+#sub .k{color:var(--yel);font-weight:1000}
+.ctl{display:flex;align-items:center;gap:10px;flex:none}
+.ctl button{height:52px;min-width:52px;border-radius:99px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:900 17px Nunito,system-ui,sans-serif;cursor:pointer;padding:0 16px}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl #next{background:var(--yel);color:var(--ink);border-color:var(--yel);box-shadow:4px 4px 0 var(--paper);padding:0 22px}
+.ctl button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.num{color:var(--line);font-weight:900;font-size:15px;min-width:64px;text-align:center}
+.hint{position:absolute;right:44px;top:880px;font-size:13px;color:var(--ink3);font-weight:700}
+#pausebadge{position:absolute;right:40px;top:737px;background:var(--yel);border:2px solid var(--ink);border-radius:99px;padding:3px 16px;font-weight:1000;font-size:14px;z-index:9;opacity:0}
+#pausebadge.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="eyebrow">BTS CIEL 2 · Réseaux · NAT/PAT</div>
+  <h1>Traduire les adresses</h1>
+  <div class="legend"><span class="pill rq">Aller</span><span class="pill rp">Retour</span></div>
+
+  <div class="zone" id="zin" style="left:36px;width:484px"><span>Réseau privé · 192.168.1.0/24</span><em>INSIDE</em></div>
+  <div class="zone" id="zout" style="left:990px;width:574px"><span>Internet</span><em>OUTSIDE</em></div>
+  <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+    <path class="w" d="M320 170L440 300M320 258L440 300M320 346L440 300M320 440L440 300M470 300H700M830 300H1030M1180 300L1295 200"/>
+    <path class="w vw" d="M1180 310L1295 410"/>
+  </svg>
+  <div class="dev" id="pc1" style="left:58px;top:170px"><div class="pcico"><i></i></div><div><div class="nm">PC1</div><div class="ip mono">192.168.1.10</div></div><div class="say"></div></div>
+  <div class="dev" id="pc2" style="left:58px;top:258px"><div class="pcico"><i></i></div><div><div class="nm">PC2</div><div class="ip mono">192.168.1.11</div></div><div class="say"></div></div>
+  <div class="dev" id="pc3" style="left:58px;top:346px"><div class="pcico"><i></i></div><div><div class="nm">PC3</div><div class="ip mono">192.168.1.12</div></div><div class="say"></div></div>
+  <div class="dev" id="srv" style="left:58px;top:438px"><div class="rack"><i></i><i></i><i></i></div><div><div class="nm">Serveur interne</div><div class="ip mono">192.168.1.100</div></div><div class="say"></div></div>
+  <div id="sw">SW</div>
+  <div id="r1">R1<small>routeur</small></div>
+  <div class="port" style="left:540px">G0/0<br><b class="mono">192.168.1.1</b></div>
+  <div class="port" style="left:846px">G0/1<br><b class="mono" id="pub">publique ?</b></div>
+  <div id="cloud"><svg viewBox="0 0 190 130" width="190" height="130" aria-hidden="true"><path d="M45 112a34 34 0 0 1-6-67a42 42 0 0 1 78-16a36 36 0 0 1 42 40a24 24 0 0 1-8 43z" fill="#fff" stroke="#16150F" stroke-width="3"/></svg><b>Internet</b></div>
+  <div class="dev" id="web" style="left:1286px;top:200px"><div class="rack"><i></i><i></i><i></i></div><div><div class="nm">Serveur web</div><div class="ip mono">198.51.100.80</div></div><div class="say"></div></div>
+  <div class="dev" id="vis" style="left:1286px;top:410px"><div class="pcico"><i></i></div><div><div class="nm">Visiteur</div><div class="ip mono">198.51.100.60</div></div><div class="say"></div></div>
+  <div id="pool">Pool d'adresses publiques<div class="mono"><span id="p11">203.0.113.11</span><span id="p12">203.0.113.12</span></div></div>
+
+  <div class="panel" id="tab"><h2 id="tabt"></h2><table class="mono"><thead><tr><th>Pro</th><th>Inside global</th><th>Inside local</th><th>Outside local</th><th>Outside global</th></tr></thead><tbody></tbody></table></div>
+  <div class="panel mono" id="cli"><h2 id="clit"></h2><div id="clib"></div></div>
+  <div class="panel" id="note"><h2 id="notet"></h2><div class="row"></div></div>
+
+  <div class="card" id="cmp"><h3>Trois façons de traduire</h3><table>
+    <tr><th></th><th>NAT statique</th><th>NAT dynamique</th><th>PAT</th></tr>
+    <tr class="r"><td>Correspondance</td><td>une privée ↔ une publique, permanente</td><td>une privée ↔ une publique, temporaire</td><td>plusieurs privées → une seule publique</td></tr>
+    <tr class="r"><td>Adresses publiques</td><td>une par serveur publié</td><td>une par poste actif</td><td>une seule suffit</td></tr>
+    <tr class="r"><td>Entrée dans la table</td><td>dès la configuration</td><td>au premier paquet</td><td>au premier paquet de chaque flux, avec les ports</td></tr>
+    <tr class="r"><td>On s'en sert pour</td><td>publier un serveur</td><td>des cas rares, avec un pool d'adresses</td><td>l'accès Internet : box, entreprise</td></tr>
+    <tr class="r"><td>À reconnaître</td><td><span class="mono">source static</span></td><td><span class="mono">source list … pool</span></td><td><span class="mono">… overload</span></td></tr>
+  </table></div>
+  <div class="card" id="recap"><h3>À retenir</h3>
+    <p class="rl">Une adresse <b>privée</b> ne circule pas sur Internet : le routeur de bordure la <b>traduit</b> en adresse publique.</p>
+    <p class="rl">À l'<b>aller</b>, R1 change la <b>source</b>. Au <b>retour</b>, il change la <b>destination</b>, grâce à sa <b>table NAT</b>.</p>
+    <p class="rl"><b>Inside local</b> : la vraie adresse du poste. <b>Inside global</b> : son adresse vue d'Internet.</p>
+    <p class="rl"><b>Statique</b> pour publier un serveur, <b>PAT</b> pour faire sortir tous les postes avec une seule adresse.</p>
+    <p class="rl">L'ACL du NAT ne filtre pas : elle <b>désigne</b> les adresses à traduire.</p>
+    <p class="rl">Le NAT ne remplace ni le <b>routage</b>, ni le <b>pare-feu</b>.</p>
+  </div>
+
+  <div id="packets"></div>
+  <div id="parts"><span>1 · Problème</span><span>2 · Traduire</span><span>3 · Vocabulaire</span><span>4 · Statique</span><span>5 · Dynamique</span><span>6 · PAT</span><span>7 · Vérifier</span></div>
+  <div id="subbar">
+    <p id="sub" aria-live="polite"></p>
+    <div class="ctl">
+      <button id="restart" title="Recommencer (touche Début)" aria-label="Recommencer">↺</button>
+      <button id="prev" title="Étape précédente (←)" aria-label="Étape précédente">←</button>
+      <button id="pause" title="Pause (P)" aria-label="Pause (P)" disabled>❚❚</button>
+      <span class="num" id="num"></span>
+      <button id="next" title="Étape suivante (→, espace)">Suivant →</button>
+      <button id="fs" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+    </div>
+  </div>
+  <div class="hint">→ / espace : étape suivante · P : pause · ← : retour · F : plein écran</div>
+  <div id="pausebadge">❚❚ PAUSE · P ou → pour reprendre</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage');
+let scale=1;
+function fit(){scale=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${scale})`}
+addEventListener('resize',fit);fit();
+
+/* ---------- moteur d'étapes (repris des animations « Client / serveur » et « VLAN ») ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fast=RM,running=false,step=0,nav=false,paused=false,frozen=[];
+const pend=new Set();
+const D=ms=>fast?1:ms;
+function startT(o){o.t0=performance.now();o.t=setTimeout(()=>{pend.delete(o);o.r()},o.rem)}
+const wait=ms=>fast?Promise.resolve():new Promise(r=>{const o={r,rem:ms,t:null};pend.add(o);if(!paused)startT(o)});
+function pause(){if(paused||!running)return;paused=true;pend.forEach(o=>{if(o.t!=null){clearTimeout(o.t);o.t=null;o.rem=Math.max(0,o.rem-(performance.now()-o.t0))}});
+ frozen=document.getAnimations().filter(a=>a.playState==='running');frozen.forEach(a=>a.pause());pui()}
+function resume(){if(!paused)return;paused=false;frozen.forEach(a=>a.play());frozen=[];pend.forEach(o=>{if(o.t==null)startT(o)});pui()}
+function pui(){const b=$('#pause');b.textContent=paused?'▶':'❚❚';b.disabled=!running&&!paused;$('#pausebadge').classList.toggle('show',paused)}
+const isCss=a=>(window.CSSAnimation&&a instanceof CSSAnimation)||(window.CSSTransition&&a instanceof CSSTransition);
+function skip(){resume();fast=true;pend.forEach(o=>{clearTimeout(o.t);o.r()});pend.clear();document.getAnimations().forEach(a=>{if(!isCss(a))a.finish()})}
+
+/* ---------- outils de la scène ---------- */
+const PRIV={pc1:'192.168.1.10',pc2:'192.168.1.11',pc3:'192.168.1.12',srv:'192.168.1.100'}, PUB='203.0.113.1', WEB='198.51.100.80', VIS='198.51.100.60';
+const Y={pc1:170,pc2:258,pc3:346,srv:438}, AT=[760,190], CL=[1099,300];
+const inP=id=>[[432,Y[id]],[440,300],[620,300],AT], outP=(id='web')=>[AT,[900,300],CL,[1370,id==='web'?200:410]];
+const rev=a=>a.slice().reverse();
+let P=null,Q=null;
+function pk(src,dst,cls=''){const el=document.createElement('div');el.className='pk '+cls;
+ el.innerHTML=`<i>SRC</i><b class="mono s">${src}</b><i>DST</i><b class="mono d">${dst}</b>`;$('#packets').append(el);return el}
+function put(el,p){el.style.transform=`translate(${p[0]}px,${p[1]}px)`}
+async function go(el,pts,ms){
+ const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const T=L[L.length-1]||1;put(el,pts[0]);
+ const a=el.animate(pts.map((p,i)=>({transform:`translate(${p[0]}px,${p[1]}px)`,offset:L[i]/T})),{duration:D(ms),easing:'ease-in-out',fill:'forwards'});
+ try{await a.finished}catch(e){return}
+ put(el,pts[pts.length-1]);a.cancel()}
+function pos(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return[(r.left+r.width/2-s.left)/scale,(r.top+r.height/2-s.top)/scale]}
+async function fly(text,from,to,ms=1000,bg='#fff'){
+ if(fast)return;
+ const f=document.createElement('div');f.className='flyer mono';f.textContent=text;f.style.background=bg;$('#packets').append(f);
+ const a=pos(from),b=pos(to),t=p=>`translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`;
+ try{await f.animate([{transform:t(a)},{transform:t(b)}],{duration:D(ms),easing:'ease-in-out',fill:'forwards'}).finished}catch(e){}f.remove()}
+/* change une adresse du paquet : la nouvelle valeur vole depuis sa source */
+async function swap(el,part,val,from){await fly(val,from,el.querySelector(part),1100,'#F6D77A');const b=el.querySelector(part);b.textContent=val;b.classList.add('chg')}
+const calm=el=>el.querySelectorAll('.chg').forEach(b=>b.classList.remove('chg'));
+function boom(text,p){const b=document.createElement('div');b.className='boom';b.textContent=text;b.style.left=p[0]+'px';b.style.top=p[1]+'px';$('#packets').append(b)}
+const wipe=()=>{$('#packets').innerHTML='';P=Q=null};
+function st(id,cls='',text=''){const d=$('#'+id);d.classList.remove('on','ok','ko');if(cls)d.classList.add(cls);const s=d.querySelector('.say');if(text)s.textContent=text;s.classList.toggle('show',!!text)}
+const calmAll=()=>['pc1','pc2','pc3','srv','web','vis'].forEach(i=>st(i));
+const ip=(id,c,on=true)=>$(`#${id} .ip`).classList.toggle(c,on);
+const hot=on=>$('#r1').classList.toggle('hot',on);
+const panel=id=>$$('.panel').forEach(p=>p.classList.toggle('open',p.id===id));
+function pub(on=true){const p=$('#pub');p.textContent=on?PUB:'publique ?'}
+/* table NAT : lignes [pro, inside global, inside local, outside local, outside global] */
+function table(title,rows=[]){$('#tabt').textContent=title;$('#tab tbody').innerHTML='';rows.forEach(r=>addRow(r));$$('#tab th').forEach(t=>t.classList.remove('hi'));panel('tab')}
+function addRow(r,hid=false){const tr=document.createElement('tr');tr.innerHTML=r.map(c=>`<td><span class="${hid?'hid':''}">${c}</span></td>`).join('');$('#tab tbody').append(tr);return[...tr.querySelectorAll('span')]}
+/* la ligne se remplit à partir des deux adresses du paquet et de l'ancienne source */
+async function learn(r,srcEl,globEl,dstEl){
+ const c=addRow(r,true);c[0].classList.remove('hid');
+ await fly(r[2],srcEl,c[2],800);c[2].classList.remove('hid');
+ await fly(r[1],globEl,c[1],800,'#F6D77A');c[1].classList.remove('hid');
+ if(dstEl&&r[3]!=='---')await fly(r[3],dstEl,c[3],700);
+ c[3].classList.remove('hid');c[4].classList.remove('hid')}
+const cell=(r,c)=>$$('#tab tbody tr')[r].children[c].firstChild;
+const hit=(r,on=true)=>$$('#tab tbody tr')[r].classList.toggle('hit',on);
+async function cli(title,lines,ms=650){$('#clit').textContent=title;
+ $('#clib').innerHTML=lines.map(l=>`<div class="cl${!l[0]&&l[1]?' full':''}">${!l[0]&&l[1]?'':`<code>${l[0]}</code>`}<em>${l[1]||''}</em></div>`).join('');panel('cli');await wait(450);
+ for(const l of $$('#clib .cl')){l.classList.add('show');await wait(ms)}}
+async function note(title,cards,ms=700){$('#notet').textContent=title;
+ $('#note .row').innerHTML=cards.map(c=>`<div class="nc ${c[2]||''}"><b>${c[0]}</b>${c[1]}</div>`).join('');panel('note');await wait(400);
+ for(const c of $$('#note .nc')){c.classList.add('show');await wait(ms)}}
+const pool=on=>$('#pool').classList.toggle('show',on);
+const T1='Table NAT de R1 (simplifiée : sans les ports)';
+
+function reset(){
+ document.getAnimations().forEach(a=>{if(!isCss(a))a.cancel()});
+ pend.forEach(o=>clearTimeout(o.t));pend.clear();paused=false;frozen=[];
+ wipe();stage.classList.remove('sides','vis');calmAll();pub(false);$('#pub').classList.remove('hi');hot(false);pool(false);
+ $$('.ip').forEach(e=>e.classList.remove('hi','bad'));$$('#pool span').forEach(e=>e.classList.remove('used'));
+ panel('');$('#tab tbody').innerHTML='';$('#clib').innerHTML='';$('#note .row').innerHTML='';$$('#tab th').forEach(t=>t.classList.remove('hi'));
+ $$('.card').forEach(c=>c.classList.remove('open'));$$('.rl,#cmp tr.r').forEach(e=>e.classList.remove('show'));
+}
+const reveal=async(sel,ms)=>{for(const e of $$(sel)){e.classList.add('show');await wait(ms)}};
+
+/* ---------- étapes ---------- */
+const STEPS=[
+{p:0,sub:"Une petite entreprise : trois postes, un serveur, un routeur [R1] vers Internet.",run:async()=>{}},
+{p:0,sub:"PC1 veut ouvrir une page du serveur web. Son paquet porte une [source] et une [destination].",run:async()=>{
+ st('pc1','on');P=pk(PRIV.pc1,WEB);put(P,[432,170]);await wait(700)}},
+{p:0,sub:"Son adresse est [privée] : gratuite, mais réutilisée dans des millions de réseaux.",run:async()=>{
+ ip('pc1','hi');await note('Les trois plages privées (RFC 1918)',[
+ ['10.0.0.0/8','<span class="mono">10.0.0.0</span><br>à <span class="mono">10.255.255.255</span>'],
+ ['172.16.0.0/12','<span class="mono">172.16.0.0</span><br>à <span class="mono">172.31.255.255</span><br>172.32.0.1 est donc publique !'],
+ ['192.168.0.0/16','<span class="mono">192.168.0.0</span><br>à <span class="mono">192.168.255.255</span><br>le réseau de notre entreprise','y']])}},
+{p:0,sub:"Sans traduction, le paquet sort tel quel… et les opérateurs [filtrent] les adresses privées.",run:async()=>{
+ panel('');ip('pc1','hi',false);await go(P,[...inP('pc1').slice(0,3),[760,300],CL],2600);P.classList.add('dead');boom('Source privée : rejeté',[1140,228])}},
+{p:0,sub:"Et même s'il arrivait ? La réponse irait vers 192.168.1.10… [lequel], parmi des millions ?",run:async()=>{
+ wipe();st('web','on','Je réponds à qui ?');P=pk(WEB,PRIV.pc1,'rep');await go(P,[[1370,200],CL],1300);
+ P.classList.add('dead');boom('Aucune route vers 192.168.1.10',[1080,228]);st('pc1','ko','Pas de réponse')}},
+
+{p:1,sub:"Le fournisseur d'accès (FAI) a donné à R1 une adresse [publique], unique sur Internet : 203.0.113.1.",run:async()=>{
+ wipe();calmAll();await fly(PUB,$('#cloud'),$('#pub'),1400,'#F6D77A');pub();$('#pub').classList.add('hi')}},
+{p:1,sub:"L'idée : R1 [remplace la source] privée par son adresse publique.",run:async()=>{
+ st('pc1','on');P=pk(PRIV.pc1,WEB);await go(P,inP('pc1'),2000);hot(true);await wait(400);await swap(P,'.s',PUB,$('#pub'))}},
+{p:1,sub:"Avant d'envoyer, il [note] la correspondance dans sa mémoire : la [table NAT].",run:async()=>{
+ table(T1);await wait(500);await learn(['tcp',PUB,PRIV.pc1,WEB,WEB],$('#pc1 .ip'),P.querySelector('.s'),P.querySelector('.d'))}},
+{p:1,sub:"Le serveur reçoit une demande de [203.0.113.1]. Il ne connaît pas PC1.",run:async()=>{
+ calm(P);hot(false);$('#pub').classList.remove('hi');await go(P,outP(),1900);P.remove();P=null;st('web','ok','Demande de 203.0.113.1')}},
+{p:1,sub:"Il répond donc à l'adresse publique. La réponse [revient] jusqu'à R1.",run:async()=>{
+ P=pk(WEB,PUB,'rep');await go(P,rev(outP()),1900);hot(true)}},
+{p:1,sub:"R1 lit sa table à l'envers : il remet l'adresse de PC1 en [destination].",run:async()=>{
+ hit(0);await wait(700);await swap(P,'.d',PRIV.pc1,cell(0,2));await wait(700);hit(0,false);hot(false);calm(P);
+ await go(P,rev(inP('pc1')),1900);P.remove();P=null;st('pc1','ok','Page reçue ✓');st('web')}},
+
+{p:2,sub:"[Inside] ou [outside] ? De quel côté de R1 se trouve la machine.",run:async()=>{
+ calmAll();stage.classList.add('sides');await wait(500)}},
+{p:2,sub:"[Inside local] : la vraie adresse du poste, telle qu'on la voit dans le réseau privé.",run:async()=>{
+ $$('#tab th')[2].classList.add('hi');cell(0,2).classList.add('hi');ip('pc1','hi');await wait(400)}},
+{p:2,sub:"[Inside global] : le même poste, tel qu'on le voit depuis Internet.",run:async()=>{
+ $$('#tab th')[2].classList.remove('hi');cell(0,2).classList.remove('hi');ip('pc1','hi',false);
+ $$('#tab th')[1].classList.add('hi');cell(0,1).classList.add('hi');$('#pub').classList.add('hi');await wait(400)}},
+{p:2,sub:"[Outside local] et [outside global] : le serveur web. Ici, R1 ne traduit pas son adresse : elles sont égales.",run:async()=>{
+ $$('#tab th')[1].classList.remove('hi');cell(0,1).classList.remove('hi');$('#pub').classList.remove('hi');
+ for(const i of[3,4]){$$('#tab th')[i].classList.add('hi');cell(0,i).classList.add('hi')}ip('web','hi');await wait(400)}},
+
+{p:3,sub:"Besoin n° 1 : un visiteur d'Internet veut joindre [notre serveur]. Quelle adresse viser ?",run:async()=>{
+ panel('');ip('web','hi',false);stage.classList.add('vis');await wait(500);st('vis','on','192.168.1.100 ? Impossible');ip('srv','bad')}},
+{p:3,sub:"[NAT statique] : on réserve une adresse publique au serveur, une fois pour toutes.",run:async()=>{
+ ip('srv','bad',false);st('vis');table('Table NAT de R1 : l\'entrée existe avant tout trafic');await wait(400);
+ await learn(['---','203.0.113.10',PRIV.srv,'---','---'],$('#srv .ip'),$('#pub'))}},
+{p:3,sub:"Le visiteur vise l'adresse publique. R1 change la [destination].",run:async()=>{
+ st('vis','on','Je vise 203.0.113.10');P=pk(VIS,'203.0.113.10');await go(P,rev(outP('vis')),1900);hot(true);hit(0);await wait(500);
+ await swap(P,'.d',PRIV.srv,cell(0,2));await wait(600);calm(P);hot(false);await go(P,rev(inP('srv')),1700);P.remove();P=null;st('srv','on','Demande reçue')}},
+{p:3,sub:"Au retour, c'est la [source] qui change : le visiteur ne voit jamais l'adresse privée.",run:async()=>{
+ P=pk(PRIV.srv,VIS,'rep');await go(P,inP('srv'),1700);hot(true);await wait(300);await swap(P,'.s','203.0.113.10',cell(0,1));await wait(600);
+ calm(P);hot(false);hit(0,false);await go(P,outP('vis'),1900);P.remove();P=null;st('vis','ok','Réponse reçue ✓');st('srv')}},
+{p:3,sub:"Sur R1 : déclarer les [deux côtés], puis la correspondance [privée → publique].",run:async()=>{
+ calmAll();await cli('R1 · Cisco 2911 · configuration globale',[
+ ['interface g0/0'],[' <u>ip nat inside</u>','côté réseau privé'],['interface g0/1'],[' <u>ip nat outside</u>','côté Internet'],
+ ['ip nat inside source static <u>192.168.1.100 203.0.113.10</u>',"d'abord la privée, ensuite la publique"]])}},
+{p:3,sub:"Variante, la [redirection de port] : ne publier qu'un service, avec l'adresse de R1.",run:async()=>{
+ await cli('R1 · à la place de la ligne précédente',[
+ ['ip nat inside source static <u>tcp</u> 192.168.1.100 <u>80</u> 203.0.113.1 <u>80</u>','seul le port 80 est redirigé'],
+ ['',''],['http://203.0.113.1','→ serveur interne, port 80'],['ping 203.0.113.1','→ ne teste pas la redirection : R1 répond']])}},
+
+{p:4,sub:"Besoin n° 2 : faire sortir les postes. Le FAI nous loue un [pool] de deux adresses.",run:async()=>{
+ stage.classList.remove('vis');pool(true);table('Table NAT de R1 : une entrée apparaît quand un poste sort');await wait(500)}},
+{p:4,sub:"PC1 sort le premier : R1 lui prête une [adresse libre] du pool.",run:async()=>{
+ st('pc1','on');P=pk(PRIV.pc1,WEB);await go(P,inP('pc1'),1700);hot(true);await swap(P,'.s','203.0.113.11',$('#p11'));$('#p11').classList.add('used');
+ await learn(['---','203.0.113.11',PRIV.pc1,'---','---'],$('#pc1 .ip'),P.querySelector('.s'));hot(false);calm(P);await go(P,outP(),1500);P.remove();P=null;st('pc1','ok','Sorti ✓')}},
+{p:4,sub:"PC2 prend la [seconde]. Une adresse publique par poste.",run:async()=>{
+ st('pc2','on');P=pk(PRIV.pc2,WEB);await go(P,inP('pc2'),1700);hot(true);await swap(P,'.s','203.0.113.12',$('#p12'));$('#p12').classList.add('used');
+ await learn(['---','203.0.113.12',PRIV.pc2,'---','---'],$('#pc2 .ip'),P.querySelector('.s'));hot(false);calm(P);await go(P,outP(),1500);P.remove();P=null;st('pc2','ok','Sorti ✓')}},
+{p:4,sub:"PC3 arrive : le pool est [épuisé]. Il attendra qu'une adresse se libère.",run:async()=>{
+ st('pc3','on');P=pk(PRIV.pc3,WEB);await go(P,inP('pc3'),1700);await wait(300);P.classList.add('dead');boom('Pool épuisé',[760,128]);st('pc3','ko','Bloqué')}},
+{p:4,sub:"Trois commandes : [le pool], [qui traduire], puis [le lien] entre les deux.",run:async()=>{
+ wipe();calmAll();await cli('R1 · les interfaces inside et outside sont déjà déclarées',[
+ ['ip nat pool <u>PUBLIC</u> 203.0.113.11 203.0.113.12 netmask 255.255.255.0','1. la réserve'],
+ ['access-list <u>1</u> permit 192.168.1.0 0.0.0.255','2. les adresses à traduire'],
+ ['ip nat inside source list <u>1</u> pool <u>PUBLIC</u>',"3. l'ACL 1 utilise le pool PUBLIC"],['',''],
+ ['',"L'ACL ne bloque rien ici : elle désigne les adresses à traduire."]])}},
+
+{p:5,sub:"Un pool pour 200 postes ? Trop cher. Peut-on tous sortir avec [une seule] adresse ?",run:async()=>{
+ pool(false);panel('');await wait(300);st('pc1','on');st('pc2','on');st('pc3','on');$('#pub').classList.add('hi')}},
+{p:5,sub:"Un détail nous sauve : chaque connexion a aussi un [port source], choisi par le poste.",run:async()=>{
+ $('#pub').classList.remove('hi');st('pc3');P=pk(PRIV.pc1+':51000',WEB+':80');put(P,[432,165]);await wait(500);Q=pk(PRIV.pc2+':51000',WEB+':80');put(Q,[432,262]);await wait(400)}},
+{p:5,sub:"PC1 passe : R1 traduit l'adresse, garde le port [51000] et note les deux.",run:async()=>{
+ table('Table NAT de R1 : adresses et ports');const a=P.querySelector('.s');await go(P,[[432,165],[440,300],[620,300],AT],1700);hot(true);
+ await swap(P,'.s',PUB+':51000',$('#pub'));await learn(['tcp',PUB+':51000',PRIV.pc1+':51000',WEB+':80',WEB+':80'],$('#pc1 .ip'),a,P.querySelector('.d'));
+ hot(false);calm(P);await go(P,outP(),1500);P.remove();P=null}},
+{p:5,sub:"PC2 arrive avec le même port, déjà pris. R1 lui en donne [un autre] : 1024.",run:async()=>{
+ const a=Q.querySelector('.s');await go(Q,[[432,262],[440,300],[620,300],AT],1700);hot(true);cell(0,1).classList.add('hi');await wait(700);
+ await swap(Q,'.s',PUB+':1024',$('#pub'));cell(0,1).classList.remove('hi');await learn(['tcp',PUB+':1024',PRIV.pc2+':51000',WEB+':80',WEB+':80'],$('#pc2 .ip'),a,Q.querySelector('.d'));
+ hot(false);calm(Q);await go(Q,outP(),1500);Q.remove();Q=null}},
+{p:5,sub:"Une réponse arrive pour le port [1024]. À qui est-elle ? La table le dit : PC2.",run:async()=>{
+ P=pk(WEB+':80',PUB+':1024','rep');await go(P,rev(outP()),1800);hot(true);await wait(400);hit(1);await wait(800);
+ await swap(P,'.d',PRIV.pc2+':51000',cell(1,2));await wait(500);hot(false);calm(P);hit(1,false);await go(P,rev(inP('pc2')),1700);P.remove();P=null;st('pc2','ok','Page reçue ✓')}},
+{p:5,sub:"C'est le [PAT]. Plus de pool : on cite l'interface, et surtout le mot [overload].",run:async()=>{
+ calmAll();await cli('R1 · les interfaces inside et outside sont déjà déclarées',[
+ ['access-list <u>1</u> permit 192.168.1.0 0.0.0.255','les adresses à traduire'],
+ ['ip nat inside source list <u>1</u> interface g0/1 <u>overload</u>',"tous avec l'adresse de G0/1"],['',''],
+ ['','Votre box fait exactement cela, chez vous.']])}},
+
+{p:6,sub:"Une table [vide] n'est pas une panne : créez du trafic, puis regardez.",run:async()=>{
+ await cli('Vérifier la traduction',[
+ ['PC1&gt; ping 198.51.100.80',"1. créer du trafic"],
+ ['R1# <u>show ip nat translations</u>','2. lire les traductions'],
+ ['R1# <u>show ip nat statistics</u>','3. interfaces, pool, compteurs'],
+ ['R1# <u>clear ip nat translation *</u>','vider les entrées dynamiques']])}},
+{p:6,sub:"Rien n'est traduit ? Contrôlez ces [quatre points], dans l'ordre.",run:async()=>{
+ await note('Dépanner',[
+ ['1. Interfaces','<span class="mono">inside</span> côté privé, <span class="mono">outside</span> côté Internet, sans inversion.'],
+ ['2. ACL','Le bon réseau, avec un masque <u>générique</u> :<br><span class="mono">0.0.0.255</span> pour un /24.'],
+ ['3. Règle','Même nom de pool partout. Pour le PAT : <span class="mono">overload</span>.'],
+ ['4. Route','Une route par défaut vers le FAI : le NAT ne remplace pas le routage.','y']])}},
+{p:6,sub:"Trois modes, trois usages. Lequel pour [un serveur] ? Lequel pour [200 postes] ?",run:async()=>{
+ panel('');$('#cmp').classList.add('open');await wait(500);await reveal('#cmp tr.r',700)}},
+{p:6,sub:"[À retenir.]",run:async()=>{
+ $('#cmp').classList.remove('open');$('#recap').classList.add('open');await wait(500);await reveal('.rl',900)}},
+];
+const N=STEPS.length;
+const K=s=>s.replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>');
+function ui(){$('#num').textContent=`${step} / ${N-1}`;$('#prev').disabled=step===0;$('#next').disabled=step===N-1;$('#next').textContent=step===0?'Commencer →':'Suivant →';
+ $$('#parts span').forEach((s,i)=>s.classList.toggle('on',i===STEPS[step].p))}
+function setSub(i){$('#sub').innerHTML=K(STEPS[i].sub)}
+async function play(i){running=true;fast=RM;setSub(i);ui();pui();try{await STEPS[i].run()}catch(e){console.error(e)}running=false;fast=RM;pui()}
+async function next(){if(paused){resume();return}if(nav)return;if(running){skip();return}if(step>=N-1)return;step++;await play(step)}
+async function goto(n){
+ if(nav)return;nav=true;
+ resume();if(running){skip();while(running)await new Promise(r=>setTimeout(r,20))}
+ stage.classList.add('instant');fast=true;reset();running=true;
+ for(let i=1;i<=n;i++){try{await STEPS[i].run()}catch(e){console.error(e)}}
+ running=false;step=n;setSub(n);fast=RM;ui();pui();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('instant')));nav=false;
+}
+const prev=()=>{if(step>0)goto(step-1)};
+const on=(id,f)=>$(id).addEventListener('click',e=>{e.stopPropagation();f()});
+on('#next',next);on('#prev',prev);on('#pause',()=>paused?resume():pause());on('#restart',()=>goto(0));
+function full(){const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen?.().catch(()=>{})}
+on('#fs',full);
+stage.addEventListener('click',e=>{if(!e.target.closest('button'))next()});
+addEventListener('keydown',e=>{
+ const k=e.key;
+ if(e.target.closest?.('button')&&(k===' '||k==='Enter'))return;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home'){e.preventDefault();goto(0)}
+ else if(k==='f'||k==='F')full();
+ else if(k==='p'||k==='P'||k==='MediaPlayPause'){e.preventDefault();paused?resume():pause()}
+});
+reset();setSub(0);ui();
+window.__goto=goto;window.__state=()=>({step,running,N});
+}
+</script>
+</body>
+</html>

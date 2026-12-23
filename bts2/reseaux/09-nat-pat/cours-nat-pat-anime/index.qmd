@@ -1,0 +1,246 @@
+---
+title: "Cours animé — NAT et PAT"
+description: "Une présentation animée de la traduction d’adresses : table NAT, NAT statique, NAT dynamique, PAT et commandes Cisco, un clic par étape."
+type: cours
+domaine: reseaux
+chapitre: "09 — NAT/PAT"
+categories: [cours, reseaux]
+mots-cles: [NAT, PAT, overload, adresse privée, adresse publique, RFC 1918, table NAT, inside local, inside global, pool, redirection de port, Packet Tracer]
+objectifs:
+  - "Expliquer pourquoi une adresse privée doit être traduite pour accéder à Internet."
+  - "Lire une table NAT : inside local, inside global, outside local, outside global."
+  - "Choisir entre NAT statique, NAT dynamique et PAT."
+  - "Reconnaître et vérifier les commandes NAT d’un routeur Cisco."
+prerequis:
+  - "Adressage IPv4 et masques"
+  - "Rôle d’un routeur et d’une route par défaut"
+  - "Ports TCP et UDP"
+  - "Masque générique d’une ACL"
+duree: "1 h"
+order: 11
+date-modified: 2026-12-22
+draft: true
+lang: fr
+resources:
+  - fichiers/
+---
+
+## Objectifs et prérequis
+
+Vous allez comprendre comment toute une entreprise accède à Internet avec
+**une seule adresse publique**. Vous devez savoir ce que font un routeur, un port
+TCP et le masque générique d’une ACL.
+
+## Situation de départ
+
+Une petite entreprise utilise le réseau `192.168.1.0/24`. Le routeur R1 la relie
+à Internet.
+
+| Machine | Adresse |
+|:---|:---|
+| PC1, PC2, PC3 | `192.168.1.10`, `.11`, `.12` |
+| Serveur interne | `192.168.1.100` |
+| R1, côté réseau privé (G0/0) | `192.168.1.1` |
+| R1, côté Internet (G0/1) | `203.0.113.1` |
+| Serveur web sur Internet | `198.51.100.80` |
+
+PC1 veut ouvrir une page du serveur web. Mais son adresse est **privée** : des
+millions de réseaux utilisent la même. Les opérateurs filtrent ces adresses, et
+aucune réponse ne saurait revenir jusqu’à lui. Comment faire ?
+
+## Comprendre le mécanisme
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<iframe src="fichiers/nat-pat.html" title="Présentation animée : NAT et PAT"
+  style="width:100%;aspect-ratio:16/9;border:2px solid var(--bs-body-color);border-radius:12px"
+  allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+```
+
+[Ouvrir la présentation en grand](fichiers/nat-pat.html){target="_blank"}
+
+Cliquez dans la présentation, puis avancez avec la flèche droite.
+La touche **F** met en plein écran et la touche **P** met en pause.
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+La présentation animée est en ligne :
+<https://jbs-sti.github.io/bts2/reseaux/09-nat-pat/cours-nat-pat-anime/fichiers/nat-pat.html>.
+Les sections suivantes en reprennent le contenu.
+
+:::
+
+### Adresses privées
+
+La RFC 1918 réserve trois plages aux réseaux privés.
+
+| Plage | De | À |
+|:---|:---|:---|
+| `10.0.0.0/8` | `10.0.0.0` | `10.255.255.255` |
+| `172.16.0.0/12` | `172.16.0.0` | `172.31.255.255` |
+| `192.168.0.0/16` | `192.168.0.0` | `192.168.255.255` |
+
+Attention à la deuxième : `172.31.0.1` est privée, `172.32.0.1` est publique.
+
+### L’idée : traduire
+
+1. **Aller** : R1 remplace l’adresse **source** privée par son adresse publique.
+2. Il **note** la correspondance dans sa **table NAT**.
+3. Le serveur répond à l’adresse publique, la seule qu’il connaît.
+4. **Retour** : R1 lit sa table et remet l’adresse de PC1 en **destination**.
+
+![Traduction de la source à l’aller, de la destination au retour.](img/traduction-nat.svg){fig-alt="PC, d’adresse 192.168.1.10, côté réseau interne (inside), communique avec le serveur web 198.51.100.80, côté réseau externe (outside), à travers le routeur R1. En haut, l’aller, flèche en trait plein : avant R1, le paquet porte src 192.168.1.10 et dst 198.51.100.80 ; après R1, il porte src 203.0.113.1 et dst 198.51.100.80. En bas, le retour, flèche en tirets : avant R1, la réponse porte src 198.51.100.80 et dst 203.0.113.1 ; après R1, elle porte src 198.51.100.80 et dst 192.168.1.10." width=68%}
+
+### Lire la table NAT
+
+*Inside* ou *outside* : de quel côté de R1 se trouve la machine ?
+*Local* ou *global* : son adresse est-elle vue du réseau privé ou d’Internet ?
+
+| Terme Cisco | Signification | Exemple |
+|:---|:---|:---|
+| Inside local | la vraie adresse du poste | `192.168.1.10` |
+| Inside global | le même poste, vu d’Internet | `203.0.113.1` |
+| Outside local | le serveur, vu du réseau privé | `198.51.100.80` |
+| Outside global | la vraie adresse du serveur | `198.51.100.80` |
+
+Les deux dernières sont égales, car R1 ne traduit pas l’adresse du serveur web.
+
+### Trois façons de traduire
+
+**NAT statique.** Un visiteur d’Internet doit joindre le serveur interne. On
+réserve à ce serveur une adresse publique, `203.0.113.10`, en permanence.
+
+**NAT dynamique.** Les postes se partagent un **pool** de deux adresses,
+`203.0.113.11` et `203.0.113.12`. PC1 et PC2 sortent ; PC3 est bloqué jusqu’à ce
+qu’une adresse se libère.
+
+**PAT.** Tous les postes sortent avec `203.0.113.1`. R1 les distingue par le
+**port source**. PC1 garde le port 51000. PC2 a choisi le même : R1 lui en donne
+un autre, ici 1024.
+
+![PAT : deux postes partagent l’adresse 203.0.113.1 grâce aux ports.](img/pat-ports.svg){fig-alt="PC1, d’adresse 192.168.1.10 et de port source 51000, et PC2, d’adresse 192.168.1.11 et de port source 51000, sont reliés au routeur R1, marqué PAT. R1 est relié au serveur web 198.51.100.80, port 80. Après R1, le flux de PC1 porte la source 203.0.113.1:51000. Le flux de PC2 porte la source 203.0.113.1:1024, car le port 51000 est déjà pris." width=68%}
+
+| | NAT statique | NAT dynamique | PAT |
+|:---|:---|:---|:---|
+| Correspondance | une pour une, permanente | une pour une, temporaire | plusieurs vers une |
+| Adresses publiques | une par serveur | une par poste actif | une seule suffit |
+| Entrée dans la table | dès la configuration | au premier paquet | au premier paquet de chaque flux |
+| Usage | publier un serveur | rare | accès Internet : box, entreprise |
+
+## Observer et appliquer
+
+**Plateforme : Cisco Packet Tracer, routeur 2911 (IOS 15.1).** Les commandes se
+saisissent en mode de configuration globale. R1 a déjà ses adresses IP et une
+route par défaut vers le fournisseur d’accès (FAI).
+
+**Étape commune : déclarer les deux côtés.**
+
+```text
+interface g0/0
+ ip nat inside
+interface g0/1
+ ip nat outside
+ exit
+```
+
+**Ensuite, une seule règle, selon le besoin.**
+
+NAT statique : l’adresse privée d’abord, la publique ensuite.
+
+```text
+ip nat inside source static 192.168.1.100 203.0.113.10
+```
+
+Variante, la **redirection de port** : ne publier que le web, sur l’adresse de R1.
+
+```text
+ip nat inside source static tcp 192.168.1.100 80 203.0.113.1 80
+```
+
+NAT dynamique : le pool, les adresses à traduire, puis le lien entre les deux.
+
+```text
+ip nat pool PUBLIC 203.0.113.11 203.0.113.12 netmask 255.255.255.0
+access-list 1 permit 192.168.1.0 0.0.0.255
+ip nat inside source list 1 pool PUBLIC
+```
+
+PAT : plus de pool, mais le mot `overload`.
+
+```text
+access-list 1 permit 192.168.1.0 0.0.0.255
+ip nat inside source list 1 interface g0/1 overload
+```
+
+Ici, l’ACL ne filtre pas : elle **désigne** les adresses à traduire.
+
+**Vérifier**, en mode privilégié, après un `ping 198.51.100.80` depuis PC1 :
+
+```text
+show ip nat translations
+show ip nat statistics
+clear ip nat translation *
+```
+
+La dernière commande vide les entrées dynamiques. Rien n’est traduit ? Contrôlez
+dans l’ordre :
+
+1. les interfaces : `inside` côté privé, `outside` côté Internet ;
+2. l’ACL : le bon réseau, avec un masque **générique** ;
+3. la règle : même nom de pool partout, `overload` pour le PAT ;
+4. la **route par défaut** vers le FAI.
+
+## Exercices de vérification
+
+1. Ces adresses sont-elles privées ou publiques : `172.20.10.5`,
+   `172.32.1.1`, `192.169.1.1` ?
+2. Sur R1, la table NAT contient cette ligne. Quel poste communique ? Quel
+   service utilise-t-il ? Quel mode de NAT reconnaissez-vous ?
+
+   ```text
+   Pro  Inside global      Inside local
+   tcp  203.0.113.1:1030   192.168.1.25:49812
+
+        Outside local      Outside global
+        198.51.100.80:443  198.51.100.80:443
+   ```
+
+3. R1 est configuré en PAT. Avant tout trafic, la table est vide. Est-ce une
+   panne ?
+4. Un réseau `172.16.0.0/16` doit sortir en PAT. Un collègue écrit
+   `access-list 1 permit 172.16.0.0 0.0.0.255`. Le poste `172.16.1.20` n’a pas
+   accès à Internet. Pourquoi ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+1. `172.20.10.5` est privée, car 20 est compris entre 16 et 31. `172.32.1.1` et
+   `192.169.1.1` sont publiques.
+2. Le poste `192.168.1.25`, en HTTPS (port 443). C’est du PAT : l’adresse est
+   celle de G0/1 et le port source a changé, de 49812 à 1030.
+3. Non. Une entrée apparaît au premier paquet : créez du trafic, puis regardez.
+4. Ce masque ne couvre que `172.16.0.0` à `172.16.0.255`. Il faut
+   `0.0.255.255` pour un /16.
+:::
+
+## Synthèse
+
+- Une adresse privée ne circule pas sur Internet : le routeur la **traduit**.
+- À l’aller, R1 change la **source** ; au retour, la **destination**.
+- **Statique** pour publier un serveur, **PAT** pour faire sortir les postes.
+- L’ACL du NAT **désigne** les adresses à traduire ; elle ne filtre pas.
+- Le NAT ne remplace ni le **routage**, ni le **pare-feu**.
+
+## Pour aller plus loin
+
+L’animation simplifie : la première table ne montre pas les ports, et les tables
+des NAT statique et dynamique ne montrent pas la ligne ajoutée pour chaque flux.
+Le port 1024 est un exemple : la valeur dépend du routeur.
+
+IPv6 offre assez d’adresses pour se passer du NAT.
+
+- [RFC 1918, Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918.html)
+- [RFC 3022, Traditional IP Network Address Translator](https://www.rfc-editor.org/rfc/rfc3022.html)
+- [RFC 5737, adresses réservées à la documentation](https://www.rfc-editor.org/rfc/rfc5737.html),
+  comme celles de ce cours
